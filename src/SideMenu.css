@@ -2,7 +2,7 @@
 /* Log Out stays in view when the menu is longer than the window. */
 .admin-sidebar .sidebar-bottom { position: sticky; bottom: -28px; display: grid; gap: 10px; margin-bottom: -28px; padding: 16px 0 28px; background: var(--surface); }
 .admin-sidebar .sidebar-bottom a { text-align: center; }
-.admin-logo small { white-space: nowrap; }
+.admin-logo small { letter-spacing: 1px; white-space: nowrap; }
 .side-topbar, .side-shade { display: none; }
 
 /* A smaller screen has no room beside the page, so the menu slides in over it. */

@@ -1,5 +1,6 @@
 
 import './App.css'
+import './Home.css'
 import { useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
@@ -11,7 +12,7 @@ import TopicArt from './TopicArt'
 import RequireRole from './RequireRole'
 import PortalLayout from './PortalLayout'
 import LecturerDashboard from './LecturerDashboard'
-import HomeSidebar from './HomeSidebar'
+import MainMenu from './MainMenu'
 import Profile from './Profile'
 import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
@@ -63,7 +64,7 @@ function HomePage() {
 }, [])
   return (
     <div className="home-layout">
-      <HomeSidebar />
+      <MainMenu />
       <div className="app">
         <main>
           <section className="hero" id="home">

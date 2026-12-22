@@ -1,7 +1,6 @@
 .home-layout { display: flex; min-height: 100vh; }
 .home-layout > .app { flex: 1; min-width: 0; }
 .home-layout section { scroll-margin-top: 20px; }
-.home-layout .admin-logo small { letter-spacing: 1px; }
 
 /* The hero picture gets smaller, so it stays clear of the text. */
 @media (min-width: 1051px) and (max-width: 1400px) {
