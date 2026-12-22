@@ -5,19 +5,39 @@ import { supabase } from './lib/supabase'
 import Login from './Login'
 import Register from './Register'
 import { Link, Routes, Route } from 'react-router-dom'
+import { useAuth } from './context/AuthContext'
+import { topicCards } from './topicCards'
+import StudentLayout from './StudentLayout'
+import StudentDashboard from './StudentDashboard'
+import TopicNotes from './TopicNotes'
 import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
 import ManageClasses from './ManageClasses'
 import ManageLecturers from './ManageLecturers'
 import ManageStudents from './ManageStudents'
 
-const topics = [
-  { number: '01', title: 'Introduction to Cybersecurity', icon: '🛡️', color: 'purple', progress: 0 },
-  { number: '02', title: 'Methods of Security Attacks', icon: '🎯', color: 'pink', progress: 0 },
-  { number: '03', title: 'Countermeasure in Cybersecurity', icon: '🔐', color: 'cyan', progress: 0 },
-  { number: '04', title: 'Information Security Governance', icon: '📋', color: 'mint', progress: 0 },
-  { number: '05', title: 'Information Assurance Management', icon: '🌐', color: 'yellow', progress: 0 },
-]
+const DASHBOARDS = { admin: '/admin', student: '/student' }
+
+function HomeNavActions() {
+  const { user, profile, logout } = useAuth()
+
+  if (!user) {
+    return (
+      <div className="nav-actions">
+        <Link to="/login" className="login-btn">Log In</Link>
+        <Link to="/register" className="signup-btn">Join Now ↗</Link>
+      </div>
+    )
+  }
+
+  const dashboard = profile?.id === user.id ? DASHBOARDS[profile.role] : null
+  return (
+    <div className="nav-actions">
+      <button className="login-btn" onClick={() => logout().catch((error) => alert(error.message))}>Log Out</button>
+      {dashboard && <Link to={dashboard} className="signup-btn">My Dashboard</Link>}
+    </div>
+  )
+}
 
 function HomePage() {
   useEffect(() => {
@@ -52,10 +72,7 @@ function HomePage() {
           <a href="#arena">Quiz Arena</a>
         </nav>
 
-        <div className="nav-actions">
-          <Link to="/login" className="login-btn">Log In</Link>
-          <Link to="/register" className="signup-btn">Join Now ↗</Link>
-        </div>
+        <HomeNavActions />
       </header>
 
       <main>
@@ -120,22 +137,16 @@ function HomePage() {
           </div>
 
           <div className="topic-grid">
-            {topics.map((topic) => (
+            {topicCards.map((topic) => (
               <article className="topic-card" key={topic.number}>
                 <div className={`topic-art ${topic.color}`}>
-                  <span className="topic-number">{topic.number}</span>
+                  <span className="topic-number">{String(topic.number).padStart(2, '0')}</span>
                   <span className="topic-icon">{topic.icon}</span>
                 </div>
                 <div className="topic-info">
                   <span className="topic-label">CYBERSECURITY FUNDAMENTALS</span>
                   <h3>{topic.title}</h3>
-                  <div className="progress-row">
-                    <span>Progress</span><strong>{topic.progress}%</strong>
-                  </div>
-                  <div className="progress-track"><span style={{ width: `${topic.progress}%` }}></span></div>
-                  <button className="topic-btn" onClick={() => alert(`${topic.title} – Learning module coming soon!`)}>
-                    Start Learning →
-                  </button>
+                  <Link className="topic-btn" to={`/student/topics/${topic.number}`}>Start Learning →</Link>
                 </div>
               </article>
             ))}
@@ -189,6 +200,10 @@ function App() {
         <Route path="lecturers" element={<ManageLecturers />} />
         <Route path="classes" element={<ManageClasses />} />
         <Route path="students" element={<ManageStudents />} />
+      </Route>
+      <Route path="/student" element={<StudentLayout />}>
+        <Route index element={<StudentDashboard />} />
+        <Route path="topics/:topicNumber" element={<TopicNotes />} />
       </Route>
       <Route path="*" element={<HomePage />} />
     </Routes>

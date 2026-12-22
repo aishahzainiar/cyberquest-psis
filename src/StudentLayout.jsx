@@ -1,0 +1,13 @@
+import { NavLink } from 'react-router-dom'
+import PortalLayout from './PortalLayout'
+import RequireRole from './RequireRole'
+
+export default function StudentLayout() {
+  return (
+    <RequireRole role="student">
+      <PortalLayout name="STUDENT PORTAL">
+        <NavLink className="sidebar-link" to="/student" end>🏠 My Dashboard</NavLink>
+      </PortalLayout>
+    </RequireRole>
+  )
+}

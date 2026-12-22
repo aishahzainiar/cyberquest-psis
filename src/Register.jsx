@@ -72,7 +72,7 @@ export default function Register() {
                 : 'Open the confirmation link we sent you, then log in. Already registered? Just log in.'}
             </p>
             {result === 'ready'
-              ? <Link to="/" className="login-home">Explore CYBERQUEST</Link>
+              ? <Link to="/student" className="login-home">Go to My Dashboard</Link>
               : <Link to="/login" className="login-home">Go to Log In</Link>}
           </div>
         ) : (
