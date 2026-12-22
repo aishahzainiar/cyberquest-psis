@@ -100,9 +100,12 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; }
 .section-heading h2, .mission-copy h2, .arena-section h2 { font-family: var(--display); font-size: 36px; margin: 10px 0; letter-spacing: -1px; }
 .section-heading p, .mission-copy p, .arena-section p { color: var(--muted); line-height: 1.7; }
-.view-all { color: var(--accent-text); font-size: 13px; font-weight: 900; padding-bottom: 10px; }
+#topics .section-heading { justify-content: center; text-align: center; }
 
 .topic-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+/* The cards of a last row that is not full stand in the middle. */
+.topic-grid.centered { --columns: 3; display: flex; flex-wrap: wrap; justify-content: center; }
+.topic-grid.centered .topic-card { width: calc((100% - 22px * (var(--columns) - 1)) / var(--columns)); }
 .topic-card { border: 1px solid var(--border); border-radius: 19px; overflow: hidden; background: var(--surface); box-shadow: 0 8px 25px #00000059; transition: .2s; }
 .topic-card:hover { border-color: var(--glow); transform: translateY(-5px); box-shadow: 0 14px 30px #00000059; }
 .topic-art { height: 145px; display: grid; place-items: center; position: relative; }
@@ -164,6 +167,7 @@ footer p, footer > span { color: var(--muted); font-size: 11px; }
   .hero-actions, .hero-proof { justify-content: center; }
   .hero-visual { margin-top: 25px; }
   .topic-grid { grid-template-columns: repeat(2,1fr); }
+  .topic-grid.centered { --columns: 2; }
   .mission-section { grid-template-columns: 1fr; }
   .arena-section { flex-wrap: wrap; }
   .arena-btn { margin-left: 0; }
@@ -188,6 +192,7 @@ footer p, footer > span { color: var(--muted); font-size: 11px; }
   .section-heading { display: block; }
   .section-heading h2 { font-size: 29px; }
   .topic-grid { grid-template-columns: 1fr; }
+  .topic-grid.centered { --columns: 1; }
   .mission-section, .arena-section { margin-left: 6%; margin-right: 6%; }
   footer { flex-direction: column; text-align: center; }
 }

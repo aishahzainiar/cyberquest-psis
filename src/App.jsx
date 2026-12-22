@@ -172,10 +172,9 @@ function HomePage() {
               <h2>Choose your <span>learning path.</span></h2>
               <p>Five topics. Countless skills. One Cyber Hero journey.</p>
             </div>
-            <a href="#topics" className="view-all">View all topics →</a>
           </div>
 
-          <div className="topic-grid">
+          <div className="topic-grid centered">
             {topicCards.map((topic) => (
               <article className="topic-card" key={topic.number}>
                 <TopicArt number={topic.number} />
