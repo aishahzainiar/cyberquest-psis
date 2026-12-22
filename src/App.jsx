@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
 import Register from './Register'
-import { Link, Routes, Route } from 'react-router-dom'
+import { Link, Navigate, Routes, Route } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import { pictureUrl } from './noteArt'
 import { topicCards } from './topicCards'
@@ -16,9 +16,7 @@ import Profile from './Profile'
 import StudentLayout from './StudentLayout'
 import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
-import QuizArena from './QuizArena'
 import TopicQuiz from './TopicQuiz'
-import MissionHub from './MissionHub'
 import MissionPlay from './MissionPlay'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
@@ -199,7 +197,7 @@ function HomePage() {
             <span className="eyebrow">🎮 CYBER MISSIONS</span>
             <h2>Ready for your<br /><span>next mission?</span></h2>
             <p>Put your cybersecurity knowledge to the test. Investigate threats, defend networks and protect the digital world!</p>
-            <Link className="primary-btn" to="/student/missions">Explore Missions →</Link>
+            <Link className="primary-btn" to="/student">Explore Missions →</Link>
           </div>
           <div className="mission-art">
             <div className="mission-icon">🕵️</div>
@@ -214,7 +212,7 @@ function HomePage() {
             <h2>Think fast. <span>Score high!</span></h2>
             <p>Challenge yourself with 100 questions across five cybersecurity topics.</p>
           </div>
-          <Link className="arena-btn" to="/student/quiz">Enter Quiz Arena →</Link>
+          <Link className="arena-btn" to="/student">Enter Quiz Arena →</Link>
         </section>
 
         <section className="arena-section" id="game">
@@ -261,9 +259,9 @@ function App() {
       <Route path="/student" element={<StudentLayout />}>
         <Route index element={<StudentDashboard />} />
         <Route path="topics/:topicNumber" element={<TopicNotes />} />
-        <Route path="quiz" element={<QuizArena />} />
+        <Route path="quiz" element={<Navigate to="/student" replace />} />
         <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
-        <Route path="missions" element={<MissionHub />} />
+        <Route path="missions" element={<Navigate to="/student" replace />} />
         <Route path="missions/:missionId" element={<MissionPlay />} />
         <Route path="games" element={<GameHub />} />
         <Route path="games/signal-summit" element={<SignalSummit />} />

@@ -9,6 +9,7 @@ import NoteIntro from './NoteIntro'
 import NoteSlide from './NoteSlide'
 import PopQuiz from './PopQuiz'
 import RewardNotice from './RewardNotice'
+import { NextStep } from './TopicSteps'
 import './App.css'
 import './Student.css'
 import './FlipNotes.css'
@@ -236,11 +237,9 @@ function TopicContent({ topicNumber }) {
           </section>
           <HeroSays topicNumber={topic.topic_number} />
           <RewardNotice studentId={profile.id} eventKey={`notes:${profile.id}:${topic.id}`} />
-          <div className="student-complete">
-            <Link className="primary-btn" to={`/student/quiz/${topic.topic_number}`}>🧠 Take the Quiz</Link>
-            <Link className="secondary-btn" to="/student/missions">🚀 Cyber Missions</Link>
+          <NextStep topicNumber={topic.topic_number}>
             <button className="secondary-btn" onClick={() => setReading(true)}>📖 Read Again</button>
-          </div>
+          </NextStep>
         </>
       )}
     </>

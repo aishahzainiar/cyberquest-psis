@@ -1,40 +1,25 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import { fetchJourney } from './lib/journey'
 import { fetchRewards } from './lib/rewards'
 import XpProgress from './XpProgress'
 import TopicArt from './TopicArt'
+import { TopicSteps } from './TopicSteps'
 import './App.css'
 import './Student.css'
 
 async function fetchDashboard(studentId) {
-  const [topics, progress, enrolments] = await Promise.all([
-    supabase
-      .from('topics')
-      .select('id, topic_number, title, learning_notes(count)')
-      .eq('is_active', true)
-      .order('topic_number'),
-    supabase.from('learning_progress').select('topic_id').eq('student_id', studentId).eq('notes_completed', true),
+  const [journey, enrolments] = await Promise.all([
+    fetchJourney(studentId),
     supabase.from('student_enrolments').select('classes(class_name)').eq('student_id', studentId),
   ])
-  const error = topics.error || progress.error || enrolments.error
+  const error = journey.error || enrolments.error
   if (error) return { error }
-
-  const completed = progress.data.map((row) => row.topic_id)
   return {
-    topics: topics.data.map((topic) => ({
-      ...topic,
-      noteCount: topic.learning_notes[0]?.count ?? 0,
-      done: completed.includes(topic.id),
-    })),
+    topics: journey.topics,
     classNames: enrolments.data.map((row) => row.classes?.class_name).filter(Boolean).sort().join(', '),
   }
-}
-
-function topicStatus(topic) {
-  if (topic.done) return '✅ Notes completed'
-  if (topic.noteCount === 0) return 'Notes coming soon'
-  return `📖 ${topic.noteCount} note${topic.noteCount === 1 ? '' : 's'} to read`
 }
 
 export default function StudentDashboard() {
@@ -54,8 +39,9 @@ export default function StudentDashboard() {
   }, [profile.id])
 
   const topics = data?.topics ?? []
-  const doneCount = topics.filter((topic) => topic.done).length
-  const percent = topics.length ? Math.round((doneCount / topics.length) * 100) : 0
+  const steps = topics.flatMap((topic) => topic.steps)
+  const doneCount = steps.filter((step) => step.done).length
+  const percent = steps.length ? Math.round((doneCount / steps.length) * 100) : 0
 
   return (
     <>
@@ -84,29 +70,30 @@ export default function StudentDashboard() {
 
           <section className="student-progress">
             <div className="progress-row">
-              <span>Topic notes completed</span>
-              <strong>{doneCount} of {topics.length}</strong>
+              <span>Learning steps completed</span>
+              <strong>{doneCount} of {steps.length}</strong>
             </div>
             <div className="progress-track"><span style={{ width: `${percent}%` }}></span></div>
           </section>
 
           <h2 className="admin-section-title">Learning Topics</h2>
+          <p className="student-status">Read the notes 📖, finish the Cyber Mission 🚀, then take the quiz 🧠. Each step unlocks the next one.</p>
           {topics.length === 0 && <p>No topics are available yet.</p>}
-          <div className="topic-grid student-topics">
-            {topics.map((topic) => {
-              return (
-                <article className="topic-card" key={topic.id}>
-                  <TopicArt number={topic.topic_number} />
-                  <div className="topic-info">
-                    <h3>{topic.title}</h3>
-                    <p className="student-status">{topicStatus(topic)}</p>
-                    <Link className={`topic-btn ${topic.done ? 'done' : ''}`} to={`/student/topics/${topic.topic_number}`}>
-                      {topic.done ? '✓ Review Notes' : 'Start Learning →'}
-                    </Link>
-                  </div>
-                </article>
-              )
-            })}
+          <div className="topic-grid journey-grid">
+            {topics.map((topic) => (
+              <article className="topic-card" key={topic.id}>
+                <TopicArt number={topic.topic_number} />
+                <div className="topic-info">
+                  <h3>{topic.title}</h3>
+                  {topic.steps.length === 0 && <p className="student-status">Coming soon</p>}
+                  <TopicSteps topic={topic} />
+                  {topic.next && <Link className="topic-btn" to={topic.next.path}>{topic.next.action}</Link>}
+                  {!topic.next && topic.steps.length > 0 && (
+                    <Link className="topic-btn done" to={topic.steps.at(-1).path}>✓ Topic Completed</Link>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </>
       )}

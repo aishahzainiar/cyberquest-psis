@@ -3,6 +3,7 @@ import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import HeroSays from './HeroSays'
 import RewardNotice from './RewardNotice'
+import { NextStep, StepGate } from './TopicSteps'
 import './App.css'
 import './Student.css'
 
@@ -103,7 +104,7 @@ function Mission({ missionId }) {
   const current = steps.find((step) => !solved[step.id])
 
   return (
-    <>
+    <StepGate topicNumber={mission.topics.topic_number} kind="mission" id={mission.id}>
       <header className="admin-header">
         <div>
           <span className="admin-eyebrow">MISSION · TOPIC {String(mission.topics.topic_number).padStart(2, '0')}</span>
@@ -141,13 +142,10 @@ function Mission({ missionId }) {
             </div>
           </section>
           <RewardNotice studentId={profile.id} eventKey={`mission:${profile.id}:${mission.id}`} />
-          <div className="student-complete">
-            <Link className="primary-btn" to="/student/missions">More Missions</Link>
-            <Link className="secondary-btn" to={`/student/quiz/${mission.topics.topic_number}`}>🧠 Take the Quiz</Link>
-          </div>
+          <NextStep topicNumber={mission.topics.topic_number} />
         </>
       )}
-    </>
+    </StepGate>
   )
 }
 
@@ -155,7 +153,7 @@ export default function MissionPlay() {
   const { missionId } = useParams()
   return (
     <>
-      <Link className="student-back" to="/student/missions">← Back to Cyber Missions</Link>
+      <Link className="student-back" to="/student">← Back to My Dashboard</Link>
       {/^[0-9a-f-]{36}$/i.test(missionId)
         ? <Mission key={missionId} missionId={missionId} />
         : <p>This mission was not found.</p>}

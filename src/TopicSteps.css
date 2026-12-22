@@ -1,0 +1,26 @@
+.topic-steps { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.topic-steps li > * { display: flex; align-items: center; gap: 11px; min-height: 54px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-2); color: var(--text); text-decoration: none; }
+.topic-steps a:hover { border-color: var(--accent-text); }
+.topic-steps a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.step-icon { font-size: 20px; }
+.step-text { flex: 1; min-width: 0; }
+.step-text strong { display: block; font-size: 14px; }
+.step-text small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.step-state { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.topic-steps .now > * { border: 2px solid var(--glow); }
+.topic-steps .now .step-state { color: var(--gold); }
+.topic-steps .done .step-state { color: var(--green-text); }
+.topic-steps .locked > * { border-style: dashed; background: transparent; }
+.topic-steps .locked .step-text strong, .topic-steps .locked .step-state { color: var(--muted); }
+
+/* All cards in a row keep their button at the bottom. */
+.journey-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.journey-grid .topic-card { display: flex; flex-direction: column; }
+.journey-grid .topic-info { display: flex; flex: 1; flex-direction: column; }
+.journey-grid .topic-info h3 { margin-bottom: 14px; }
+.journey-grid .topic-btn { margin-top: auto; }
+
+.next-step { max-width: 820px; margin-top: 26px; }
+.step-gate h1 { margin: 0 0 12px; font-family: var(--display); font-size: 24px; }
+.step-gate p { margin: 0 0 20px; line-height: 1.6; }
+.step-gate .primary-btn { display: inline-block; }

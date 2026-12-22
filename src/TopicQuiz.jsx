@@ -6,6 +6,7 @@ import { percentOf } from './lib/quizAttempts'
 import HeroSays from './HeroSays'
 import QuizQuestion from './QuizQuestion'
 import RewardNotice from './RewardNotice'
+import { StepGate } from './TopicSteps'
 import './App.css'
 import './Student.css'
 
@@ -39,8 +40,8 @@ function Results({ topic, attemptId, answers, result, onRetry }) {
       <RewardNotice studentId={profile.id} eventKey={`quiz:${profile.id}:${topic.id}:${attemptId}`} />
       <div className="student-complete">
         <button className="primary-btn" onClick={onRetry}>Try Again</button>
-        <Link className="secondary-btn" to="/student/quiz">All Quizzes</Link>
         <Link className="secondary-btn" to={`/student/topics/${topic.topic_number}`}>Review Notes</Link>
+        <Link className="secondary-btn" to="/student">🏠 My Dashboard</Link>
       </div>
 
       <h2 className="admin-section-title quiz-review-title">Your Answers</h2>
@@ -227,9 +228,9 @@ export default function TopicQuiz() {
   const { topicNumber } = useParams()
   return (
     <>
-      <Link className="student-back" to="/student/quiz">← Back to Quiz Arena</Link>
+      <Link className="student-back" to="/student">← Back to My Dashboard</Link>
       {/^\d{1,4}$/.test(topicNumber)
-        ? <Quiz key={topicNumber} topicNumber={topicNumber} />
+        ? <StepGate key={topicNumber} topicNumber={topicNumber} kind="quiz"><Quiz topicNumber={topicNumber} /></StepGate>
         : <p>This quiz was not found.</p>}
     </>
   )
