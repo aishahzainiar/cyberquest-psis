@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { splitNote } from './lib/noteBlocks'
+import { useMaximize } from './lib/useMaximize'
 import { topicCards } from './topicCards'
 import NoteIntro from './NoteIntro'
 import NoteSlide from './NoteSlide'
@@ -77,6 +78,7 @@ function Slides({ slides, parts, color, placeKey, freeToSkip, saving, onFinish }
   const [showing, setShowing] = useState({}) // slide id -> cards facing up
   const [opened, setOpened] = useState({})   // slide id -> cards flipped at least once
   const [picked, setPicked] = useState({})   // quiz id -> options tried
+  const [maximized, setMaximized] = useMaximize()
   const slideRef = useRef(null)
   const moved = useRef(false)
 
@@ -86,6 +88,7 @@ function Slides({ slides, parts, color, placeKey, freeToSkip, saving, onFinish }
   useEffect(() => {
     if (!moved.current) return
     slideRef.current.querySelector('h2').focus({ preventScroll: true })
+    slideRef.current.scrollTop = 0 // when maximized, the deck itself scrolls
     slideRef.current.scrollIntoView({ block: 'start' })
   }, [place.index])
 
@@ -115,11 +118,17 @@ function Slides({ slides, parts, color, placeKey, freeToSkip, saving, onFinish }
   }
 
   return (
-    <div className="note-deck" ref={slideRef}>
+    <div className={`note-deck ${maximized ? 'maximized' : ''}`} ref={slideRef}>
       <section className="student-progress">
         <div className="progress-row">
           <span>Slide {place.index + 1} of {slides.length}</span>
           <strong>{Math.round(((place.index + 1) / slides.length) * 100)}%</strong>
+          <button type="button" className="note-maximize" onClick={() => setMaximized(!maximized)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={maximized ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} />
+            </svg>
+            {maximized ? 'Minimize' : 'Maximize'}
+          </button>
         </div>
         <div className="progress-track"><span style={{ width: `${((place.index + 1) / slides.length) * 100}%` }}></span></div>
       </section>
@@ -134,7 +143,7 @@ function Slides({ slides, parts, color, placeKey, freeToSkip, saving, onFinish }
         <button className="secondary-btn" disabled={place.index === 0} onClick={() => go(place.index - 1)}>← Previous</button>
         <span role="status">{hint}</span>
         {isLast
-          ? <button className="primary-btn" disabled={!canGoOn || saving} onClick={onFinish}>{saving ? 'Saving...' : 'Finish Topic 🎉'}</button>
+          ? <button className="primary-btn" disabled={!canGoOn || saving} onClick={() => { setMaximized(false); onFinish() }}>{saving ? 'Saving...' : 'Finish Topic 🎉'}</button>
           : <button className="primary-btn" disabled={!canGoOn} onClick={() => go(place.index + 1)}>{slide.intro ? 'Start 🚀' : 'Next →'}</button>}
       </div>
     </div>

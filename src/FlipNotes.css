@@ -1,6 +1,31 @@
 .note-deck { max-width: 980px; scroll-margin-top: 16px; }
 .note-deck .student-progress { margin-bottom: 20px; }
 
+.note-deck .progress-row { align-items: center; gap: 14px; }
+.note-deck .progress-row strong { margin-left: auto; }
+
+.note-maximize { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #d9ccfa; border-radius: 10px; background: #f8f5ff; color: #6a3fd6; font-size: 13px; font-weight: 800; cursor: pointer; }
+.note-maximize:hover { background: #ece4ff; }
+.note-maximize svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.note-deck.maximized {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  padding: 20px max(16px, calc((100vw - 1240px) / 2)) 0;
+  overflow-y: auto;
+  background: #faf9ff;
+}
+.maximized .student-progress { flex-shrink: 0; padding: 14px 22px 0; }
+.maximized .note-slide, .maximized .note-intro { flex: 1 0 auto; }
+.maximized .note-nav { position: sticky; bottom: 0; flex-shrink: 0; margin-top: 0; padding: 16px 0; background: #faf9ff; }
+.maximized .note-intro h2 { font-size: clamp(26px, 3.4vw, 44px); }
+.maximized .note-intro p { font-size: clamp(17px, 1.6vw, 21px); }
+.maximized .flip-back span, .maximized .flip-text { font-size: 16px; }
+
 .note-slide { min-height: 340px; padding: 30px; border: 1px solid #eeeaf6; border-radius: 22px; background: white; }
 .note-slide h2 { margin: 0 0 22px; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.35; outline: none; }
 .note-slide h2 img { width: 44px; height: 44px; margin-right: 12px; vertical-align: middle; }
