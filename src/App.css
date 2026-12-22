@@ -8,26 +8,12 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 
 .app { width: 100%; overflow: hidden; }
 
-.navbar {
-  height: 82px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: #0c0920cc;
-}
-
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; line-height: 1.1; }
 .brand-icon { background: linear-gradient(135deg, #0b7a58, var(--accent)); color: white; width: 39px; height: 39px; border-radius: 13px; display: grid; place-items: center; font-size: 23px; }
 .brand-purple { color: var(--accent-text); }
 .brand small { display: block; font-size: 8px; letter-spacing: 2px; color: var(--muted); margin-top: 4px; }
 
-.navbar nav { display: flex; gap: 30px; align-items: center; }
-.navbar nav a { font-size: 13px; font-weight: 800; color: var(--muted); }
-.navbar nav a:hover, .navbar nav .nav-active { color: var(--accent-text); }
 
-.nav-actions { display: flex; gap: 10px; }
 .login-btn, .signup-btn, .primary-btn, .secondary-btn, .topic-btn, .arena-btn {
   border: 0; border-radius: 13px; padding: 12px 19px; font-weight: 900;
 }
@@ -160,8 +146,6 @@ footer { border-top: 1px solid var(--border); padding: 30px 8%; display: flex; a
 footer p, footer > span { color: var(--muted); font-size: 11px; }
 
 @media (max-width: 850px) {
-  .navbar { padding: 15px 5%; height: auto; flex-wrap: wrap; gap: 18px; }
-  .navbar nav { order: 3; width: 100%; justify-content: center; gap: 17px; flex-wrap: wrap; }
   .hero { padding: 55px 7%; grid-template-columns: 1fr; text-align: center; }
   .hero-content > p { margin: auto; }
   .hero-actions, .hero-proof { justify-content: center; }
@@ -174,8 +158,6 @@ footer p, footer > span { color: var(--muted); font-size: 11px; }
 }
 
 @media (max-width: 550px) {
-  .nav-actions { margin-left: auto; }
-  .navbar nav { font-size: 11px; }
   .hero h1 { font-size: 52px; }
   .portal { width: 230px; height: 230px; }
   .hero-byte { width: 140px; height: 140px; bottom: 44px; }
