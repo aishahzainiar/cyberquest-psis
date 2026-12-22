@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import { bestByTopic, percentOf } from './lib/quizAttempts'
 import './App.css'
 import './ManageClasses.css'
 import './Student.css'
@@ -10,7 +11,8 @@ async function fetchDashboard(lecturerId) {
     supabase
       .from('lecturer_classes')
       .select(`classes(id, class_name, student_enrolments(
-        profiles(id, full_name, user_id_number, role, learning_progress(topic_id, notes_completed))
+        profiles(id, full_name, user_id_number, role, learning_progress(topic_id, notes_completed),
+          quiz_attempts(topic_id, status, score, max_score))
       ))`)
       .eq('lecturer_id', lecturerId),
     supabase.from('topics').select('id, topic_number, title').eq('is_active', true).order('topic_number'),
@@ -29,6 +31,7 @@ async function fetchDashboard(lecturerId) {
         .filter((student) => student?.role === 'student')
         .map((student) => ({
           ...student,
+          best: bestByTopic(student.quiz_attempts),
           done: student.learning_progress.filter((row) => row.notes_completed).map((row) => row.topic_id),
         }))
         .sort((a, b) => a.full_name.localeCompare(b.full_name)),
@@ -37,11 +40,7 @@ async function fetchDashboard(lecturerId) {
   return { classes, topics: topics.data }
 }
 
-function ClassProgress({ students, topics }) {
-  if (students.length === 0) {
-    return <p className="class-empty">No students are enrolled in this class yet.</p>
-  }
-
+function NotesProgress({ students, topics }) {
   const countDone = (student) => topics.filter((topic) => student.done.includes(topic.id)).length
   const possible = students.length * topics.length
   const total = students.reduce((sum, student) => sum + countDone(student), 0)
@@ -92,10 +91,58 @@ function ClassProgress({ students, topics }) {
   )
 }
 
+function QuizScores({ students, topics }) {
+  const scores = students.flatMap((student) =>
+    topics.filter((topic) => student.best[topic.id]).map((topic) => percentOf(student.best[topic.id]))
+  )
+  const average = scores.length
+    ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length)
+    : null
+
+  return (
+    <>
+      <section className="student-progress">
+        <div className="progress-row">
+          <span>Average of best quiz scores · {scores.length} quiz{scores.length === 1 ? '' : 'zes'} completed</span>
+          <strong>{average === null ? 'No scores yet' : `${average}%`}</strong>
+        </div>
+        <div className="progress-track"><span style={{ width: `${average ?? 0}%` }}></span></div>
+      </section>
+
+      <div className="class-table-wrap">
+        <table className="class-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Student ID</th>
+              {topics.map((topic) => (
+                <th key={topic.id} title={topic.title}>Topic {topic.topic_number}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {students.map((student) => (
+              <tr key={student.id}>
+                <td><strong>{student.full_name}</strong></td>
+                <td>{student.user_id_number || '–'}</td>
+                {topics.map((topic) => {
+                  const best = student.best[topic.id]
+                  return <td key={topic.id}>{best ? `${Number(best.score)}/${Number(best.max_score)}` : '–'}</td>
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
+
 export default function LecturerDashboard() {
   const { profile } = useOutletContext()
   const [data, setData] = useState(null)
   const [classId, setClassId] = useState('')
+  const [view, setView] = useState('notes')
 
   useEffect(() => {
     let mounted = true
@@ -133,8 +180,18 @@ export default function LecturerDashboard() {
             <select id="lecturer-class" value={current.id} onChange={(e) => setClassId(e.target.value)}>
               {classes.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
+            <select aria-label="Show" value={view} onChange={(e) => setView(e.target.value)}>
+              <option value="notes">Notes progress</option>
+              <option value="quiz">Best quiz scores</option>
+            </select>
           </div>
-          <ClassProgress students={current.students} topics={data.topics} />
+          {current.students.length === 0 ? (
+            <p className="class-empty">No students are enrolled in this class yet.</p>
+          ) : view === 'quiz' ? (
+            <QuizScores students={current.students} topics={data.topics} />
+          ) : (
+            <NotesProgress students={current.students} topics={data.topics} />
+          )}
         </>
       )}
     </>

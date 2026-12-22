@@ -12,6 +12,8 @@ import LecturerDashboard from './LecturerDashboard'
 import StudentLayout from './StudentLayout'
 import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
+import QuizArena from './QuizArena'
+import TopicQuiz from './TopicQuiz'
 import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
 import ManageClasses from './ManageClasses'
@@ -175,7 +177,7 @@ function HomePage() {
             <h2>Think fast. <span>Score high!</span></h2>
             <p>Challenge yourself with 100 questions across five cybersecurity topics.</p>
           </div>
-          <button className="arena-btn" onClick={() => alert('Quiz Arena coming soon!')}>Enter Quiz Arena →</button>
+          <Link className="arena-btn" to="/student/quiz">Enter Quiz Arena →</Link>
         </section>
       </main>
 
@@ -209,6 +211,8 @@ function App() {
       <Route path="/student" element={<StudentLayout />}>
         <Route index element={<StudentDashboard />} />
         <Route path="topics/:topicNumber" element={<TopicNotes />} />
+        <Route path="quiz" element={<QuizArena />} />
+        <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
       </Route>
       <Route path="*" element={<HomePage />} />
     </Routes>

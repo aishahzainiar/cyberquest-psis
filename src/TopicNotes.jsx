@@ -85,6 +85,7 @@ function TopicContent({ topicNumber }) {
             <button className={done ? 'secondary-btn' : 'primary-btn'} disabled={saving} onClick={() => setDone(!done)}>
               {saving ? 'Saving...' : done ? 'Mark as not complete' : 'Mark as complete'}
             </button>
+            <Link className="secondary-btn" to={`/student/quiz/${topic.topic_number}`}>🧠 Take the Quiz</Link>
           </div>
         </>
       )}
