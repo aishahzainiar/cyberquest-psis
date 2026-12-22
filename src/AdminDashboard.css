@@ -2,16 +2,15 @@
 .admin-layout {
   min-height: 100vh;
   display: flex;
-  background: #faf9ff;
-  color: #26334a;
+  color: var(--text);
   font-family: 'Nunito', sans-serif;
 }
 
 .admin-sidebar {
   width: 250px;
   flex-shrink: 0;
-  background: white;
-  border-right: 1px solid #eee9f6;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
   padding: 28px 18px;
   display: flex;
   flex-direction: column;
@@ -21,17 +20,17 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--display);
   font-weight: 900;
   font-size: 17px;
   margin-bottom: 48px;
 }
 
 .admin-logo > span { font-size: 34px; }
-.admin-logo div span { color: #8057e8; }
+.admin-logo div span { color: var(--accent-text); }
 .admin-logo small {
   display: block;
-  color: #9990b3;
+  color: var(--muted);
   font-size: 9px;
   letter-spacing: 2px;
 }
@@ -39,7 +38,7 @@
 .sidebar-label {
   font-size: 10px;
   font-weight: 900;
-  color: #aaa4b9;
+  color: var(--muted);
   letter-spacing: 1.5px;
   padding-left: 12px;
 }
@@ -49,7 +48,7 @@
   padding: 13px 12px;
   margin: 4px 0;
   border-radius: 11px;
-  color: #74748a;
+  color: var(--muted);
   text-decoration: none;
   font-size: 13px;
   font-weight: 800;
@@ -57,16 +56,16 @@
 
 .sidebar-link:hover,
 .sidebar-link.active {
-  background: #f1ecff;
-  color: #8057e8;
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .sidebar-bottom { margin-top: auto; }
 .sidebar-bottom button {
   width: 100%;
   border: 0;
-  background: #fff0f2;
-  color: #d45b70;
+  background: var(--red-soft);
+  color: var(--red-text);
   border-radius: 11px;
   padding: 13px;
   font-weight: 900;
@@ -87,20 +86,20 @@
 }
 
 .admin-eyebrow {
-  color: #8057e8;
+  color: var(--accent-text);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 1.5px;
 }
 
 .admin-header h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--display);
   font-size: clamp(23px, 3vw, 32px);
   margin: 9px 0;
 }
 
 .admin-header p {
-  color: #858498;
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -110,14 +109,14 @@
   display: grid;
   place-items: center;
   border-radius: 17px;
-  background: #f1ecff;
+  background: var(--accent-soft);
   font-size: 27px;
 }
 
 .admin-welcome {
   padding: 30px 35px;
   border-radius: 22px;
-  background: linear-gradient(110deg, #eee8ff, #ddf8fc);
+  background: linear-gradient(110deg, var(--accent-soft), var(--cyan-soft));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -125,27 +124,27 @@
 }
 
 .admin-welcome span {
-  color: #8057e8;
+  color: var(--accent-text);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
 .admin-welcome h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--display);
   font-size: 25px;
   margin: 12px 0;
 }
 
 .admin-welcome p {
-  color: #77788c;
+  color: var(--muted);
   font-size: 13px;
 }
 
 .admin-welcome-bot { font-size: 85px; }
 
 .admin-section-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--display);
   font-size: 21px;
   margin-bottom: 20px;
 }
@@ -159,8 +158,8 @@
 .admin-card {
   padding: 25px;
   border-radius: 18px;
-  border: 1px solid #eeeaf6;
-  background: white;
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 
 a.admin-card {
@@ -168,7 +167,7 @@ a.admin-card {
   text-decoration: none;
 }
 
-a.admin-card:hover { border-color: #8057e8; }
+a.admin-card:hover { border-color: var(--accent-text); }
 
 .admin-card-icon {
   width: 53px;
@@ -179,25 +178,25 @@ a.admin-card:hover { border-color: #8057e8; }
   font-size: 27px;
 }
 
-.admin-card.lavender .admin-card-icon { background: #f1ecff; }
-.admin-card.cyan .admin-card-icon { background: #ddf8fc; }
-.admin-card.mint .admin-card-icon { background: #ddf7e8; }
-.admin-card.pink .admin-card-icon { background: #ffe5ee; }
+.admin-card.lavender .admin-card-icon { background: var(--accent-soft); }
+.admin-card.cyan .admin-card-icon { background: var(--cyan-soft); }
+.admin-card.mint .admin-card-icon { background: var(--green-soft); }
+.admin-card.pink .admin-card-icon { background: var(--pink-soft); }
 
 .admin-card h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--display);
   margin: 18px 0 8px;
 }
 
 .admin-card p {
-  color: #858498;
+  color: var(--muted);
   font-size: 13px;
   min-height: 40px;
 }
 
 .admin-card > span {
   display: inline-block;
-  color: #8057e8;
+  color: var(--accent-text);
   font-size: 12px;
   font-weight: 900;
   margin-top: 12px;
@@ -206,7 +205,7 @@ a.admin-card:hover { border-color: #8057e8; }
 .admin-footer {
   padding-top: 35px;
   text-align: center;
-  color: #aaa4b9;
+  color: var(--muted);
   font-size: 11px;
 }
 

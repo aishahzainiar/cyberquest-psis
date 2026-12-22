@@ -6,6 +6,7 @@ import Login from './Login'
 import Register from './Register'
 import { Link, Routes, Route } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
+import { pictureUrl } from './noteArt'
 import { topicCards } from './topicCards'
 import LecturerLayout from './LecturerLayout'
 import LecturerDashboard from './LecturerDashboard'
@@ -86,15 +87,15 @@ function HomePage() {
       <main>
         <section className="hero" id="home">
           <div className="hero-content">
-            <div className="welcome-pill">✨ YOUR CYBER ADVENTURE STARTS HERE</div>
+            <div className="welcome-pill">🌌 THE CYBER MULTIVERSE NEEDS YOU</div>
             <h1>
               Become a<br />
               <span>Cyber Hero.</span>
             </h1>
             <p>
-              Explore the cyber world, master security skills and
-              complete exciting missions. Your journey to becoming
-              a Cyber Guardian starts now!
+              Digital worlds are colliding and new threats are rising.
+              Master security skills, complete secret missions and
+              join the team that protects them all!
             </p>
 
             <div className="hero-actions">
@@ -117,9 +118,15 @@ function HomePage() {
 
           <div className="hero-visual">
             <div className="float-card float-top">⚡ Cyber Power!</div>
-            <div className="mascot-circle">
-              <div className="mascot">🤖</div>
-              <span className="mascot-spark">✦</span>
+            <div className="portal" aria-hidden="true">
+              <span className="portal-ring"></span>
+              <span className="portal-core"></span>
+              <img className="hero-byte" src={pictureUrl('🤖')} alt="" />
+              {['🦸‍♀️', '🧙', '🥷', '🦸‍♂️'].map((hero, index) => (
+                <img className={`hero-team team-${index + 1}`} key={hero} src={pictureUrl(hero)} alt="" />
+              ))}
+              <img className="hero-space space-1" src={pictureUrl('🪐')} alt="" />
+              <img className="hero-space space-2" src={pictureUrl('☄️')} alt="" />
             </div>
             <div className="float-card float-bottom">🛡️ BYTE is ready!</div>
             <div className="hero-decoration decoration-one">✦</div>

@@ -1,10 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Russo+One&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
-
+/* The site theme: change the colours here. */
 :root {
+  --bg: #0c0920;
+  --surface: #1a1438;
+  --surface-2: #221a47;
+  --border: #40346f;
+  --text: #f3efff;
+  --muted: #b9aedb;
+
+  --accent: #7c3aed;      /* buttons, with white text */
+  --accent-text: #c9aeff;
+  --accent-soft: #30245f;
+  --glow: #45e6a8;        /* portal green: progress and highlights */
+  --gold: #ffd166;
+
+  --green-text: #74f0bd;
+  --green-soft: #14443c;
+  --gold-text: #ffdc85;
+  --gold-soft: #4a3716;
+  --red-text: #ffa3b5;
+  --red-soft: #4c1c34;
+  --pink-soft: #51204a;
+  --cyan-soft: #143f5c;
+
+  --display: 'Russo One', 'Nunito', sans-serif;
+
+  color-scheme: dark;
   font-family: 'Nunito', sans-serif;
-  color: #26334a;
-  background: #ffffff;
+  color: var(--text);
+  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -36,4 +61,22 @@ body {
 
 button, input, textarea, select {
   font: inherit;
+}
+
+/* Stars and nebula behind every page. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1.5px 1.5px at 40px 60px, #ffffff, transparent),
+    radial-gradient(1px 1px at 130px 180px, #ffffffb0, transparent),
+    radial-gradient(2px 2px at 210px 90px, #ffd166c0, transparent),
+    radial-gradient(1px 1px at 270px 230px, #ffffff90, transparent),
+    radial-gradient(1.5px 1.5px at 90px 270px, #45e6a8a0, transparent),
+    radial-gradient(circle at 85% 10%, #6d28d955, transparent 42%),
+    radial-gradient(circle at 8% 85%, #0f9d7440, transparent 40%),
+    radial-gradient(circle at 60% 100%, #b4236a33, transparent 40%);
+  background-size: 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, auto, auto, auto;
 }
