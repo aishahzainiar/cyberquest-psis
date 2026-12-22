@@ -22,12 +22,11 @@
 .sim-labs .sim-facts { margin-top: 4px; color: var(--accent-text); font-weight: 700; }
 .sim-labs .sim-due { color: var(--gold); font-weight: 800; }
 .sim-labs .sim-late { color: var(--red-text); font-weight: 800; }
-.sim-labs a.topic-btn { flex-shrink: 0; width: auto; margin: 0; padding: 11px 18px; }
-.sim-labs a.topic-btn.done { background: #3b3850; color: #cdc9dc; box-shadow: none; }
-.sim-locked { padding: 34px 22px; border: 2px dashed var(--border); border-radius: 18px; text-align: center; }
-.sim-locked img { width: 64px; height: 64px; }
-.sim-locked h2 { margin: 10px 0 6px; font-family: var(--display); font-size: 1.25rem; }
-.sim-locked p { margin: 0; color: var(--muted); }
+.sim-labs .topic-btn { flex-shrink: 0; width: auto; margin: 0; padding: 11px 18px; }
+.sim-labs li.locked { border-style: dashed; }
+.sim-labs li.locked > img { filter: grayscale(1); opacity: .6; }
+.sim-labs .topic-btn:disabled, .sim-labs a.topic-btn.done { background: #3b3850; color: #cdc9dc; box-shadow: none; }
+.sim-labs .topic-btn:disabled { filter: none; cursor: not-allowed; }
 
 /* Lecturer page */
 .sim-settings { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }

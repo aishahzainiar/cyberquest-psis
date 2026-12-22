@@ -15,5 +15,5 @@ export const modeOf = (id) => MODES.find((mode) => mode.id === id)
 
 // PGRST202, PGRST205 and 42P01: supabase/simulators.sql has not been run yet.
 export const simError = (error) => (['PGRST202', 'PGRST205', '42P01'].includes(error.code)
-  ? 'The simulator is not ready yet. Run supabase/simulators.sql and the simulator content first.'
+  ? 'The simulator is not ready yet. Run supabase/simulators.sql, the simulator content and supabase/sim_catalogue.sql first.'
   : error.message)

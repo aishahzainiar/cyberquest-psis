@@ -9,26 +9,23 @@ import './Student.css'
 import './Labs.css'
 import './Sims.css'
 
-// The database gives a student only the labs that are open for their class.
+// Every lab, open or locked. The database keeps the data and tasks of a locked lab hidden.
 async function fetchLabs(studentId) {
-  const [labs, open, answers] = await Promise.all([
-    supabase
-      .from('sim_labs')
-      .select('id, tool, mode, lab_number, title, tagline, picture, minutes, xp_reward, sim_tasks(task_number)')
-      .order('lab_number'),
-    supabase.rpc('my_open_sims'),
+  const [labs, answers] = await Promise.all([
+    supabase.rpc('sim_catalogue'),
     supabase.from('sim_answers').select('lab_id').eq('student_id', studentId),
   ])
-  const error = labs.error || open.error || answers.error
+  const error = labs.error || answers.error
   if (error) return { error }
   return {
-    labs: labs.data.map(({ sim_tasks: tasks, ...lab }) => ({
-      ...lab,
-      total: tasks.length,
-      solved: answers.data.filter((row) => row.lab_id === lab.id).length,
-      due: open.data.find((row) => row.lab_id === lab.id)?.due_at,
-    })),
+    labs: labs.data.map((lab) => ({ ...lab, solved: answers.data.filter((row) => row.lab_id === lab.id).length })),
   }
+}
+
+function tabNote(labs) {
+  const open = labs.filter((lab) => lab.is_open)
+  if (open.length === 0) return '🔒 Locked'
+  return `${open.filter((lab) => lab.solved === lab.total).length} of ${open.length} open labs done`
 }
 
 export default function SimHub() {
@@ -38,12 +35,18 @@ export default function SimHub() {
 
   useEffect(() => {
     let mounted = true
-    fetchLabs(profile.id).then((result) => { if (mounted) setData(result) })
-    return () => { mounted = false }
+    const load = () => fetchLabs(profile.id).then((result) => { if (mounted) setData(result) })
+    load()
+    // A lab that was just opened unlocks when the student comes back to this page.
+    window.addEventListener('focus', load)
+    return () => {
+      mounted = false
+      window.removeEventListener('focus', load)
+    }
   }, [profile.id])
 
   const labs = data?.labs ?? []
-  const tool = TOOLS.find((item) => item.id === chosen) ?? TOOLS.find((item) => labs.some((lab) => lab.tool === item.id)) ?? TOOLS[0]
+  const tool = TOOLS.find((item) => item.id === chosen) ?? TOOLS.find((item) => labs.some((lab) => lab.is_open && lab.tool === item.id)) ?? TOOLS[0]
   const mine = labs.filter((lab) => lab.tool === tool.id)
 
   return (
@@ -61,16 +64,9 @@ export default function SimHub() {
 
       {data?.labs && (
         <>
-          <SimTabs tool={tool} onChange={setChosen} note={(item) => {
-            const list = labs.filter((lab) => lab.tool === item.id)
-            return list.length ? `${list.filter((lab) => lab.solved === lab.total).length} of ${list.length} labs done` : '🔒 Not open yet'
-          }} />
-          {mine.length === 0 && (
-            <div className="sim-locked">
-              <img src={pictureUrl('🔒')} alt="" />
-              <h2>{tool.name} is not open yet</h2>
-              <p>Your lecturer opens the labs for your class. Come back when your lecturer gives you a task.</p>
-            </div>
+          <SimTabs tool={tool} onChange={setChosen} note={(item) => tabNote(labs.filter((lab) => lab.tool === item.id))} />
+          {mine.some((lab) => !lab.is_open) && (
+            <p className="student-status">🔒 A locked lab opens when your lecturer gives your class access.</p>
           )}
           {MODES.map((mode) => {
             const list = mine.filter((lab) => lab.mode === mode.id)
@@ -81,17 +77,19 @@ export default function SimHub() {
                 <ul className="sim-labs">
                   {list.map((lab) => {
                     const done = lab.solved === lab.total
-                    const late = !done && lab.due && new Date(lab.due) < new Date()
+                    const late = !done && lab.due_at && new Date(lab.due_at) < new Date()
                     return (
-                      <li key={lab.id}>
+                      <li key={lab.id} className={lab.is_open ? '' : 'locked'}>
                         <img src={pictureUrl(lab.picture)} alt="" />
                         <div>
                           <h3>{lab.title}</h3>
                           <p>{lab.tagline}</p>
                           <p className="sim-facts">{lab.solved} of {lab.total} tasks · About {lab.minutes} min · {lab.xp_reward} XP</p>
-                          {lab.due && !done && <p className={late ? 'sim-late' : 'sim-due'}>{late ? 'Late! It was due' : 'Due'} {dueText(lab.due)}</p>}
+                          {lab.due_at && !done && <p className={late ? 'sim-late' : 'sim-due'}>{late ? 'Late! It was due' : 'Due'} {dueText(lab.due_at)}</p>}
                         </div>
-                        <Link className={`topic-btn ${done ? 'done' : ''}`} to={`/student/simulators/${lab.id}`}>{done ? '✓ Open Again' : lab.solved > 0 ? 'Continue →' : 'Start →'}</Link>
+                        {lab.is_open
+                          ? <Link className={`topic-btn ${done ? 'done' : ''}`} to={`/student/simulators/${lab.id}`}>{done ? '✓ Open Again' : lab.solved > 0 ? 'Continue →' : 'Start →'}</Link>
+                          : <button type="button" className="topic-btn" disabled>🔒 Locked</button>}
                       </li>
                     )
                   })}
