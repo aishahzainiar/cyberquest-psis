@@ -10,7 +10,7 @@ export default function AdminLayout() {
         <NavLink className="sidebar-link" to="/admin/lecturers">👩‍🏫 Manage Lecturers</NavLink>
         <NavLink className="sidebar-link" to="/admin/classes">🏫 Manage Classes</NavLink>
         <NavLink className="sidebar-link" to="/admin/students">🎓 Manage Students</NavLink>
-        <a className="sidebar-link" href="/admin#analytics">📊 Analytics</a>
+        <NavLink className="sidebar-link" to="/admin/analytics">📊 Analytics</NavLink>
       </PortalLayout>
     </RequireRole>
   )

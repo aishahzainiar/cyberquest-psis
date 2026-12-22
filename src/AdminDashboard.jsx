@@ -47,12 +47,12 @@ export default function AdminDashboard() {
           <span>Open →</span>
         </Link>
 
-        <article className="admin-card pink" id="analytics">
+        <Link className="admin-card pink" to="/admin/analytics">
           <div className="admin-card-icon">📊</div>
           <h3>Learning Analytics</h3>
           <p>Monitor learning progress and performance.</p>
-          <span>Coming next →</span>
-        </article>
+          <span>Open →</span>
+        </Link>
       </section>
 
       <footer className="admin-footer">

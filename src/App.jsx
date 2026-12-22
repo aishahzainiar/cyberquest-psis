@@ -22,6 +22,7 @@ import AdminDashboard from './AdminDashboard'
 import ManageClasses from './ManageClasses'
 import ManageLecturers from './ManageLecturers'
 import ManageStudents from './ManageStudents'
+import Analytics from './Analytics'
 
 const DASHBOARDS = { admin: '/admin', lecturer: '/lecturer', student: '/student' }
 
@@ -207,6 +208,7 @@ function App() {
         <Route path="lecturers" element={<ManageLecturers />} />
         <Route path="classes" element={<ManageClasses />} />
         <Route path="students" element={<ManageStudents />} />
+        <Route path="analytics" element={<Analytics />} />
       </Route>
       <Route path="/lecturer" element={<LecturerLayout />}>
         <Route index element={<LecturerDashboard />} />
