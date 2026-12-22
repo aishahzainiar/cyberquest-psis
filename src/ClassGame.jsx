@@ -3,7 +3,7 @@ import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
 import { useRoom } from './lib/useRoom'
 import { useMaximize } from './lib/useMaximize'
-import { dragonText, playerName, prizeText, themeOf } from './classThemes'
+import { dragonText, dueText, playerName, prizeText, themeOf } from './classThemes'
 import Avatar from './Avatar'
 import RewardNotice from './RewardNotice'
 import { BossBar, RoomClock, RoomPodium, RoomTracks } from './RoomBoard'
@@ -57,13 +57,15 @@ function Room({ roomId }) {
 
   const theme = themeOf(state.theme)
   const me = state.players.find((player) => player.is_me)
+  // The last answer and prize of homework are shown before its end screen.
+  const playing = state.status === 'playing' || (state.homework && Boolean(answered || prize))
   const news = state.news && state.news.id !== readNews ? state.news : null
 
   return (
     <div ref={frameRef} className={`game room room-${state.theme} ${maximized ? 'maximized' : ''}`}>
       <div className="game-top">
         <strong>{state.title}</strong>
-        <span>{state.status === 'playing' && <RoomClock deadline={deadline} />}</span>
+        <span>{playing && (state.homework ? `Due ${dueText(state.due)}` : <RoomClock deadline={deadline} />)}</span>
         <button type="button" className="note-maximize" onClick={() => setMaximized(!maximized)}>{maximized ? 'Minimize' : 'Maximize'}</button>
       </div>
       {offline && <div className="game-feedback wrong" role="alert"><p>No connection. Trying again...</p></div>}
@@ -78,12 +80,13 @@ function Room({ roomId }) {
         </section>
       )}
 
-      {state.status === 'playing' && (
+      {playing && (
         <>
           <div className="room-score">
             <Avatar picture={me.avatar} color={me.avatar_color} size={40} />
             <strong>{state.score} {theme.unit}</strong>
             <span>Rank {me.rank} of {state.player_count}</span>
+            {state.homework && <span>✅ {state.solved} of {state.question_count} solved</span>}
             {state.streak > 1 && <span className="room-streak">🔥 {state.streak} in a row</span>}
           </div>
           {news && (
@@ -119,17 +122,23 @@ function Room({ roomId }) {
         </>
       )}
 
-      {state.status === 'ended' && (
+      {state.status === 'ended' && !playing && (
         <section className="room-end" role="status">
-          <h1>{state.boss ? dragonText(state.boss) : `You finished in place ${me.rank}!`}</h1>
+          <h1>{endTitle(state, me)}</h1>
           <RoomPodium players={state.players} theme={theme} />
           <p>You scored <strong>{state.score} {theme.unit}</strong> and solved <strong>{state.solved} of {state.question_count}</strong> questions.</p>
+          {state.homework && !state.closed && <p>Your classmates can still play, so the ranks may change until {dueText(state.due)}.</p>}
           <RewardNotice studentId={profile.id} eventKey={state.event_key} />
           <Link className="primary-btn" to="/student">Back to My Dashboard</Link>
         </section>
       )}
     </div>
   )
+}
+
+function endTitle(state, me) {
+  if (state.homework && !state.closed) return 'Homework done! 🎉'
+  return state.boss ? dragonText(state.boss) : `You finished in place ${me.rank}!`
 }
 
 function Question({ question, sending, onAnswer }) {

@@ -162,3 +162,6 @@ a.class-btn { display: inline-block; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .track > i, .boss-hp i { transition: none; }
 }
+
+.room h1.room-homework { margin: 0 0 16px; font-size: 24px; }
+.maker-card .class-actions { flex-wrap: wrap; }

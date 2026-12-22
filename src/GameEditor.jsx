@@ -112,7 +112,7 @@ function Editor({ gameId }) {
       : await supabase.from('class_games').insert(values)
     setSaving(false)
     if (saveError) setError(`Could not save the game: ${saveError.message}`)
-    else navigate(home, { state: { notice: `"${values.title}" is saved. Choose Play Live to start it.` } })
+    else navigate(home, { state: { notice: `"${values.title}" is saved. Now play it live or give it as homework.` } })
   }
 
   if (loading) return <p className="class-empty">Loading the game...</p>

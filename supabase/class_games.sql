@@ -1,5 +1,6 @@
 -- Game Maker: lecturers and admins write a set of questions, choose a theme and
--- open a live room. Students join with a 6-digit code.
+-- open a live room. Students join with a 6-digit code. Or they give the game to a class as
+-- homework: each student plays alone until every question is solved, before the due time.
 -- Run supabase/xp_badges.sql and supabase/user_profile.sql first. Safe to run more than once.
 -- XP: up to 20 for each game, for the share of its questions that the student got right.
 -- Playing the same game again adds only the difference. Theme points give no XP.
@@ -80,6 +81,12 @@ create table if not exists public.game_rooms (
 );
 create unique index if not exists game_rooms_open_code on public.game_rooms (code) where status <> 'ended';
 create index if not exists game_rooms_host on public.game_rooms (host_id, created_at);
+
+-- A room with a class is homework. xp_key keeps the XP of a game together after the game is deleted.
+alter table public.game_rooms
+  add column if not exists class_id uuid references public.classes (id) on delete cascade,
+  add column if not exists xp_key uuid;
+create index if not exists game_rooms_class on public.game_rooms (class_id);
 
 -- Questions are counted from 1 in queue, solved and missed.
 create table if not exists public.game_room_players (
@@ -169,6 +176,43 @@ begin
 end;
 $$;
 
+-- Gives one student the XP of a game. Only the difference to earlier plays is added.
+create or replace function public.pay_game_xp(p_room public.game_rooms, p_student uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_class uuid;
+  v_key text := 'classgame:' || coalesce(p_room.xp_key, p_room.game_id, p_room.id) || ':' || p_student || ':';
+  v_xp integer;
+  v_paid integer;
+begin
+  perform pg_advisory_xact_lock(hashtextextended('class game xp' || p_student::text, 0));
+  select ceil(20.0 * cardinality(p.solved) / jsonb_array_length(p_room.questions)) into v_xp
+  from public.game_room_players p
+  where p.room_id = p_room.id and p.student_id = p_student and not p.removed;
+  select coalesce(sum(x.xp_earned), 0) into v_paid
+  from public.xp_transactions x
+  where x.student_id = p_student and starts_with(x.event_key, v_key);
+  select e.class_id into v_class
+  from public.student_enrolments e
+  join public.classes c on c.id = e.class_id
+  where e.student_id = p_student and c.is_active
+  order by e.enrolled_at desc nulls last
+  limit 1;
+
+  if v_class is not null and v_xp > v_paid then
+    insert into public.xp_transactions (student_id, class_id, source_type, event_key, xp_earned, description)
+    values (p_student, v_class, 'bonus', v_key || p_room.id, v_xp - v_paid,
+      case when p_room.class_id is null then 'Class game: ' else 'Homework: ' end || p_room.title)
+    on conflict (event_key) do nothing;
+    perform public.award_student_rewards(p_student);
+  end if;
+end;
+$$;
+
 -- Ends a game and gives XP. Only the first caller finds the room still playing.
 create or replace function public.close_game_room(p_room uuid, p_now boolean)
 returns void
@@ -178,11 +222,7 @@ set search_path = ''
 as $$
 declare
   v_room public.game_rooms;
-  v_player record;
-  v_class uuid;
-  v_key text;
-  v_xp integer;
-  v_paid integer;
+  v_student uuid;
 begin
   update public.game_rooms r
   set status = 'ended', ends_at = least(r.ends_at, now())
@@ -192,32 +232,12 @@ begin
     return;
   end if;
 
-  for v_player in
-    select p.student_id, cardinality(p.solved) as solved
-    from public.game_room_players p
+  for v_student in
+    select p.student_id from public.game_room_players p
     where p.room_id = p_room and not p.removed and cardinality(p.solved) > 0
     order by p.student_id
   loop
-    v_class := null;
-    select e.class_id into v_class
-    from public.student_enrolments e
-    join public.classes c on c.id = e.class_id
-    where e.student_id = v_player.student_id and c.is_active
-    order by e.enrolled_at desc nulls last
-    limit 1;
-
-    v_key := 'classgame:' || coalesce(v_room.game_id, v_room.id) || ':' || v_player.student_id || ':';
-    v_xp := ceil(20.0 * v_player.solved / jsonb_array_length(v_room.questions));
-    select coalesce(sum(x.xp_earned), 0) into v_paid
-    from public.xp_transactions x
-    where x.student_id = v_player.student_id and starts_with(x.event_key, v_key);
-
-    if v_class is not null and v_xp > v_paid then
-      insert into public.xp_transactions (student_id, class_id, source_type, event_key, xp_earned, description)
-      values (v_player.student_id, v_class, 'bonus', v_key || v_room.id, v_xp - v_paid, 'Class game: ' || v_room.title)
-      on conflict (event_key) do nothing;
-      perform public.award_student_rewards(v_player.student_id);
-    end if;
+    perform public.pay_game_xp(v_room, v_student);
   end loop;
 end;
 $$;
@@ -234,6 +254,8 @@ as $$
     'id', p_room.id, 'title', p_room.title, 'theme', p_room.theme, 'status', p_room.status,
     'question_count', jsonb_array_length(p_room.questions),
     'seconds_left', greatest(0, ceil(extract(epoch from p_room.ends_at - now())))::integer,
+    'homework', p_room.class_id is not null, 'due', p_room.ends_at,
+    'class_name', (select c.class_name from public.classes c where c.id = p_room.class_id),
     'player_count', count(*),
     'boss', case when p_room.theme = 'dragon' then jsonb_build_object(
       'number', coalesce(sum(p.score), 0) / p_room.boss_hp + 1,
@@ -263,18 +285,60 @@ begin
 
   perform pg_advisory_xact_lock(hashtextextended('game host' || auth.uid()::text, 0));
   delete from public.game_rooms r where r.host_id = auth.uid() and r.status = 'lobby';
-  for v_old in select r.id from public.game_rooms r where r.host_id = auth.uid() and r.status = 'playing' loop
+  for v_old in select r.id from public.game_rooms r where r.host_id = auth.uid()
+    and r.status = 'playing' and r.class_id is null loop
     perform public.close_game_room(v_old, true);
   end loop;
 
   loop
-    insert into public.game_rooms (host_id, game_id, code, title, theme, questions)
-    values (auth.uid(), v_game.id, (100000 + floor(random() * 900000))::integer::text,
+    insert into public.game_rooms (host_id, game_id, xp_key, code, title, theme, questions)
+    values (auth.uid(), v_game.id, v_game.id, (100000 + floor(random() * 900000))::integer::text,
       v_game.title, v_game.theme, v_game.questions)
     on conflict do nothing
     returning id into v_room;
     exit when v_room is not null;
   end loop;
+  return v_room;
+end;
+$$;
+
+-- Gives a game to a class as homework. Lecturers can choose only their own classes.
+create or replace function public.assign_homework(p_game uuid, p_class uuid, p_due timestamptz)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_game public.class_games;
+  v_room uuid := gen_random_uuid();
+begin
+  select g.* into v_game from public.class_games g where g.id = p_game and g.owner_id = auth.uid();
+  if v_game.id is null or not public.is_game_host() then
+    raise exception 'This game was not found.';
+  end if;
+  if not exists (
+    select 1 from public.classes c
+    where c.id = p_class and c.is_active and (
+      exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')
+      or exists (select 1 from public.lecturer_classes lc where lc.class_id = c.id and lc.lecturer_id = auth.uid())
+    )
+  ) then
+    raise exception 'Please choose one of your classes.';
+  end if;
+  if p_due is null or p_due < now() + interval '5 minutes' or p_due > now() + interval '90 days' then
+    raise exception 'The due time must be from 5 minutes to 90 days from now.';
+  end if;
+
+  perform pg_advisory_xact_lock(hashtextextended('game host' || auth.uid()::text, 0));
+  if exists (select 1 from public.game_rooms r
+    where r.game_id = p_game and r.class_id = p_class and r.status = 'playing' and r.ends_at > now()) then
+    raise exception 'This class already has this game as homework.';
+  end if;
+
+  insert into public.game_rooms (id, host_id, game_id, xp_key, class_id, code, title, theme, questions, status, ends_at, boss_hp)
+  values (v_room, auth.uid(), v_game.id, v_game.id, p_class, v_room::text, v_game.title, v_game.theme, v_game.questions,
+    'playing', p_due, 100 * greatest(1, (select count(*) from public.student_enrolments e where e.class_id = p_class)));
   return v_room;
 end;
 $$;
@@ -334,7 +398,15 @@ begin
         where p.room_id = p_room and not p.removed
       ) s
     ),
-    'questions', case when v_room.status = 'ended' then (
+    'waiting', case when v_room.class_id is not null then (
+      select coalesce(jsonb_agg(jsonb_build_object('id', u.id, 'full_name', u.full_name, 'number', u.user_id_number)
+        order by u.full_name), '[]'::jsonb)
+      from public.student_enrolments e
+      join public.profiles u on u.id = e.student_id and u.role = 'student'
+      where e.class_id = v_room.class_id
+        and not exists (select 1 from public.game_room_players p where p.room_id = p_room and p.student_id = u.id)
+    ) end,
+    'questions', case when v_room.status = 'ended' or v_room.class_id is not null then (
       select jsonb_agg(jsonb_build_object(
         'text', q.item ->> 'text',
         'answer', q.item -> 'options' ->> (q.item ->> 'answer')::integer,
@@ -371,7 +443,7 @@ begin
     raise exception 'Only students can join a class game.';
   end if;
   select r.* into v_room from public.game_rooms r
-  where r.code = p_code and (r.status = 'lobby' or (r.status = 'playing' and r.ends_at > now()));
+  where r.code = p_code and r.class_id is null and (r.status = 'lobby' or (r.status = 'playing' and r.ends_at > now()));
   if v_room.id is null then
     raise exception 'No open game has this code. Check the numbers and try again.';
   end if;
@@ -384,6 +456,61 @@ begin
   values (v_room.id, auth.uid(), public.shuffled_questions(jsonb_array_length(v_room.questions), null))
   on conflict do nothing;
   return v_room.id;
+end;
+$$;
+
+-- The homework of the caller's classes: everything open, and what was played and closed this week.
+create or replace function public.my_homework()
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room uuid;
+begin
+  for v_room in
+    select r.id from public.game_rooms r
+    join public.student_enrolments e on e.class_id = r.class_id and e.student_id = auth.uid()
+    where r.status = 'playing' and r.ends_at <= now()
+  loop
+    perform public.close_game_room(v_room, false);
+  end loop;
+
+  return (
+    select coalesce(jsonb_agg(jsonb_build_object(
+      'id', r.id, 'title', r.title, 'theme', r.theme, 'due', r.ends_at, 'open', r.status = 'playing',
+      'question_count', jsonb_array_length(r.questions), 'started', p.room_id is not null,
+      'solved', coalesce(cardinality(p.solved), 0)
+    ) order by r.status = 'playing' desc, r.ends_at), '[]'::jsonb)
+    from public.game_rooms r
+    join public.student_enrolments e on e.class_id = r.class_id and e.student_id = auth.uid()
+    join public.profiles u on u.id = e.student_id and u.role = 'student'
+    left join public.game_room_players p on p.room_id = r.id and p.student_id = auth.uid()
+    where r.status = 'playing' or (p.room_id is not null and r.ends_at > now() - interval '7 days')
+  );
+end;
+$$;
+
+create or replace function public.start_homework(p_room uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room public.game_rooms;
+begin
+  select r.* into v_room from public.game_rooms r
+  join public.student_enrolments e on e.class_id = r.class_id and e.student_id = auth.uid()
+  join public.profiles u on u.id = e.student_id and u.role = 'student'
+  where r.id = p_room and r.status = 'playing' and r.ends_at > now();
+  if v_room.id is null then
+    raise exception 'This homework is closed.';
+  end if;
+  insert into public.game_room_players (room_id, student_id, queue)
+  values (v_room.id, auth.uid(), public.shuffled_questions(jsonb_array_length(v_room.questions), null))
+  on conflict do nothing;
 end;
 $$;
 
@@ -410,7 +537,11 @@ begin
     'score', v_me.score, 'streak', v_me.streak, 'turn', v_me.turn, 'news', v_me.news,
     'solved', cardinality(v_me.solved), 'missed', cardinality(v_me.missed),
     'prize_ready', v_me.prize_ready,
-    'event_key', 'classgame:' || coalesce(v_room.game_id, v_room.id) || ':' || v_me.student_id || ':' || v_room.id,
+    'event_key', 'classgame:' || coalesce(v_room.xp_key, v_room.game_id, v_room.id) || ':' || v_me.student_id || ':' || v_room.id,
+    -- Homework ends for a student when every question is solved and the last prize is open.
+    'status', case when v_room.class_id is not null and cardinality(v_me.queue) = 0 and not v_me.prize_ready
+      then 'ended' else v_room.status end,
+    'closed', v_room.status = 'ended',
     'question', case when v_room.status = 'playing' then
       (v_room.questions -> (v_me.queue[1] - 1)) - 'answer' end,
     'players', (
@@ -452,7 +583,8 @@ begin
   select p.* into v_me from public.game_room_players p
   where p.room_id = p_room and p.student_id = auth.uid() and not p.removed for update;
 
-  if v_me.room_id is null or v_room.status <> 'playing' or v_me.turn is distinct from p_turn or v_me.prize_ready then
+  if v_me.room_id is null or v_room.status <> 'playing' or v_me.turn is distinct from p_turn or v_me.prize_ready
+    or cardinality(v_me.queue) = 0 then
     return jsonb_build_object('result', null, 'state', public.play_game_room(p_room));
   end if;
 
@@ -463,7 +595,8 @@ begin
 
   if v_correct then
     v_me.queue := v_me.queue[2:];
-    if cardinality(v_me.queue) = 0 then
+    -- Live games go on until the time is over. Homework asks every question until it is right.
+    if cardinality(v_me.queue) = 0 and v_room.class_id is null then
       v_me.queue := public.shuffled_questions(jsonb_array_length(v_room.questions), v_question);
     end if;
     if not v_question = any (v_me.solved) then
@@ -484,6 +617,9 @@ begin
   set queue = v_me.queue, solved = v_me.solved, missed = v_me.missed, streak = v_me.streak,
     score = p.score + v_points, turn = p.turn + 1, prize_ready = v_correct and not v_race
   where p.room_id = p_room and p.student_id = auth.uid();
+  if v_room.class_id is not null and cardinality(v_me.queue) = 0 then
+    perform public.pay_game_xp(v_room, auth.uid());
+  end if;
 
   return jsonb_build_object(
     'result', jsonb_build_object('is_correct', v_correct, 'answer', v_answer, 'points', v_points),
@@ -566,11 +702,14 @@ $$;
 
 revoke all on function public.valid_class_questions(jsonb), public.is_game_host(), public.class_question_bank(),
   public.close_game_room(uuid, boolean), public.game_room_facts(public.game_rooms), public.open_game_room(uuid),
+  public.pay_game_xp(public.game_rooms, uuid), public.assign_homework(uuid, uuid, timestamptz),
+  public.my_homework(), public.start_homework(uuid),
   public.host_game_room(uuid, text, integer, uuid), public.shuffled_questions(integer, integer),
   public.join_game_room(text), public.play_game_room(uuid), public.answer_game_room(uuid, integer, integer),
   public.open_game_prize(uuid)
   from public, anon, authenticated;
 grant execute on function public.valid_class_questions(jsonb), public.is_game_host(), public.class_question_bank(),
+  public.assign_homework(uuid, uuid, timestamptz), public.my_homework(), public.start_homework(uuid),
   public.open_game_room(uuid), public.host_game_room(uuid, text, integer, uuid), public.join_game_room(text),
   public.play_game_room(uuid), public.answer_game_room(uuid, integer, integer), public.open_game_prize(uuid)
   to authenticated;

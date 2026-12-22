@@ -3,7 +3,7 @@ import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
 import { useRoom } from './lib/useRoom'
 import { useMaximize } from './lib/useMaximize'
-import { dragonText, playerName, themeOf } from './classThemes'
+import { dragonText, dueText, playerName, themeOf } from './classThemes'
 import Avatar from './Avatar'
 import { BossBar, RoomClock, RoomPodium, RoomTracks } from './RoomBoard'
 import './App.css'
@@ -45,7 +45,7 @@ function Host({ roomId }) {
       <div className={`game room room-${state.theme} ${maximized ? 'maximized' : ''}`}>
         <div className="game-top">
           <strong>{state.title}</strong>
-          <span>{state.status === 'playing' && <>Code {state.code} <RoomClock deadline={deadline} /></>}</span>
+          <span>{state.status === 'playing' && (state.homework ? `Due ${dueText(state.due)}` : <>Code {state.code} <RoomClock deadline={deadline} /></>)}</span>
           <button type="button" className="note-maximize" onClick={() => setMaximized(!maximized)}>{maximized ? 'Minimize' : 'Maximize'}</button>
         </div>
         {error && <div className="class-message error" role="alert">{error}</div>}
@@ -81,33 +81,34 @@ function Host({ roomId }) {
 
         {state.status === 'playing' && (
           <>
+            {state.homework && <h1 className="room-homework">📝 Homework for {state.class_name}</h1>}
             {state.boss && <BossBar boss={state.boss} />}
             <RoomTracks players={players.slice(0, 10)} theme={theme} />
             {players.length > 10 && <p className="room-more">and {players.length - 10} more players</p>}
             <div className="game-actions">
-              <span>{players.length} student{players.length === 1 ? '' : 's'} playing</span>
-              <button className="primary-btn" disabled={busy} onClick={() => { if (window.confirm('End the game for everybody now?')) run('end') }}>End the Game 🏁</button>
+              <span>{players.length} student{players.length === 1 ? '' : 's'} {state.homework ? `started, ${state.waiting.length} not yet` : 'playing'}</span>
+              <button className="primary-btn" disabled={busy} onClick={() => { if (window.confirm(state.homework ? 'Close this homework for everybody now?' : 'End the game for everybody now?')) run('end') }}>{state.homework ? 'Close the Homework' : 'End the Game'} 🏁</button>
             </div>
           </>
         )}
 
         {state.status === 'ended' && (
           <section className="room-end">
-            <h1>{state.boss ? dragonText(state.boss) : 'And the winners are...'}</h1>
+            <h1>{state.boss ? dragonText(state.boss) : players.length ? 'And the winners are...' : 'Nobody played this time'}</h1>
             <RoomPodium players={players} theme={theme} />
           </section>
         )}
       </div>
 
-      {state.status === 'ended' && <HostReport players={players} questions={state.questions} unit={theme.unit} />}
+      {state.questions && <HostReport players={players} waiting={state.waiting ?? []} questions={state.questions} unit={theme.unit} open={state.homework} />}
     </>
   )
 }
 
-// Closed at first, because the podium above may be on the projector.
-function HostReport({ players, questions, unit }) {
+// Closed at first after a live game, because the podium above may be on the projector.
+function HostReport({ players, waiting, questions, unit, open }) {
   return (
-    <details className="room-report">
+    <details className="room-report" open={open}>
       <summary>Show the report for the lecturer (full names)</summary>
       <h2>Students</h2>
       <div className="class-table-wrap">
@@ -121,6 +122,13 @@ function HostReport({ players, questions, unit }) {
                 <td>{player.solved} of {questions.length}</td>
                 <td>{player.missed}</td>
                 <td>{player.score}</td>
+              </tr>
+            ))}
+            {waiting.map((student) => (
+              <tr key={student.id}>
+                <td><strong>{student.full_name}</strong></td>
+                <td>{student.number || '–'}</td>
+                <td colSpan={3}>Not started</td>
               </tr>
             ))}
           </tbody>

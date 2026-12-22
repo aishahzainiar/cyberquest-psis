@@ -43,6 +43,11 @@ const CATCHES = {
   octopus: ['🐙', 'An octopus!'], shark: ['🦈', 'A shark!'], whale: ['🐳', 'A whale! Amazing!'],
 }
 
+// Such as "Tue 29 Dec, 23:59".
+export const dueText = (due) => new Date(due).toLocaleString('en-GB', {
+  weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+})
+
 // Students without a username stay secret, as on the leaderboard.
 export const playerName = (name) => name || 'Secret Hero'
 

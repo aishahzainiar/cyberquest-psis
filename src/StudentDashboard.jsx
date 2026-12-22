@@ -5,6 +5,7 @@ import { fetchJourney } from './lib/journey'
 import { fetchRewards } from './lib/rewards'
 import XpProgress from './XpProgress'
 import TopicArt from './TopicArt'
+import HomeworkList from './HomeworkList'
 import { TopicSteps } from './TopicSteps'
 import './App.css'
 import './Student.css'
@@ -75,6 +76,8 @@ export default function StudentDashboard() {
             </div>
             <div className="progress-track"><span style={{ width: `${percent}%` }}></span></div>
           </section>
+
+          <HomeworkList />
 
           <h2 className="admin-section-title">Learning Topics</h2>
           <p className="student-status">Read the notes 📖, finish the Cyber Mission 🚀, then take the quiz 🧠. Each step unlocks the next one.</p>

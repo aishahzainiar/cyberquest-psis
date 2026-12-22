@@ -26,7 +26,7 @@ export function useRoom(name, roomId, every) {
       if (!mounted) return
       setOffline(Boolean(error))
       if (!error && before === actions.current && before % 2 === 0) show(data)
-      timer = setTimeout(load, every)
+      timer = setTimeout(load, data?.homework ? 15000 : every) // homework is not in a hurry
     }
     load()
     return () => { mounted = false; clearTimeout(timer) }

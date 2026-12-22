@@ -55,7 +55,7 @@ export default function Achievements() {
             <li><strong>Up to 100 XP</strong> for each quiz. Your best score counts, so 80% gives 80 XP. Beat it to earn the difference.</li>
             <li><strong>40 XP</strong> for completing a Cyber Lab</li>
             <li><strong>Up to 60 XP</strong> for each Cyber Game: 2 XP for every star of your best game</li>
-            <li><strong>Up to 20 XP</strong> for each class game: solve every question while you play live</li>
+            <li><strong>Up to 20 XP</strong> for each class game or homework game: solve every question</li>
           </ul>
 
           <h2 className="admin-section-title">XP History</h2>

@@ -1,0 +1,13 @@
+/* The homework list on the student's dashboard. The theme backgrounds are in ClassGames.css. */
+.homework { margin-bottom: 38px; }
+.homework ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.homework li { display: flex; align-items: center; gap: 16px; padding: 12px 18px; border: 1px solid var(--border); border-radius: 18px; }
+.homework li > img { width: 58px; height: 58px; }
+.homework li > div { flex: 1; min-width: 0; }
+.homework li strong { display: block; margin-bottom: 4px; font-size: 17px; overflow-wrap: anywhere; }
+.homework li span { font-size: 14px; }
+.homework li button { flex-shrink: 0; }
+@media (max-width: 560px) {
+  .homework li { flex-wrap: wrap; padding: 12px; }
+  .homework li button { width: 100%; }
+}
