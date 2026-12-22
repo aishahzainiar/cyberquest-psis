@@ -118,24 +118,12 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .topic-icon { position: absolute; right: 16px; top: 12px; font-size: 34px; filter: drop-shadow(0 5px 4px #00000059); }
 .topic-hero-name { position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 20px; background: #0c0920d9; color: var(--gold); font-size: 11px; font-weight: 900; }
 
-.heroes-section { padding-bottom: 0; text-align: center; }
-.heroes-section h2 { margin: 10px 0; font-family: var(--display); font-size: 36px; }
-.heroes-section h2 span { background: linear-gradient(95deg, var(--glow), var(--gold)); background-clip: text; color: transparent; }
-.heroes-section > p { margin: 0 0 30px; color: var(--muted); line-height: 1.7; }
-.heroes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
-.hero-card { padding: 18px 16px 20px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); transition: .2s; }
-.hero-card:hover { transform: translateY(-6px); border-color: var(--glow); box-shadow: 0 0 28px #45e6a83d; }
-.hero-photo { display: grid; place-items: end center; height: 140px; border-radius: 16px; overflow: hidden; }
-.hero-photo img { width: 126px; height: 126px; filter: drop-shadow(0 6px 8px #00000066); }
-.hero-photo.purple, .avatar.purple { background: linear-gradient(160deg, #6d3fd9, #2a1a63); }
-.hero-photo.pink, .avatar.pink { background: linear-gradient(160deg, #b02a7c, #43174a); }
-.hero-photo.cyan, .avatar.cyan { background: linear-gradient(160deg, #1d7fae, #15305c); }
-.hero-photo.mint, .avatar.mint { background: linear-gradient(160deg, #1c9072, #123c40); }
-.hero-photo.yellow, .avatar.yellow { background: linear-gradient(160deg, #b9821f, #4a2f1c); }
-.hero-card h3 { margin: 16px 0 4px; font-family: var(--display); font-size: 21px; }
-.hero-card strong { color: var(--gold); font-size: 13px; }
-.hero-card p { margin: 10px 0 12px; color: var(--muted); font-size: 13px; line-height: 1.55; }
-.hero-card small { color: var(--accent-text); font-size: 11px; font-weight: 800; }
+.avatar.purple { background: linear-gradient(160deg, #6d3fd9, #2a1a63); }
+.avatar.pink { background: linear-gradient(160deg, #b02a7c, #43174a); }
+.avatar.cyan { background: linear-gradient(160deg, #1d7fae, #15305c); }
+.avatar.mint { background: linear-gradient(160deg, #1c9072, #123c40); }
+.avatar.yellow { background: linear-gradient(160deg, #b9821f, #4a2f1c); }
+
 .topic-info { padding: 20px; }
 .topic-label { color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: 1px; }
 .topic-info h3 { min-height: 49px; font-family: var(--display); font-size: 17px; margin: 10px 0 20px; }

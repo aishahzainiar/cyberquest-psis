@@ -112,7 +112,7 @@ function HomePage() {
               <button className="primary-btn" onClick={() => document.getElementById('topics')?.scrollIntoView({ behavior: 'smooth' })}>
                 Explore Learning Hub →
               </button>
-              <button className="secondary-btn" onClick={() => document.getElementById('missions')?.scrollIntoView({ behavior: 'smooth' })}>
+              <button className="primary-btn" onClick={() => document.getElementById('missions')?.scrollIntoView({ behavior: 'smooth' })}>
                 🎮 View Missions
               </button>
             </div>
@@ -151,23 +151,6 @@ function HomePage() {
           <div><strong>06</strong><span>Achievement Badges</span></div>
         </section>
 
-        <section className="section heroes-section" id="heroes">
-          <span className="eyebrow">🦸 YOUR TEAM</span>
-          <h2>Meet the <span>Cyber Heroes.</span></h2>
-          <p>Each hero protects one world. Learn from all five to become a Cyber Hero yourself!</p>
-          <div className="heroes-grid">
-            {topicCards.map(({ number, title, color, hero }) => (
-              <Link className="hero-card" key={number} to={`/student/topics/${number}`}>
-                <span className={`hero-photo ${color}`}><img src={pictureUrl(hero.picture)} alt="" /></span>
-                <h3>{hero.name}</h3>
-                <strong>{hero.role}</strong>
-                <p>{hero.power}</p>
-                <small>Topic {number}: {title}</small>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         <section className="section" id="topics">
           <div className="section-heading">
             <div>
@@ -183,7 +166,7 @@ function HomePage() {
               <article className="topic-card" key={topic.number}>
                 <TopicArt number={topic.number} />
                 <div className="topic-info">
-                  <span className="topic-label">CYBERSECURITY FUNDAMENTALS</span>
+                  <span className="topic-label">{topic.hero.role}</span>
                   <h3>{topic.title}</h3>
                   <Link className="topic-btn" to={`/student/topics/${topic.number}`}>Start Learning →</Link>
                 </div>
