@@ -14,16 +14,66 @@ grant select on public.xp_transactions, public.achievements, public.student_achi
 
 -- The six badges are added only if there are no badges yet.
 insert into public.achievements (badge_code, badge_name, description, xp_requirement, badge_order, is_active)
-select b.code, b.name, b.description, b.xp, b.position, true
+select b.code, b.name, b.description, 0, b.position, true
 from (values
-  ('cyber_rookie',    'Cyber Rookie',    'You have taken your first step into cybersecurity.', 50, 1),
-  ('threat_spotter',  'Threat Spotter',  'You are learning to recognise threats.', 150, 2),
-  ('firewall_keeper', 'Firewall Keeper', 'Your defences are getting stronger.', 300, 3),
-  ('data_guardian',   'Data Guardian',   'You know how to protect valuable data.', 450, 4),
-  ('risk_analyst',    'Risk Analyst',    'You can see risks before they become attacks.', 600, 5),
-  ('cyber_hero',      'Cyber Hero',      'You have mastered the CYBERQUEST topics!', 700, 6)
-) as b (code, name, description, xp, position)
+  ('cyber_rookie',      'Cyber Rookie',      'Complete your first cybersecurity learning activity.', 1),
+  ('threat_hunter',     'Threat Hunter',     'Complete the Methods of Security Attacks mission.', 2),
+  ('security_defender', 'Security Defender', 'Complete the Countermeasure topic and mission.', 3),
+  ('cyber_guardian',    'Cyber Guardian',    'Complete all five cybersecurity learning topics.', 4),
+  ('cyber_expert',      'Cyber Expert',      'Achieve excellent results across all five topic quizzes.', 5),
+  ('cyber_champion',    'Cyber Champion',    'Complete all five missions and all five topic quizzes.', 6)
+) as b (code, name, description, position)
 where not exists (select 1 from public.achievements);
+
+-- Whether a student has met the condition of a badge. The six badges above are
+-- matched by name. Any other badge needs an xp_requirement above 0.
+create or replace function public.has_earned_badge(p_student uuid, p_name text, p_xp integer)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_xp integer;
+  v_topics integer[];    -- active topics
+  v_notes integer[];     -- topics with completed notes
+  v_missions integer[];  -- topics with a completed mission
+  v_quizzes integer[];   -- topics with a submitted quiz
+  v_excellent integer[]; -- topics with a best quiz score of 80% or more
+begin
+  select coalesce(sum(x.xp_earned), 0) into v_xp
+  from public.xp_transactions x where x.student_id = p_student;
+
+  select
+    coalesce(array_agg(t.topic_number), '{}'),
+    coalesce(array_agg(t.topic_number) filter (where exists (
+      select 1 from public.xp_transactions x where x.event_key = 'notes:' || p_student || ':' || t.id)), '{}'),
+    coalesce(array_agg(t.topic_number) filter (where exists (
+      select 1 from public.learning_progress lp
+      where lp.student_id = p_student and lp.topic_id = t.id and lp.mission_completed)), '{}'),
+    coalesce(array_agg(t.topic_number) filter (where quiz.best is not null), '{}'),
+    coalesce(array_agg(t.topic_number) filter (where quiz.best >= 0.8), '{}')
+  into v_topics, v_notes, v_missions, v_quizzes, v_excellent
+  from public.topics t
+  cross join lateral (
+    select max(a.score / a.max_score) as best
+    from public.quiz_attempts a
+    where a.student_id = p_student and a.topic_id = t.id and a.status = 'graded' and a.max_score > 0
+  ) quiz
+  where t.is_active;
+
+  return coalesce(case p_name
+    when 'Cyber Rookie' then v_xp > 0 or v_quizzes <> '{}' or v_missions <> '{}'
+    when 'Threat Hunter' then 2 = any (v_missions)
+    when 'Security Defender' then 3 = any (v_notes) and 3 = any (v_missions)
+    when 'Cyber Guardian' then v_topics <> '{}' and v_notes @> v_topics
+    when 'Cyber Expert' then v_topics <> '{}' and v_excellent @> v_topics
+    when 'Cyber Champion' then v_topics <> '{}' and v_missions @> v_topics and v_quizzes @> v_topics
+    else p_xp > 0 and v_xp >= p_xp
+  end, false);
+end;
+$$;
 
 -- Gives a student any XP and badges they have earned but not yet received.
 create or replace function public.award_student_rewards(p_student uuid)
@@ -82,9 +132,7 @@ begin
   insert into public.student_achievements (student_id, achievement_id, unlocked_at)
   select p_student, a.id, now()
   from public.achievements a
-  where a.is_active and a.xp_requirement <= (
-    select coalesce(sum(x.xp_earned), 0) from public.xp_transactions x where x.student_id = p_student
-  )
+  where a.is_active and public.has_earned_badge(p_student, a.badge_name, a.xp_requirement)
   on conflict (student_id, achievement_id) do nothing;
 end;
 $$;
@@ -101,7 +149,8 @@ begin
 end;
 $$;
 
-revoke all on function public.award_student_rewards(uuid), public.award_rewards_trigger()
+revoke all on function public.award_student_rewards(uuid), public.award_rewards_trigger(),
+  public.has_earned_badge(uuid, text, integer)
   from public, anon, authenticated;
 
 drop trigger if exists award_rewards on public.learning_progress;
@@ -116,14 +165,21 @@ drop trigger if exists award_rewards on public.student_enrolments;
 create trigger award_rewards after insert on public.student_enrolments
   for each row execute function public.award_rewards_trigger();
 
+-- Take back badges whose condition was not met. An earlier version of this file
+-- unlocked every badge that had an xp_requirement of 0.
+delete from public.student_achievements s
+using public.achievements a
+where a.id = s.achievement_id
+  and not public.has_earned_badge(s.student_id, a.badge_name, a.xp_requirement);
+
 -- Count what students have already done.
 select public.award_student_rewards(p.id) from public.profiles p where p.role = 'student';
 
 commit;
 
-select a.badge_order, a.badge_name, a.xp_requirement, count(s.id) as students_unlocked
+select a.badge_order, a.badge_name, count(s.id) as students_unlocked
 from public.achievements a
 left join public.student_achievements s on s.achievement_id = a.id
 where a.is_active
-group by a.id, a.badge_order, a.badge_name, a.xp_requirement
-order by a.xp_requirement;
+group by a.id, a.badge_order, a.badge_name
+order by a.badge_order;

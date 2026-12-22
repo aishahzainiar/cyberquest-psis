@@ -12,7 +12,7 @@ export async function fetchRewards(studentId) {
       .from('achievements')
       .select('id, badge_name, description, xp_requirement')
       .eq('is_active', true)
-      .order('xp_requirement'),
+      .order('badge_order'),
     supabase.from('student_achievements').select('achievement_id, unlocked_at').eq('student_id', studentId),
   ])
   const error = xp.error || badges.error || unlocked.error

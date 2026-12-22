@@ -43,7 +43,7 @@ export default function Achievements() {
                 <span className="badge-icon" aria-hidden="true">{badge.icon}</span>
                 <h3>{badge.badge_name}</h3>
                 <p>{badge.description}</p>
-                <strong>{badge.unlockedAt ? `✅ Unlocked ${formatDate(badge.unlockedAt)}` : `🔒 ${badge.xp_requirement} XP`}</strong>
+                <strong>{badge.unlockedAt ? `✅ Unlocked ${formatDate(badge.unlockedAt)}` : badge.xp_requirement > 0 ? `🔒 ${badge.xp_requirement} XP` : '🔒 Locked'}</strong>
               </article>
             ))}
           </div>

@@ -13,7 +13,7 @@ async function fetchDashboard(lecturerId) {
       .select(`classes(id, class_name, student_enrolments(
         profiles(id, full_name, user_id_number, role, learning_progress(topic_id, notes_completed, mission_completed),
           quiz_attempts(topic_id, status, score, max_score),
-          xp_transactions(xp_earned), student_achievements(achievements(badge_name, xp_requirement)))
+          xp_transactions(xp_earned), student_achievements(achievements(badge_name, badge_order)))
       ))`)
       .eq('lecturer_id', lecturerId),
     supabase.from('topics').select('id, topic_number, title').eq('is_active', true).order('topic_number'),
@@ -36,7 +36,7 @@ async function fetchDashboard(lecturerId) {
           badges: student.student_achievements
             .map((row) => row.achievements)
             .filter(Boolean)
-            .sort((a, b) => a.xp_requirement - b.xp_requirement)
+            .sort((a, b) => a.badge_order - b.badge_order)
             .map((badge) => badge.badge_name),
           best: bestByTopic(student.quiz_attempts),
           notes: student.learning_progress.filter((row) => row.notes_completed).map((row) => row.topic_id),

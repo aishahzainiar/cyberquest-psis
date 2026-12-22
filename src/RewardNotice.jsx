@@ -17,10 +17,8 @@ export default function RewardNotice({ studentId, eventKey }) {
   const event = rewards?.history?.find((row) => row.event_key === eventKey)
   if (!event) return null
 
-  const newBadges = event === rewards.history[0]
-    ? rewards.badges.filter((badge) =>
-        badge.unlockedAt && badge.xp_requirement > rewards.total - event.xp_earned && badge.xp_requirement <= rewards.total)
-    : []
+  // XP and the badges it unlocks are saved together, so they share one timestamp.
+  const newBadges = rewards.badges.filter((badge) => badge.unlockedAt === event.created_at)
 
   return (
     <p className="reward-notice" role="status">
