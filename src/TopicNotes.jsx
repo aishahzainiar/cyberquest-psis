@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import RewardNotice from './RewardNotice'
 import './App.css'
 import './Student.css'
 
@@ -87,6 +88,7 @@ function TopicContent({ topicNumber }) {
             </button>
             <Link className="secondary-btn" to={`/student/quiz/${topic.topic_number}`}>🧠 Take the Quiz</Link>
           </div>
+          {done && !saving && <RewardNotice studentId={profile.id} eventKey={`notes:${profile.id}:${topic.id}`} />}
         </>
       )}
     </>

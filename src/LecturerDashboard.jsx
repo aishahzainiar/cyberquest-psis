@@ -12,7 +12,8 @@ async function fetchDashboard(lecturerId) {
       .from('lecturer_classes')
       .select(`classes(id, class_name, student_enrolments(
         profiles(id, full_name, user_id_number, role, learning_progress(topic_id, notes_completed),
-          quiz_attempts(topic_id, status, score, max_score))
+          quiz_attempts(topic_id, status, score, max_score),
+          xp_transactions(xp_earned), student_achievements(achievements(badge_name, xp_requirement)))
       ))`)
       .eq('lecturer_id', lecturerId),
     supabase.from('topics').select('id, topic_number, title').eq('is_active', true).order('topic_number'),
@@ -31,6 +32,12 @@ async function fetchDashboard(lecturerId) {
         .filter((student) => student?.role === 'student')
         .map((student) => ({
           ...student,
+          xp: student.xp_transactions.reduce((sum, row) => sum + row.xp_earned, 0),
+          badges: student.student_achievements
+            .map((row) => row.achievements)
+            .filter(Boolean)
+            .sort((a, b) => a.xp_requirement - b.xp_requirement)
+            .map((badge) => badge.badge_name),
           best: bestByTopic(student.quiz_attempts),
           done: student.learning_progress.filter((row) => row.notes_completed).map((row) => row.topic_id),
         }))
@@ -138,6 +145,30 @@ function QuizScores({ students, topics }) {
   )
 }
 
+function XpAndBadges({ students }) {
+  const ranked = [...students].sort((a, b) => b.xp - a.xp)
+
+  return (
+    <div className="class-table-wrap">
+      <table className="class-table">
+        <thead>
+          <tr><th>Name</th><th>Student ID</th><th>XP</th><th>Badges</th></tr>
+        </thead>
+        <tbody>
+          {ranked.map((student) => (
+            <tr key={student.id}>
+              <td><strong>{student.full_name}</strong></td>
+              <td>{student.user_id_number || '–'}</td>
+              <td>{student.xp}</td>
+              <td>{student.badges.join(', ') || '–'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export default function LecturerDashboard() {
   const { profile } = useOutletContext()
   const [data, setData] = useState(null)
@@ -183,12 +214,15 @@ export default function LecturerDashboard() {
             <select aria-label="Show" value={view} onChange={(e) => setView(e.target.value)}>
               <option value="notes">Notes progress</option>
               <option value="quiz">Best quiz scores</option>
+              <option value="xp">XP and badges</option>
             </select>
           </div>
           {current.students.length === 0 ? (
             <p className="class-empty">No students are enrolled in this class yet.</p>
           ) : view === 'quiz' ? (
             <QuizScores students={current.students} topics={data.topics} />
+          ) : view === 'xp' ? (
+            <XpAndBadges students={current.students} />
           ) : (
             <NotesProgress students={current.students} topics={data.topics} />
           )}

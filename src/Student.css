@@ -101,3 +101,40 @@
 .quiz-review p { margin: 10px 0 4px; }
 .quiz-review ul { margin: 0; padding-left: 22px; line-height: 1.6; }
 .quiz-review .quiz-explanation { margin-top: 14px; color: #5d5c74; }
+
+.reward-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  max-width: 820px;
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fff6dc;
+  color: #6b4e00;
+}
+.reward-notice a { color: #6a3fd6; font-weight: 800; }
+
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin-bottom: 40px; }
+.badge-card { padding: 24px 20px; border: 1px solid #eeeaf6; border-radius: 18px; background: white; text-align: center; }
+.badge-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #f1ecff;
+  font-size: 38px;
+}
+.badge-card h3 { margin: 16px 0 8px; font-family: 'Space Grotesk', sans-serif; }
+.badge-card p { margin: 0 0 14px; color: #66657a; font-size: 13px; line-height: 1.5; }
+.badge-card strong { font-size: 13px; }
+.badge-card.locked { background: #f7f6fa; }
+.badge-card.locked .badge-icon { background: #eceaf1; filter: grayscale(1); opacity: .55; }
+
+.xp-rules { margin: 0 0 36px; padding-left: 22px; line-height: 1.8; }
+.xp-history { max-width: 820px; margin: 0; padding: 0; list-style: none; }
+.xp-history li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 4px; border-bottom: 1px solid #eeeaf6; }
+.xp-history small { display: block; margin-top: 4px; color: #66657a; }
+.xp-history strong { color: #6a3fd6; white-space: nowrap; }

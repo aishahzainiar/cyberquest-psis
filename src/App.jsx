@@ -14,6 +14,7 @@ import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
 import QuizArena from './QuizArena'
 import TopicQuiz from './TopicQuiz'
+import Achievements from './Achievements'
 import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
 import ManageClasses from './ManageClasses'
@@ -213,6 +214,7 @@ function App() {
         <Route path="topics/:topicNumber" element={<TopicNotes />} />
         <Route path="quiz" element={<QuizArena />} />
         <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
+        <Route path="achievements" element={<Achievements />} />
       </Route>
       <Route path="*" element={<HomePage />} />
     </Routes>

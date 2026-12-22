@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import { fetchRewards } from './lib/rewards'
+import XpProgress from './XpProgress'
 import { topicCards } from './topicCards'
 import './App.css'
 import './Student.css'
@@ -38,11 +40,15 @@ function topicStatus(topic) {
 export default function StudentDashboard() {
   const { profile } = useOutletContext()
   const [data, setData] = useState(null)
+  const [rewards, setRewards] = useState(null)
 
   useEffect(() => {
     let mounted = true
     fetchDashboard(profile.id).then((result) => {
       if (mounted) setData(result)
+    })
+    fetchRewards(profile.id).then((result) => {
+      if (mounted) setRewards(result)
     })
     return () => { mounted = false }
   }, [profile.id])
@@ -71,6 +77,11 @@ export default function StudentDashboard() {
 
       {data?.topics && (
         <>
+          {rewards?.error && (
+            <div className="student-error" role="alert">Could not load your XP: {rewards.error.message}</div>
+          )}
+          {rewards?.badges && <XpProgress total={rewards.total} badges={rewards.badges} />}
+
           <section className="student-progress">
             <div className="progress-row">
               <span>Topic notes completed</span>

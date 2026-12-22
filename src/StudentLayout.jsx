@@ -8,6 +8,7 @@ export default function StudentLayout() {
       <PortalLayout name="STUDENT PORTAL">
         <NavLink className="sidebar-link" to="/student" end>🏠 My Dashboard</NavLink>
         <NavLink className="sidebar-link" to="/student/quiz">🧠 Quiz Arena</NavLink>
+        <NavLink className="sidebar-link" to="/student/achievements">🏅 My Badges</NavLink>
       </PortalLayout>
     </RequireRole>
   )

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { describeAnswer, isAnswered } from './lib/quizAnswers'
 import { percentOf } from './lib/quizAttempts'
 import QuizQuestion from './QuizQuestion'
+import RewardNotice from './RewardNotice'
 import './App.css'
 import './Student.css'
 
@@ -19,7 +20,8 @@ function loadAnswers(attemptId) {
   }
 }
 
-function Results({ topic, answers, result, onRetry }) {
+function Results({ topic, attemptId, answers, result, onRetry }) {
+  const { profile } = useOutletContext()
   const percent = percentOf(result)
   return (
     <>
@@ -30,6 +32,7 @@ function Results({ topic, answers, result, onRetry }) {
           <p>{percent >= 80 ? 'Excellent work, Cyber Hero!' : 'Review the answers below, then try again.'}</p>
         </div>
       </section>
+      <RewardNotice studentId={profile.id} eventKey={`quiz:${profile.id}:${topic.id}:${attemptId}`} />
       <div className="student-complete">
         <button className="primary-btn" onClick={onRetry}>Try Again</button>
         <Link className="secondary-btn" to="/student/quiz">All Quizzes</Link>
@@ -167,7 +170,7 @@ function Quiz({ topicNumber }) {
         </section>
       )}
 
-      {result && <Results topic={topic} answers={answers} result={result} onRetry={start} />}
+      {result && <Results topic={topic} attemptId={attemptId} answers={answers} result={result} onRetry={start} />}
 
       {attemptId && !result && (
         <>
