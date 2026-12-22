@@ -20,6 +20,7 @@ import TopicQuiz from './TopicQuiz'
 import MissionPlay from './MissionPlay'
 import LabHub from './LabHub'
 import LabPlay from './LabPlay'
+import { ALL_GAMES } from './games'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
 import SignalSummit from './SignalSummit'
@@ -214,8 +215,8 @@ function HomePage() {
           <div className="arena-icon">🎮</div>
           <div>
             <span className="eyebrow">CYBER GAMES</span>
-            <h2>Six worlds. <span>Play and protect!</span></h2>
-            <p>Catch phishing, build password towers, solve cyber cases and more.</p>
+            <h2>{ALL_GAMES.length} worlds. <span>Play and protect!</span></h2>
+            <p>Catch phishing, tame malware, guard a gate, crack a safe and more.</p>
           </div>
           <Link className="arena-btn" to="/student/games">Play Now →</Link>
         </section>

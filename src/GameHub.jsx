@@ -23,7 +23,7 @@ export default function GameHub() {
         <div>
           <span className="admin-eyebrow">STUDENT PORTAL</span>
           <h1>Cyber Games 🎮</h1>
-          <p>Six worlds, six skills. Every star of your best game gives 2 XP!</p>
+          <p>{ALL_GAMES.length} worlds, {ALL_GAMES.length} skills. Every star of your best game gives 2 XP!</p>
         </div>
       </header>
 

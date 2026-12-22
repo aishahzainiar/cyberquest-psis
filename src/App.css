@@ -33,7 +33,7 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 }
 .login-btn { background: var(--surface); color: var(--accent-text); border: 1px solid var(--border); }
 .signup-btn, .primary-btn { background: linear-gradient(120deg, #7c3aed, #b321c4); color: white; box-shadow: 0 7px 17px #8057e833; }
-.signup-btn:hover, .primary-btn:hover, .topic-btn:hover { transform: translateY(-2px); }
+.signup-btn:hover, .primary-btn:hover, .topic-btn:hover { filter: brightness(1.12); }
 
 .hero {
   padding: 65px 10% 55px;

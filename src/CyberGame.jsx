@@ -5,7 +5,17 @@ import { GAMES } from './games'
 import GameShell from './GameShell'
 import Stars from './Stars'
 import { PhishBoard, TowerBoard, KindBoard, RiverBoard, RolesBoard } from './GameBoards'
+import {
+  ZooBoard, TrainBoard, TempleBoard, CableBoard, OfficeBoard, PatrolBoard, WheelBoard, ChatBoard, GateBoard, ShopBoard,
+} from './ArcadeBoards'
+import { shopCost } from './lib/shopCost'
+import './Arcade.css'
 
+const setAnswer = (value) => ({ set: value })
+const mapAnswer = (value) => ({ map: value })
+const choiceAnswer = (value) => ({ choice: value })
+const complete = (list) => (value, level) => Object.keys(value).length === level[list].length
+const rightOf = (what) => ({ found, total }) => [`${found} of ${total} ${what} right.`]
 const labelled = (value, level) => Object.keys(value).length === level.people.length
 
 // How each game plays: its board, an empty answer, when the answer can be sent,
@@ -53,6 +63,63 @@ const PLAY = {
     ready: labelled,
     button: () => 'Close the Case 🔎',
     wrong: ({ found, total }) => [`${found} of ${total} roles are right.`],
+  },
+  zoo: {
+    Board: ZooBoard, empty: '', answer: choiceAnswer, ready: Boolean,
+    button: () => 'Lock the Cage 🔒',
+    wrong: () => ['It jumped out of the cage!'],
+  },
+  train: {
+    Board: TrainBoard, empty: {}, answer: mapAnswer, ready: complete('cars'),
+    button: () => 'Send the Train 🚂',
+    wrong: ({ found, total }) => [`${found} of ${total} wagons are in the right place.`],
+  },
+  temple: {
+    Board: TempleBoard, empty: {}, answer: mapAnswer, ready: complete('items'),
+    button: () => 'Check the Temples ⚖️',
+    wrong: rightOf('cards are'),
+  },
+  cable: {
+    Board: CableBoard, empty: {}, answer: mapAnswer, ready: complete('left'),
+    button: () => 'Switch On ⚡',
+    wrong: rightOf('cables are'),
+  },
+  office: {
+    Board: OfficeBoard, empty: [], answer: setAnswer, ready: (value) => value.length > 0,
+    button: (value) => `Report ${value.length} danger${value.length === 1 ? '' : 's'} ⚠️`,
+    wrong: ({ found, total, extra }) => [
+      found < total && `You found ${found} of ${total} dangers.`,
+      extra > 0 && `${extra} thing${extra === 1 ? '' : 's'} that you marked ${extra === 1 ? 'is' : 'are'} fine.`,
+    ],
+  },
+  patrol: {
+    Board: PatrolBoard, empty: {}, answer: mapAnswer, ready: complete('packets'),
+    button: () => 'Open the Gate 🚦',
+    wrong: rightOf('packets are'),
+  },
+  wheel: {
+    Board: WheelBoard, empty: '0', answer: choiceAnswer, ready: (value) => value !== '0',
+    button: () => 'Open the Safe 🔓',
+    wrong: () => ['The safe stays closed.'],
+  },
+  chat: {
+    Board: ChatBoard, empty: {}, answer: mapAnswer, ready: complete('rounds'),
+    button: () => 'Send the Report 🚨',
+    wrong: ({ found, total }) => [`${found} of ${total} replies are safe.`],
+  },
+  gate: {
+    Board: GateBoard, empty: [], answer: setAnswer, ready: () => true,
+    button: (value) => (value.length ? `Install with ${value.length} permission${value.length === 1 ? '' : 's'} 📲` : 'Install with no permissions 📲'),
+    wrong: ({ found, total, extra }) => [
+      found < total && 'The app cannot do its job yet.',
+      extra > 0 && `${extra} permission${extra === 1 ? '' : 's'} too many.`,
+    ],
+  },
+  shop: {
+    Board: ShopBoard, empty: [], answer: setAnswer,
+    ready: (value, level) => value.length > 0 && shopCost(value, level) <= level.budget,
+    button: () => 'Pay 🪙',
+    wrong: () => ['A threat is still open, or you paid too much for one.'],
   },
 }
 

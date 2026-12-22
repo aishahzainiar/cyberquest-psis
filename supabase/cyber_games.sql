@@ -1,4 +1,4 @@
--- Cyber Games: Phish Lagoon, Password Tower, Kind Village, Fact River and Role Detective.
+-- Cyber Games: every game on the hub page except Signal Summit (see summit_game.sql).
 -- Run supabase/xp_badges.sql first. Safe to run more than once.
 -- XP: 2 for each star of the best play of each game. A better play adds only the difference.
 begin;
@@ -21,7 +21,17 @@ insert into public.cyber_games (id, title, level_count) values
   ('tower', 'Password Tower', 8),
   ('kind', 'Kind Village', 8),
   ('river', 'Fact River', 8),
-  ('roles', 'Role Detective', 8)
+  ('roles', 'Role Detective', 8),
+  ('zoo', 'Malware Zoo', 6),
+  ('train', 'Kill Chain Express', 6),
+  ('temple', 'Triad Temple', 6),
+  ('cable', 'Cable Connect', 6),
+  ('office', 'Office Hunt', 6),
+  ('patrol', 'Packet Patrol', 6),
+  ('wheel', 'Cipher Safe', 6),
+  ('chat', 'Scam Chat', 6),
+  ('gate', 'App Gatekeeper', 6),
+  ('shop', 'Shield Shop', 6)
 on conflict (id) do update set title = excluded.title, level_count = excluded.level_count;
 
 -- answer is one of:
