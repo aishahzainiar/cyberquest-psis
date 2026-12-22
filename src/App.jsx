@@ -83,9 +83,6 @@ function HomePage() {
                 <button className="primary-btn" onClick={() => document.getElementById('topics')?.scrollIntoView({ behavior: 'smooth' })}>
                   Explore Learning Hub →
                 </button>
-                <button className="primary-btn" onClick={() => document.getElementById('missions')?.scrollIntoView({ behavior: 'smooth' })}>
-                  🎮 View Missions
-                </button>
               </div>
 
               <div className="hero-proof">

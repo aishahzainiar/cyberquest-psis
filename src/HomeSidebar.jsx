@@ -8,7 +8,6 @@ import './HomeSidebar.css'
 const SECTIONS = [
   ['home', '🏠', 'Home'],
   ['topics', '📚', 'Learning Hub'],
-  ['missions', '🚀', 'Cyber Missions'],
   ['arena', '🧠', 'Quiz Arena'],
   ['labs', '🧪', 'Cyber Labs'],
   ['game', '🎮', 'Cyber Games'],
