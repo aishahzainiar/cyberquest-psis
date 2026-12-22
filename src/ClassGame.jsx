@@ -27,7 +27,7 @@ function Room({ roomId }) {
   const [readNews, setReadNews] = useState(null)
   const [maximized, setMaximized] = useMaximize()
 
-  // On a phone the menu is above the game, so the game moves into view.
+  // The game moves into view when a new part starts.
   const frameRef = useRef(null)
   const status = state?.status
   useEffect(() => { frameRef.current?.scrollIntoView({ block: 'start' }) }, [status])
@@ -129,7 +129,7 @@ function Room({ roomId }) {
           <p>You scored <strong>{state.score} {theme.unit}</strong> and solved <strong>{state.solved} of {state.question_count}</strong> questions.</p>
           {state.homework && !state.closed && <p>Your classmates can still play, so the ranks may change until {dueText(state.due)}.</p>}
           <RewardNotice studentId={profile.id} eventKey={state.event_key} />
-          <Link className="primary-btn" to="/student">Back to My Dashboard</Link>
+          <Link className="primary-btn" to={`/${profile.role}`}>Back to My Dashboard</Link>
         </section>
       )}
     </div>

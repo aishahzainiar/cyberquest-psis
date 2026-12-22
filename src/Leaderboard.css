@@ -29,6 +29,9 @@
 .board-list b { min-width: 72px; color: var(--gold); text-align: right; }
 .board-rank { width: 26px; color: var(--muted); font-family: var(--display); text-align: center; }
 
+.board-class { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 800; }
+.board-class select { min-width: 9rem; padding: 11px 13px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); color: var(--text); font: inherit; }
+
 @media (max-width: 560px) {
   .board-podium { gap: 7px; }
   .board-podium strong { font-size: 0.875rem; }

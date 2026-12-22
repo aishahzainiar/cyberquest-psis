@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
+import HomeLink from './HomeLink'
 import { fetchJourney } from './lib/journey'
 import './TopicSteps.css'
 
@@ -14,7 +15,7 @@ export function TopicSteps({ topic }) {
             <span className="step-icon" aria-hidden="true">{state === 'locked' ? '🔒' : step.icon}</span>
             <span className="step-text"><strong>{step.name}</strong><small>{step.detail}</small></span>
             <span className="step-state">
-              {state === 'locked' ? 'Locked' : step.done ? '✓ Done' : 'Next'}
+              {state === 'locked' ? 'Locked' : step.done ? '✓ Done' : step === topic.next ? 'Next' : 'Open'}
             </span>
           </>
         )
@@ -34,11 +35,11 @@ function useTopicJourney(topicNumber) {
 
   useEffect(() => {
     let mounted = true
-    fetchJourney(profile.id).then((result) => {
+    fetchJourney(profile).then((result) => {
       if (mounted) setData(result)
     })
     return () => { mounted = false }
-  }, [profile.id])
+  }, [profile])
 
   return {
     loading: !data,
@@ -56,7 +57,7 @@ export function NextStep({ topicNumber, children }) {
       <div className="student-complete">
         {topic?.next && <Link className="primary-btn" to={topic.next.path}>{topic.next.icon} {topic.next.action}</Link>}
         {children}
-        <Link className="secondary-btn" to="/student">🏠 My Dashboard</Link>
+        <HomeLink className="secondary-btn" before="🏠" />
       </div>
     </div>
   )

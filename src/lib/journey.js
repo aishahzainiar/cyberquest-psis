@@ -3,7 +3,8 @@ import { bestByTopic, percentOf } from './quizAttempts'
 
 // Every topic is a journey: read the notes, finish the Cyber Mission, then take the quiz.
 // A step opens when all the steps before it are done. Steps without content are left out.
-export async function fetchJourney(studentId) {
+// Lecturers and admins may open every step.
+export async function fetchJourney({ id: studentId, role }) {
   const [topics, progress, missions, answers, attempts] = await Promise.all([
     supabase
       .from('topics')
@@ -32,7 +33,7 @@ export async function fetchJourney(studentId) {
       ]
       let open = true
       for (const step of steps) {
-        step.open = open
+        step.open = open || role !== 'student'
         open &&= step.done
       }
       return { ...topic, steps, next: steps.find((step) => !step.done) }

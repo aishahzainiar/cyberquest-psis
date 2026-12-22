@@ -1,0 +1,44 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import './SideMenu.css'
+
+function Brand({ name }) {
+  return (
+    <Link className="admin-logo" to="/">
+      <span>🤖</span>
+      <div>CYBER<span>QUEST</span><small>{name}</small></div>
+    </Link>
+  )
+}
+
+// The menu beside every page. On small screens it opens with the menu button.
+export default function SideMenu({ name, bottom, children }) {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event) => { if (event.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  return (
+    <>
+      <div className="side-topbar">
+        <Brand name={name} />
+        <button type="button" aria-expanded={open} aria-controls="side-menu" onClick={() => setOpen(!open)}>{open ? '✕ Close' : '☰ Menu'}</button>
+      </div>
+      {open && <div className="side-shade" onClick={() => setOpen(false)}></div>}
+
+      <aside
+        id="side-menu"
+        className={`admin-sidebar ${open ? 'open' : ''}`}
+        onClick={(event) => { if (event.target.closest('a')) setOpen(false) }}
+      >
+        <Brand name={name} />
+        {children}
+        <div className="sidebar-bottom">{bottom}</div>
+      </aside>
+    </>
+  )
+}

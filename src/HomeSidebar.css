@@ -1,12 +1,7 @@
 .home-layout { display: flex; min-height: 100vh; }
 .home-layout > .app { flex: 1; min-width: 0; }
 .home-layout section { scroll-margin-top: 20px; }
-
-.home-sidebar { position: sticky; top: 0; z-index: 20; height: 100vh; overflow-y: auto; }
-.home-sidebar .sidebar-bottom { display: grid; gap: 10px; padding-top: 20px; }
-.home-sidebar .sidebar-bottom a { text-align: center; }
-.home-topbar, .home-shade { display: none; }
-.home-layout .admin-logo small { letter-spacing: 1px; white-space: nowrap; }
+.home-layout .admin-logo small { letter-spacing: 1px; }
 
 /* The hero picture gets smaller, so it stays clear of the text. */
 @media (min-width: 1051px) and (max-width: 1400px) {
@@ -15,15 +10,7 @@
   .home-layout .hero-visual { zoom: .8; }
 }
 
-/* A smaller screen has no room beside the page, so the menu slides in over it. */
 @media (max-width: 1050px) {
   .home-layout { display: block; }
   .home-layout section { scroll-margin-top: 90px; }
-  .home-topbar { position: sticky; top: 0; z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 5%; border-bottom: 1px solid var(--border); background: var(--bg); }
-  .home-topbar .admin-logo { margin: 0; }
-  .home-topbar button { padding: 11px 16px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); color: var(--accent-text); font-weight: 900; }
-  .home-sidebar { position: fixed; left: 0; width: 270px; height: 100dvh; visibility: hidden; transform: translateX(-100%); transition: transform .25s, visibility .25s; }
-  .home-sidebar.open { visibility: visible; transform: none; box-shadow: 0 0 60px #000; }
-  .home-shade { position: fixed; inset: 0; z-index: 18; display: block; background: #05030fb3; }
 }
-@media (prefers-reduced-motion: reduce) { .home-sidebar { transition: none; } }

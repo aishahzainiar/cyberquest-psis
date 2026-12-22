@@ -24,7 +24,7 @@ export default function Achievements() {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">STUDENT PORTAL</span>
+          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
           <h1>My Badges 🏅</h1>
           <p>Complete notes, missions and quizzes to earn XP and unlock badges.</p>
         </div>

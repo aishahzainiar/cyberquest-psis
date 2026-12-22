@@ -4,6 +4,7 @@ import { supabase } from './lib/supabase'
 import { describeAnswer, isAnswered } from './lib/quizAnswers'
 import { percentOf } from './lib/quizAttempts'
 import HeroSays from './HeroSays'
+import HomeLink from './HomeLink'
 import QuizQuestion from './QuizQuestion'
 import RewardNotice from './RewardNotice'
 import { StepGate } from './TopicSteps'
@@ -41,7 +42,7 @@ function Results({ topic, attemptId, answers, result, onRetry }) {
       <div className="student-complete">
         <button className="primary-btn" onClick={onRetry}>Try Again</button>
         <Link className="secondary-btn" to={`/student/topics/${topic.topic_number}`}>Review Notes</Link>
-        <Link className="secondary-btn" to="/student">🏠 My Dashboard</Link>
+        <HomeLink className="secondary-btn" before="🏠" />
       </div>
 
       <h2 className="admin-section-title quiz-review-title">Your Answers</h2>
@@ -228,7 +229,7 @@ export default function TopicQuiz() {
   const { topicNumber } = useParams()
   return (
     <>
-      <Link className="student-back" to="/student">← Back to My Dashboard</Link>
+      <HomeLink className="student-back" before="← Back to" />
       {/^\d{1,4}$/.test(topicNumber)
         ? <StepGate key={topicNumber} topicNumber={topicNumber} kind="quiz"><Quiz topicNumber={topicNumber} /></StepGate>
         : <p>This quiz was not found.</p>}

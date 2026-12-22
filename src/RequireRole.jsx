@@ -2,6 +2,9 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import './AdminDashboard.css'
 
+const ROLES = ['student', 'lecturer', 'admin']
+
+// Without a role, every account that is logged in may open the page.
 export default function RequireRole({ role, children }) {
   const { user, profile, loading } = useAuth()
   const navigate = useNavigate()
@@ -13,11 +16,11 @@ export default function RequireRole({ role, children }) {
     return <div className="admin-loading">Loading CYBERQUEST...</div>
   }
 
-  if (profile.role !== role) {
+  if (role ? profile.role !== role : !ROLES.includes(profile.role)) {
     return (
       <div className="admin-loading">
         <h2>Access Denied</h2>
-        <p>This page is for {role} accounts only.</p>
+        <p>{role ? `This page is for ${role} accounts only.` : 'Your account has no role yet. Please tell your administrator.'}</p>
         <button onClick={() => navigate('/')}>Back to Home</button>
       </div>
     )

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import { fetchMyClasses } from './lib/classes'
 import Avatar from './Avatar'
 import './Student.css'
 import './Leaderboard.css'
@@ -14,15 +15,35 @@ function StudentName({ row }) {
 const badgeText = (count) => `${count} badge${count === 1 ? '' : 's'}`
 
 export default function Leaderboard() {
+  const { profile } = useOutletContext()
+  const isStudent = profile.role === 'student'
   const [data, setData] = useState(null)
+  const [classes, setClasses] = useState(null) // only lecturers and admins choose a class
+  const [classId, setClassId] = useState('')
 
   useEffect(() => {
+    if (isStudent) return
     let mounted = true
-    supabase.rpc('class_leaderboard').then(({ data: board, error }) => {
-      if (mounted) setData(error ? { error } : board)
+    fetchMyClasses(profile).then((mine) => {
+      if (!mounted) return
+      if (mine.error) setData({ error: mine.error })
+      else {
+        setClasses(mine.classes)
+        setClassId(mine.classes[0]?.id ?? '')
+      }
     })
     return () => { mounted = false }
-  }, [])
+  }, [isStudent, profile])
+
+  useEffect(() => {
+    if (!isStudent && !classId) return
+    let mounted = true
+    const board = isStudent ? supabase.rpc('class_leaderboard') : supabase.rpc('staff_leaderboard', { p_class: classId })
+    board.then(({ data: result, error }) => {
+      if (mounted) setData(error ? { error } : result)
+    })
+    return () => { mounted = false }
+  }, [isStudent, classId])
 
   const ranked = data?.rows?.filter((row) => row.xp > 0) ?? []
   const me = data?.rows?.find((row) => row.is_me)
@@ -31,23 +52,33 @@ export default function Leaderboard() {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">{data?.class_name ? `CLASS ${data.class_name}` : 'STUDENT PORTAL'}</span>
+          <span className="admin-eyebrow">{data?.class_name ? `CLASS ${data.class_name}` : `${profile.role.toUpperCase()} PORTAL`}</span>
           <h1>Leaderboard 🏆</h1>
-          <p>The top ten heroes in your class. Learn, play and earn XP to climb!</p>
+          <p>{isStudent ? 'The top ten heroes in your class. Learn, play and earn XP to climb!' : 'The top ten students of each class.'}</p>
         </div>
+        {classes?.length > 0 && (
+          <label className="board-class">
+            Class
+            <select value={classId} onChange={(event) => setClassId(event.target.value)}>
+              {classes.map((item) => <option key={item.id} value={item.id}>{item.class_name}</option>)}
+            </select>
+          </label>
+        )}
       </header>
 
-      {!data && <p>Loading the leaderboard...</p>}
+      {!data && (classes?.length === 0
+        ? <p>{profile.role === 'admin' ? 'There are no active classes yet.' : 'You do not teach a class yet. Ask your administrator to assign one.'}</p>
+        : <p>Loading the leaderboard...</p>)}
       {data?.error && (
         <div className="student-error" role="alert">
           {data.error.code === 'PGRST202'
-            ? 'The leaderboard is not ready yet. Please tell your lecturer.'
+            ? `The leaderboard is not ready yet. ${isStudent ? 'Please tell your lecturer.' : 'Run supabase/staff_learning.sql in Supabase first.'}`
             : `Could not load the leaderboard: ${data.error.message}`}
         </div>
       )}
       {data?.rows && !data.class_name && <p>You are not in a class yet. Ask your administrator to enrol you.</p>}
       {data?.class_name && ranked.length === 0 && (
-        <p>Nobody has earned XP yet. <Link className="board-link" to="/student">Be the first!</Link></p>
+        <p>Nobody has earned XP yet. {isStudent && <Link className="board-link" to="/student">Be the first!</Link>}</p>
       )}
 
       {ranked.length > 0 && (

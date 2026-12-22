@@ -28,7 +28,7 @@ export default function JoinGame() {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">STUDENT PORTAL</span>
+          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
           <h1>Join Class Game 🎯</h1>
           <p>Play live with your class. Answer questions and win up to 20 XP!</p>
         </div>

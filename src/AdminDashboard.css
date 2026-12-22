@@ -23,7 +23,7 @@
   font-family: var(--display);
   font-weight: 900;
   font-size: 1.0625rem;
-  margin-bottom: 48px;
+  margin-bottom: 28px;
 }
 
 .admin-logo > span { font-size: 2.125rem; }
@@ -45,8 +45,8 @@
 
 .sidebar-link {
   display: block;
-  padding: 13px 12px;
-  margin: 4px 0;
+  padding: 10px 12px;
+  margin: 2px 0;
   border-radius: 11px;
   color: var(--muted);
   text-decoration: none;
@@ -229,13 +229,10 @@ a.admin-card:hover { border-color: var(--accent-text); }
 .admin-footer { justify-content: center; text-align: center; }
 
 @media (max-width: 750px) {
-  .admin-layout { --sidebar: 12.5rem; }
   .admin-main { padding: 28px 4%; }
 }
 
 @media (max-width: 560px) {
-  .admin-layout { display: block; }
-  .admin-sidebar { width: 100%; }
   .admin-grid { grid-template-columns: 1fr; }
   .admin-welcome { padding: 22px; }
   .admin-welcome-bot { font-size: 3.4375rem; }

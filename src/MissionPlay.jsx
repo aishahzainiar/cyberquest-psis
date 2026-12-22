@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useOutletContext, useParams } from 'react-router-dom'
+import { useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import HeroSays from './HeroSays'
+import HomeLink from './HomeLink'
 import MissionStep from './MissionStep'
 import RewardNotice from './RewardNotice'
 import { NextStep, StepGate } from './TopicSteps'
@@ -114,7 +115,7 @@ export default function MissionPlay() {
   const { missionId } = useParams()
   return (
     <>
-      <Link className="student-back" to="/student">← Back to My Dashboard</Link>
+      <HomeLink className="student-back" before="← Back to" />
       {/^[0-9a-f-]{36}$/i.test(missionId)
         ? <Mission key={missionId} missionId={missionId} />
         : <p>This mission was not found.</p>}

@@ -50,7 +50,7 @@ export default function SimHub() {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">STUDENT PORTAL</span>
+          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
           <h1>Tool Simulator 🖥️</h1>
           <p>Practise with Wireshark, Nmap, FTK Imager and Autopsy, with pretend data. Nothing to install.</p>
         </div>

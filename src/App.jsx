@@ -8,11 +8,11 @@ import { Link, Navigate, Routes, Route } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
 import { topicCards } from './topicCards'
 import TopicArt from './TopicArt'
-import LecturerLayout from './LecturerLayout'
+import RequireRole from './RequireRole'
+import PortalLayout from './PortalLayout'
 import LecturerDashboard from './LecturerDashboard'
 import HomeSidebar from './HomeSidebar'
 import Profile from './Profile'
-import StudentLayout from './StudentLayout'
 import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
 import TopicQuiz from './TopicQuiz'
@@ -21,6 +21,7 @@ import LabHub from './LabHub'
 import LabPlay from './LabPlay'
 import SimHub from './SimHub'
 import SimPlay from './SimPlay'
+import SimRoute from './SimRoute'
 import ContentHub from './ContentHub'
 import ContentPage from './ContentPage'
 import SimManager from './SimManager'
@@ -36,7 +37,6 @@ import JoinGame from './JoinGame'
 import ClassGame from './ClassGame'
 import Leaderboard from './Leaderboard'
 import Achievements from './Achievements'
-import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
 import ManageClasses from './ManageClasses'
 import ManageLecturers from './ManageLecturers'
@@ -191,7 +191,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route path="/admin" element={<RequireRole role="admin"><PortalLayout /></RequireRole>}>
         <Route index element={<AdminDashboard />} />
         <Route path="lecturers" element={<ManageLecturers />} />
         <Route path="classes" element={<ManageClasses />} />
@@ -208,7 +208,7 @@ function App() {
         <Route path="game-maker/room/:roomId" element={<GameHost />} />
         <Route path="profile" element={<Profile />} />
       </Route>
-      <Route path="/lecturer" element={<LecturerLayout />}>
+      <Route path="/lecturer" element={<RequireRole role="lecturer"><PortalLayout /></RequireRole>}>
         <Route index element={<LecturerDashboard />} />
         <Route path="simulators" element={<SimManager />} />
         <Route path="simulators/:labId" element={<SimPreview />} />
@@ -218,7 +218,8 @@ function App() {
         <Route path="game-maker/room/:roomId" element={<GameHost />} />
         <Route path="profile" element={<Profile />} />
       </Route>
-      <Route path="/student" element={<StudentLayout />}>
+      {/* Everybody can learn and play. Lecturers and admins open the simulators in their own portal. */}
+      <Route path="/student" element={<RequireRole><PortalLayout /></RequireRole>}>
         <Route index element={<StudentDashboard />} />
         <Route path="topics/:topicNumber" element={<TopicNotes />} />
         <Route path="quiz" element={<Navigate to="/student" replace />} />
@@ -227,8 +228,8 @@ function App() {
         <Route path="missions/:missionId" element={<MissionPlay />} />
         <Route path="labs" element={<LabHub />} />
         <Route path="labs/:labId" element={<LabPlay />} />
-        <Route path="simulators" element={<SimHub />} />
-        <Route path="simulators/:labId" element={<SimPlay />} />
+        <Route path="simulators" element={<SimRoute><SimHub /></SimRoute>} />
+        <Route path="simulators/:labId" element={<SimRoute><SimPlay /></SimRoute>} />
         <Route path="games" element={<GameHub />} />
         <Route path="games/signal-summit" element={<SignalSummit />} />
         <Route path="games/:gamePath" element={<CyberGame />} />

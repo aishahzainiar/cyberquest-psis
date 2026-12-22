@@ -40,7 +40,7 @@ export default function LabHub() {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">STUDENT PORTAL</span>
+          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
           <h1>Cyber Labs 🧪</h1>
           <p>Learn by doing! Use the tools of real security analysts in a safe, pretend network.</p>
         </div>

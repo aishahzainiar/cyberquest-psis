@@ -10,10 +10,10 @@ import { TopicSteps } from './TopicSteps'
 import './App.css'
 import './Student.css'
 
-async function fetchDashboard(studentId) {
+async function fetchDashboard(profile) {
   const [journey, enrolments] = await Promise.all([
-    fetchJourney(studentId),
-    supabase.from('student_enrolments').select('classes(class_name)').eq('student_id', studentId),
+    fetchJourney(profile),
+    supabase.from('student_enrolments').select('classes(class_name)').eq('student_id', profile.id),
   ])
   const error = journey.error || enrolments.error
   if (error) return { error }
@@ -30,15 +30,16 @@ export default function StudentDashboard() {
 
   useEffect(() => {
     let mounted = true
-    fetchDashboard(profile.id).then((result) => {
+    fetchDashboard(profile).then((result) => {
       if (mounted) setData(result)
     })
     fetchRewards(profile.id).then((result) => {
       if (mounted) setRewards(result)
     })
     return () => { mounted = false }
-  }, [profile.id])
+  }, [profile])
 
+  const isStudent = profile.role === 'student'
   const topics = data?.topics ?? []
   const steps = topics.flatMap((topic) => topic.steps)
   const doneCount = steps.filter((step) => step.done).length
@@ -48,11 +49,11 @@ export default function StudentDashboard() {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">STUDENT PORTAL</span>
-          <h1>Hi, {profile.username || profile.full_name}! 👋</h1>
+          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
+          <h1>{isStudent ? `Hi, ${profile.username || profile.full_name}! 👋` : 'Learning Topics 📚'}</h1>
           <p>
             {profile.user_id_number}
-            {data?.topics && ` · ${data.classNames || 'Not enrolled in a class yet. Ask your lecturer or administrator.'}`}
+            {data?.topics && isStudent && ` · ${data.classNames || 'Not enrolled in a class yet. Ask your lecturer or administrator.'}`}
           </p>
         </div>
       </header>
@@ -79,8 +80,8 @@ export default function StudentDashboard() {
 
           <HomeworkList />
 
-          <h2 className="admin-section-title">Learning Topics</h2>
-          <p className="student-status">Read the notes 📖, finish the Cyber Mission 🚀, then take the quiz 🧠. Each step unlocks the next one.</p>
+          {isStudent && <h2 className="admin-section-title">Learning Topics</h2>}
+          <p className="student-status">Read the notes 📖, finish the Cyber Mission 🚀, then take the quiz 🧠. {isStudent ? 'Each step unlocks the next one.' : 'You can open every step. Students unlock them one by one.'}</p>
           {topics.length === 0 && <p>No topics are available yet.</p>}
           <div className="topic-grid centered journey-grid">
             {topics.map((topic) => (

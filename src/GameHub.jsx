@@ -21,7 +21,7 @@ export default function GameHub() {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">STUDENT PORTAL</span>
+          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
           <h1>Cyber Games 🎮</h1>
           <p>{ALL_GAMES.length} worlds, {ALL_GAMES.length} skills. Every star of your best game gives 2 XP!</p>
         </div>

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link, useOutletContext, useParams } from 'react-router-dom'
+import { useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { makeSlides, savePlace } from './lib/slides'
 import HeroSays from './HeroSays'
+import HomeLink from './HomeLink'
 import NoteDeck from './NoteDeck'
 import RewardNotice from './RewardNotice'
 import { NextStep } from './TopicSteps'
@@ -143,7 +144,7 @@ export default function TopicNotes() {
 
   return (
     <>
-      <Link className="student-back" to="/student">← Back to My Dashboard</Link>
+      <HomeLink className="student-back" before="← Back to" />
       {/^\d{1,4}$/.test(topicNumber)
         ? <TopicContent key={topicNumber} topicNumber={topicNumber} />
         : <p>This topic was not found.</p>}
