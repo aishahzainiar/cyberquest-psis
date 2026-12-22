@@ -4,6 +4,7 @@ import { contentError, fetchItems, KINDS, MODES, TYPE_NAMES } from './lib/conten
 import { addTo, FORMS } from './lib/contentForms'
 import { STYLES } from './lib/practice'
 import { RULES, tidyAnswer } from './lib/gameRules'
+import { ALL_SUBTOPICS, chapterOf } from './syllabus'
 import { PEOPLE } from './summitPeople'
 import ValueEditor, { PicturePicker, TextField } from './ValueEditor'
 
@@ -224,7 +225,7 @@ function LabFields({ kind, form, set }) {
         {kind === 'sim' && <Choose label="Mode" value={form.mode} onChange={(mode) => set({ mode })} options={MODES.map((mode) => [mode.id, mode.name])} />}
         {kind === 'lab' && <Choose label="Level" value={form.level} onChange={(level) => set({ level })} options={['Easy', 'Medium', 'Hard'].map((level) => [level, level])} />}
         {kind === 'lab' && <Choose label="Colour" value={form.color} onChange={(color) => set({ color })} options={['purple', 'pink', 'cyan', 'mint', 'yellow'].map((color) => [color, color])} />}
-        {kind === 'lab' && <NumberField label="Topic number" value={form.topic_number} onChange={(topic_number) => set({ topic_number })} />}
+        {kind === 'lab' && <Choose label="Subtopic" value={form.subtopic ?? ''} onChange={(subtopic) => set({ subtopic })} options={ALL_SUBTOPICS.map(({ code, name }) => [code, `${code} ${name}`])} />}
         <NumberField label="Minutes" value={form.minutes} onChange={(minutes) => set({ minutes })} />
         <NumberField label="XP" value={form.xp_reward} onChange={(xp_reward) => set({ xp_reward })} />
       </div>
@@ -237,6 +238,13 @@ function LabFields({ kind, form, set }) {
       )}
     </>
   )
+}
+
+// The subtopics of the chapter that the item is in.
+function SubtopicField({ form, set, rows }) {
+  const known = form.subtopic || rows.find((item) => item.subtopic)?.subtopic
+  const list = ALL_SUBTOPICS.filter((item) => !known || item.chapter === chapterOf(known))
+  return <Choose label="Subtopic" value={form.subtopic} onChange={(subtopic) => set({ subtopic })} options={[['', 'Automatic'], ...list.map(({ code, name }) => [code, `${code} ${name}`])]} />
 }
 
 function PopFields({ form, set, topicId }) {
@@ -379,6 +387,7 @@ export default function ContentForm({ kind, row, rows = [], parent, onSaved, onC
   return (
     <form className="class-form content-form" onSubmit={save}>
       <h2>{row ? 'Edit' : 'Add'} {KINDS[kind].name}</h2>
+      {['note', 'question', 'practice'].includes(kind) && <SubtopicField form={form} set={set} rows={rows} />}
       <Fields kind={kind} form={form} set={set} parent={parent} />
       {error && <div className="class-message error" role="alert">{error}</div>}
       <div className="class-actions">

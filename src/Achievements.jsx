@@ -50,7 +50,7 @@ export default function Achievements() {
 
           <h2 className="admin-section-title">How to Earn XP</h2>
           <ul className="xp-rules">
-            <li><strong>50 XP</strong> for completing the notes of a topic</li>
+            <li><strong>50 XP</strong> for completing all the notes of a chapter</li>
             <li><strong>50 XP</strong> for completing a Cyber Mission</li>
             <li><strong>Up to 100 XP</strong> for each quiz. Your best score counts, so 80% gives 80 XP. Beat it to earn the difference.</li>
             <li><strong>10, 15 or 20 XP</strong> for completing a level of the Quiz Games: easy, intermediate or hard</li>
@@ -61,7 +61,7 @@ export default function Achievements() {
           </ul>
 
           <h2 className="admin-section-title">XP History</h2>
-          {data.history.length === 0 && <p>No XP yet. Start with the notes for Topic 1!</p>}
+          {data.history.length === 0 && <p>No XP yet. Start with subtopic 1.1!</p>}
           <ul className="xp-history">
             {data.history.map((row) => (
               <li key={row.id}>

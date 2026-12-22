@@ -1,5 +1,6 @@
 import { checkLevelForm, RULES, tidyAnswer } from './gameRules'
 import { blankLike, newId } from './content'
+import { chapterOf } from '../syllabus'
 import { practiceData, practiceForm } from './practiceForm'
 
 // Turns the rows of the database into form values and back. toSave throws a message
@@ -35,6 +36,12 @@ function wholeNumber(value, name) {
   return value
 }
 
+// The database chooses the subtopic when it is empty.
+const withSubtopic = ({ toForm, toSave }) => ({
+  toForm: (row, context) => ({ ...toForm(row, context), subtopic: row?.subtopic ?? '' }),
+  toSave: (form, context) => ({ ...toSave(form, context), subtopic: form.subtopic || null }),
+})
+
 const task = {
   toForm: (row) => ({
     title: row?.title ?? '', instruction: row?.instruction ?? '', hint: row?.hint ?? '', why: row?.why ?? '',
@@ -64,7 +71,7 @@ export const FORMS = {
     toForm: (row) => ({ title: row?.title ?? '', description: row?.description ?? '' }),
     toSave: (form) => ({ title: need(form.title, 'Please fill in: Title.'), description: form.description.trim() }),
   },
-  note: plain(['title', 'Title'], ['content', 'Content']),
+  note: withSubtopic(plain(['title', 'Title'], ['content', 'Content'])),
   mission: plain(['title', 'Title'], ['description', 'Story'], ['xp_reward', 'XP', 50]),
 
   pop: {
@@ -97,7 +104,7 @@ export const FORMS = {
     },
   },
 
-  question: {
+  question: withSubtopic({
     toForm(row) {
       const data = row?.question_data ?? {}
       const answer = row?._answer ?? {}
@@ -158,9 +165,9 @@ export const FORMS = {
         ? { ...values, question_data: { left: items, right: mixed(groups, items.map((item) => right[item.id])) }, _answer: { pairs: right } }
         : { ...values, question_data: { categories: groups, items }, _answer: { placement: right } }
     },
-  },
+  }),
 
-  practice: {
+  practice: withSubtopic({
     toForm: (row) => ({
       level: row?.level ?? 'easy', style: row?.style ?? 'choice', question: row?.question ?? '', why: row?.why ?? '',
       ...practiceForm(row?.data ?? {}),
@@ -169,7 +176,7 @@ export const FORMS = {
       level: form.level, style: form.style, question: need(form.question, 'Please write the question.'),
       data: practiceData(form), why: need(form.why, 'Please write the explanation.'),
     }),
-  },
+  }),
 
   level: {
     // A new level gets the shape of another level of the same game.
@@ -207,8 +214,8 @@ export const FORMS = {
     toForm: (row) => ({ ...row }),
     toSave: (form) => ({
       ...plain(['title', 'Title'], ['tagline', 'Short text'], ['story', 'Story'], ['level', 'Level'], ['color', 'Colour'], ['minutes', 'Minutes'],
-        ['xp_reward', 'XP'], ['topic_number', 'Topic number']).toSave(form),
-      picture: form.picture, world: form.world,
+        ['xp_reward', 'XP'], ['subtopic', 'Subtopic']).toSave(form),
+      topic_number: chapterOf(form.subtopic), picture: form.picture, world: form.world,
     }),
   },
   sim: {

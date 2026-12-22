@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import './SideMenu.css'
 
 function Brand({ name }) {
@@ -13,7 +13,13 @@ function Brand({ name }) {
 
 // The menu beside every page. On small screens it opens with the menu button.
 export default function SideMenu({ name, bottom, children }) {
+  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
+  const [shownAt, setShownAt] = useState(pathname)
+  if (shownAt !== pathname) { // another page: close the menu
+    setShownAt(pathname)
+    setOpen(false)
+  }
 
   useEffect(() => {
     if (!open) return

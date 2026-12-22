@@ -29,13 +29,13 @@ export default function QuestionBank({ used, onAdd }) {
   return (
     <section className="maker-bank" aria-label="Question bank">
       <div className="class-toolbar">
-        <select aria-label="Topic" value={topic} onChange={(e) => setTopic(Number(e.target.value))}>
-          {topics.map(([number, name]) => <option key={number} value={number}>Topic {number}: {name}</option>)}
+        <select aria-label="Chapter" value={topic} onChange={(e) => setTopic(Number(e.target.value))}>
+          {topics.map(([number, name]) => <option key={number} value={number}>Chapter {number}: {name}</option>)}
         </select>
         <button type="button" className="class-btn" disabled={visible.length === 0} onClick={() => setTicked(allTicked
           ? ticked.filter((item) => !visible.includes(item))
           : [...new Set([...ticked, ...visible])])}>
-          {allTicked ? 'Clear this topic' : 'Choose all in this topic'}
+          {allTicked ? 'Clear this chapter' : 'Choose all in this chapter'}
         </button>
       </div>
       <ul>
@@ -47,7 +47,7 @@ export default function QuestionBank({ used, onAdd }) {
             </label>
           </li>
         ))}
-        {visible.length === 0 && <li>All questions of this topic are already in your game.</li>}
+        {visible.length === 0 && <li>All questions of this chapter are already in your game.</li>}
       </ul>
       <button type="button" className="class-btn primary" disabled={ticked.length === 0} onClick={() => onAdd(ticked)}>
         Add {ticked.length} question{ticked.length === 1 ? '' : 's'}

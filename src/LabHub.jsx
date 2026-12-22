@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { labError } from './lib/labErrors'
+import ChapterGroups from './ChapterGroups'
+import { subtopicOf } from './syllabus'
 import { pictureUrl } from './noteArt'
 import './App.css'
 import './Student.css'
@@ -11,7 +13,7 @@ async function fetchLabs(studentId) {
   const [labs, answers] = await Promise.all([
     supabase
       .from('cyber_labs')
-      .select('id, lab_number, topic_number, title, tagline, level, minutes, picture, color, xp_reward, cyber_lab_tasks(task_number)')
+      .select('id, subtopic, title, tagline, level, minutes, picture, color, xp_reward, cyber_lab_tasks(task_number)')
       .order('lab_number'),
     supabase.from('cyber_lab_answers').select('lab_id').eq('student_id', studentId),
   ])
@@ -53,13 +55,13 @@ export default function LabHub() {
       {data?.labs?.length === 0 && <p>Labs are coming soon.</p>}
 
       {data?.labs && (
-        <div className="topic-grid lab-grid">
-          {data.labs.map((lab) => {
+        <ChapterGroups items={data.labs} className="lab-grid">
+          {(lab) => {
             const done = lab.total > 0 && lab.solved === lab.total
             return (
               <article className="topic-card" key={lab.id}>
                 <div className={`topic-art ${lab.color}`}>
-                  <span className="topic-number">LAB {lab.lab_number}</span>
+                  <span className="topic-number">{lab.subtopic}</span>
                   <img className="topic-hero" src={pictureUrl(lab.picture)} alt="" />
                 </div>
                 <div className="topic-info">
@@ -68,7 +70,7 @@ export default function LabHub() {
                   <ul className="lab-facts">
                     <li>{lab.level}</li>
                     <li>About {lab.minutes} min</li>
-                    <li>Topic {lab.topic_number}</li>
+                    <li>{subtopicOf(lab.subtopic).name}</li>
                     <li>{lab.xp_reward} XP</li>
                   </ul>
                   <div className="progress-row"><span>Tasks</span><strong>{lab.solved} of {lab.total}</strong></div>
@@ -79,8 +81,8 @@ export default function LabHub() {
                 </div>
               </article>
             )
-          })}
-        </div>
+          }}
+        </ChapterGroups>
       )}
     </>
   )

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { readAnswer, STYLES } from './lib/practice'
+import { subtopicOf } from './syllabus'
 import PracticeBoard from './PracticeBoards'
 
 const CHEERS = ['Great job!', 'Excellent!', 'You got it!', 'Super!', 'Well done!']
@@ -46,6 +47,7 @@ export default function PracticeQuestion({ question, number = 0, isLast, onSend,
   return (
     <section className="practice-question">
       <span className="practice-style">{icon} {name}</span>
+      {question.subtopic && <span className="practice-subtopic">{question.subtopic} {subtopicOf(question.subtopic).name}</span>}
       <h2>{question.question}</h2>
       <p className="practice-help">{help}</p>
 

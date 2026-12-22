@@ -134,7 +134,7 @@ function TopicPreview({ row }) {
   return (
     <Loaded results={results}>
       {(notes, quizzes) => (notes.length === 0
-        ? <p>This topic has no notes yet.</p>
+        ? <p>This chapter has no notes yet.</p>
         : (
           <NoteDeck
             key={round} slides={makeSlides(notes, quizzes)} parts={notes.length} topicNumber={row.topic_number}

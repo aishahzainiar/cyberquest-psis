@@ -1,7 +1,9 @@
-// The Cyber Games on the hub page. Levels and answers are in the database.
+import { bySubtopic } from './syllabus'
+
+// The Cyber Games on the hub page, with the subtopic of the syllabus that they practise. Levels and answers are in the database.
 // See supabase/summit_game.sql and supabase/cyber_games.sql.
 export const SUMMIT = {
-  id: 'summit', path: 'signal-summit', title: 'Signal Summit', picture: '🏔️', color: 'purple', levels: 8,
+  id: 'summit', subtopic: '4.1', path: 'signal-summit', title: 'Signal Summit', picture: '🏔️', color: 'purple', levels: 8,
   tagline: 'Think before you share. Send every message to the right people!',
   heading: 'Help BYTE reach the top!',
   steps: [
@@ -15,7 +17,7 @@ export const SUMMIT = {
 
 export const GAMES = [
   {
-    id: 'phish', path: 'phish-lagoon', title: 'Phish Lagoon', picture: '🎣', color: 'cyan', levels: 10,
+    id: 'phish', subtopic: '2.2', path: 'phish-lagoon', title: 'Phish Lagoon', picture: '🎣', color: 'cyan', levels: 10,
     tagline: 'Ten messages, many hooks. Can you find every red flag?',
     heading: 'Do not take the bait!',
     steps: [
@@ -28,7 +30,7 @@ export const GAMES = [
     next: 'Next Message →',
   },
   {
-    id: 'tower', path: 'password-tower', title: 'Password Tower', picture: '🏰', color: 'yellow', levels: 8,
+    id: 'tower', subtopic: '4.1', path: 'password-tower', title: 'Password Tower', picture: '🏰', color: 'yellow', levels: 8,
     tagline: 'Build a password so strong that no hacker can climb it.',
     heading: 'Protect the treasure!',
     steps: [
@@ -41,7 +43,7 @@ export const GAMES = [
     next: 'Next Tower →',
   },
   {
-    id: 'kind', path: 'kind-village', title: 'Kind Village', picture: '🏡', color: 'pink', levels: 8,
+    id: 'kind', subtopic: '5.3', path: 'kind-village', title: 'Kind Village', picture: '🏡', color: 'pink', levels: 8,
     tagline: 'Spread kindness, stop rumours and block the bullies.',
     heading: 'Bring the lights back!',
     steps: [
@@ -54,7 +56,7 @@ export const GAMES = [
     next: 'Next Street →',
   },
   {
-    id: 'river', path: 'fact-river', title: 'Fact River', picture: '🌊', color: 'mint', levels: 8,
+    id: 'river', subtopic: '5.3', path: 'fact-river', title: 'Fact River', picture: '🌊', color: 'mint', levels: 8,
     tagline: 'Only the truth will carry you across the river.',
     heading: 'Cross the river of fakes!',
     steps: [
@@ -67,7 +69,7 @@ export const GAMES = [
     next: 'Keep Going →',
   },
   {
-    id: 'roles', path: 'role-detective', title: 'Role Detective', picture: '🕵️', color: 'purple', levels: 8,
+    id: 'roles', subtopic: '1.1', path: 'role-detective', title: 'Role Detective', picture: '🕵️', color: 'purple', levels: 8,
     tagline: 'Hacker, victim or defender? Solve every cyber case.',
     heading: 'Who is who?',
     steps: [
@@ -80,7 +82,7 @@ export const GAMES = [
     next: 'Next Case →',
   },
   {
-    id: 'zoo', path: 'malware-zoo', title: 'Malware Zoo', picture: '🦠', color: 'mint', levels: 6,
+    id: 'zoo', subtopic: '2.1', path: 'malware-zoo', title: 'Malware Zoo', picture: '🦠', color: 'mint', levels: 6,
     tagline: 'A creature has escaped! Read its clues and find the right cage.',
     heading: 'Catch the escaped malware!',
     steps: [
@@ -93,7 +95,7 @@ export const GAMES = [
     next: 'Next Creature →',
   },
   {
-    id: 'train', path: 'kill-chain-express', title: 'Kill Chain Express', picture: '🚂', color: 'pink', levels: 6,
+    id: 'train', subtopic: '2.3', path: 'kill-chain-express', title: 'Kill Chain Express', picture: '🚂', color: 'pink', levels: 6,
     tagline: 'Put the wagons in the right order before the train leaves.',
     heading: 'All aboard!',
     steps: [
@@ -106,7 +108,7 @@ export const GAMES = [
     next: 'Next Train →',
   },
   {
-    id: 'temple', path: 'triad-temple', title: 'Triad Temple', picture: '⚖️', color: 'purple', levels: 6,
+    id: 'temple', subtopic: '1.1', path: 'triad-temple', title: 'Triad Temple', picture: '⚖️', color: 'purple', levels: 6,
     tagline: 'Confidentiality, integrity or availability? Sort every card.',
     heading: 'Protect the three temples!',
     steps: [
@@ -119,7 +121,7 @@ export const GAMES = [
     next: 'Next Cards →',
   },
   {
-    id: 'cable', path: 'cable-connect', title: 'Cable Connect', picture: '🔌', color: 'cyan', levels: 6,
+    id: 'cable', subtopic: '1.1', path: 'cable-connect', title: 'Cable Connect', picture: '🔌', color: 'cyan', levels: 6,
     tagline: 'Plug every term into its meaning and bring the power back.',
     heading: 'The power is out!',
     steps: [
@@ -132,7 +134,7 @@ export const GAMES = [
     next: 'Next Cables →',
   },
   {
-    id: 'office', path: 'office-hunt', title: 'Office Hunt', picture: '🔎', color: 'yellow', levels: 6,
+    id: 'office', subtopic: '3.4', path: 'office-hunt', title: 'Office Hunt', picture: '🔎', color: 'yellow', levels: 6,
     tagline: 'Walk through the rooms and find every hidden danger.',
     heading: 'What is wrong in this room?',
     steps: [
@@ -145,7 +147,7 @@ export const GAMES = [
     next: 'Next Room →',
   },
   {
-    id: 'patrol', path: 'packet-patrol', title: 'Packet Patrol', picture: '👮', color: 'cyan', levels: 6,
+    id: 'patrol', subtopic: '3.2', path: 'packet-patrol', title: 'Packet Patrol', picture: '👮', color: 'cyan', levels: 6,
     tagline: 'You are the firewall. Let the good packets in and stop the bad ones.',
     heading: 'Guard the gate!',
     steps: [
@@ -158,7 +160,7 @@ export const GAMES = [
     next: 'Next Gate →',
   },
   {
-    id: 'wheel', path: 'cipher-safe', title: 'Cipher Safe', picture: '🔐', color: 'mint', levels: 6,
+    id: 'wheel', subtopic: '4.1', path: 'cipher-safe', title: 'Cipher Safe', picture: '🔐', color: 'mint', levels: 6,
     tagline: 'Turn the wheel until the secret message makes sense.',
     heading: 'Can you open the safe?',
     steps: [
@@ -171,7 +173,7 @@ export const GAMES = [
     next: 'Next Safe →',
   },
   {
-    id: 'chat', path: 'scam-chat', title: 'Scam Chat', picture: '💬', color: 'pink', levels: 6,
+    id: 'chat', subtopic: '2.2', path: 'scam-chat', title: 'Scam Chat', picture: '💬', color: 'pink', levels: 6,
     tagline: 'Somebody is writing to you. Can you stay one step ahead?',
     heading: 'Who is really writing?',
     steps: [
@@ -184,7 +186,7 @@ export const GAMES = [
     next: 'Next Chat →',
   },
   {
-    id: 'gate', path: 'app-gatekeeper', title: 'App Gatekeeper', picture: '📱', color: 'purple', levels: 6,
+    id: 'gate', subtopic: '4.3', path: 'app-gatekeeper', title: 'App Gatekeeper', picture: '📱', color: 'purple', levels: 6,
     tagline: 'Apps want everything. Give them only what they need.',
     heading: 'Too many questions!',
     steps: [
@@ -197,7 +199,7 @@ export const GAMES = [
     next: 'Next App →',
   },
   {
-    id: 'shop', path: 'shield-shop', title: 'Shield Shop', picture: '🛒', color: 'yellow', levels: 6,
+    id: 'shop', subtopic: '5.1', path: 'shield-shop', title: 'Shield Shop', picture: '🛒', color: 'yellow', levels: 6,
     tagline: 'Few coins, many threats. Buy the right protection.',
     heading: 'Spend your coins wisely!',
     steps: [
@@ -211,4 +213,5 @@ export const GAMES = [
   },
 ]
 
-export const ALL_GAMES = [...GAMES, SUMMIT]
+// In the order of the syllabus.
+export const ALL_GAMES = [...GAMES, SUMMIT].sort(bySubtopic)

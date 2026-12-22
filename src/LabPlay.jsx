@@ -38,7 +38,7 @@ function Lab({ labId }) {
   const { lab, solved } = data
   return (
     <LabRoom
-      eyebrow={`LAB ${lab.lab_number} · TOPIC ${lab.topic_number} · ${lab.level.toUpperCase()}`}
+      eyebrow={`CYBER LAB · ${lab.subtopic ?? `CHAPTER ${lab.topic_number}`} · ${lab.level.toUpperCase()}`}
       lab={lab}
       tasks={lab.cyber_lab_tasks}
       solved={solved}

@@ -10,7 +10,7 @@ import './App.css'
 import './Student.css'
 import './FlipNotes.css'
 
-export default function NoteDeck({ slides, parts, topicNumber, placeKey, freeToSkip, saving, onFinish }) {
+export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter', placeKey, freeToSkip, saving, onFinish }) {
   const [place, setPlace] = useState(() => loadPlace(placeKey, slides.length))
   const [showing, setShowing] = useState({}) // slide id -> cards facing up
   const [opened, setOpened] = useState({})   // slide id -> cards flipped at least once
@@ -80,7 +80,7 @@ export default function NoteDeck({ slides, parts, topicNumber, placeKey, freeToS
         <button className="secondary-btn" disabled={place.index === 0} onClick={() => go(place.index - 1)}>← Previous</button>
         <span role="status">{hint}</span>
         {isLast
-          ? <button className="primary-btn" disabled={!canGoOn || saving} onClick={() => { setMaximized(false); onFinish() }}>{saving ? 'Saving...' : 'Finish Topic 🎉'}</button>
+          ? <button className="primary-btn" disabled={!canGoOn || saving} onClick={() => { setMaximized(false); onFinish() }}>{saving ? 'Saving...' : `Finish ${name} 🎉`}</button>
           : <button className="primary-btn" disabled={!canGoOn} onClick={() => go(place.index + 1)}>{slide.intro ? 'Start 🚀' : 'Next →'}</button>}
       </div>
     </div>

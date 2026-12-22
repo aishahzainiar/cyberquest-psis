@@ -24,12 +24,12 @@ const firstText = (data) => data.title || data.question || data.name || data.fac
 //   copy      can be copied                     add       has an empty form for a new one
 export const KINDS = {
   topic: {
-    name: 'Topic', plural: 'Learning Topics', icon: '🗺️', verify: true, hide: true, add: true, children: ['note', 'pop', 'mission', 'question', 'practice'],
-    title: (row) => row.title, detail: (row) => `Topic ${row.topic_number}`,
+    name: 'Chapter', plural: 'Chapters', icon: '🗺️', verify: true, hide: true, add: true, children: ['note', 'pop', 'mission', 'question', 'practice'],
+    title: (row) => row.title, detail: (row) => `Chapter ${row.topic_number}`,
   },
   note: {
     name: 'Note', plural: 'Notes', icon: '📖', verify: true, order: true, add: true,
-    title: (row) => row.title, detail: (row, index) => `Note ${index + 1}`,
+    title: (row) => row.title, detail: (row, index) => `${row.subtopic} · Note ${index + 1}`,
   },
   pop: {
     name: 'Pop Quiz', plural: 'Pop Quizzes', icon: '⚡', verify: true, add: true,
@@ -45,11 +45,11 @@ export const KINDS = {
   },
   question: {
     name: 'Question', plural: 'Quiz Questions', icon: '🧠', verify: true, hide: true, order: true, add: true, copy: true,
-    title: (row) => row.question_text, detail: (row, index) => `Question ${index + 1} · ${TYPE_NAMES[row.question_type] ?? row.question_type}`,
+    title: (row) => row.question_text, detail: (row, index) => `${row.subtopic} · Question ${index + 1} · ${TYPE_NAMES[row.question_type] ?? row.question_type}`,
   },
   practice: {
     name: 'Quiz Game Question', plural: 'Quiz Games', icon: '🧩', verify: true, hide: true, add: true, copy: true,
-    title: (row) => (row.style === 'blanks' ? row.data.text : row.question), detail: (row) => `${modeName(row.level)} · ${STYLES[row.style]?.name ?? row.style}`,
+    title: (row) => (row.style === 'blanks' ? row.data.text : row.question), detail: (row) => `${row.subtopic} · ${modeName(row.level)} · ${STYLES[row.style]?.name ?? row.style}`,
   },
   level: {
     name: 'Level', plural: 'Game Levels', icon: '🎮', verify: true, hide: true, add: true, copy: true,
@@ -61,7 +61,7 @@ export const KINDS = {
   },
   lab: {
     name: 'Lab', plural: 'Cyber Labs', icon: '🧪', verify: true, hide: true, copy: true, children: ['lab_task'],
-    title: (row) => row.title, detail: (row) => `Lab ${row.lab_number} · Topic ${row.topic_number} · ${row.level} · ${row._children} tasks`,
+    title: (row) => row.title, detail: (row) => `${row.subtopic} · Lab ${row.lab_number} · ${row.level} · ${row._children} tasks`,
   },
   lab_task: {
     name: 'Task', plural: 'Tasks', icon: '✅', order: true, add: true,

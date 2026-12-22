@@ -50,7 +50,7 @@ export default function AdminDashboard() {
         <Link className="admin-card lavender" to="/admin/content">
           <div className="admin-card-icon">🗂️</div>
           <h3>Content Manager</h3>
-          <p>View, add, edit, delete and verify topics, games and labs.</p>
+          <p>View, add, edit, delete and verify chapters, games and labs.</p>
           <span>Open →</span>
         </Link>
 

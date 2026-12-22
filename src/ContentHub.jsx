@@ -55,7 +55,7 @@ export default function ContentHub() {
 
           <div className="content-heading">
             <h2 className="admin-section-title">🗺️ Learning Path</h2>
-            <Link className="class-btn" to="/admin/content/topic">Manage Topics</Link>
+            <Link className="class-btn" to="/admin/content/topic">Manage Chapters</Link>
           </div>
           <div className="content-cards">
             {data.topics.map((topic) => (

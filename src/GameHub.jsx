@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
 import { fetchBestStars } from './lib/gameScores'
+import ChapterGroups from './ChapterGroups'
 import { ALL_GAMES } from './games'
 import './App.css'
 import './Student.css'
@@ -27,10 +28,11 @@ export default function GameHub() {
         </div>
       </header>
 
-      <div className="topic-grid">
-        {ALL_GAMES.map((game) => (
+      <ChapterGroups items={ALL_GAMES}>
+        {(game) => (
           <article className="topic-card" key={game.id}>
             <div className={`topic-art ${game.color}`}>
+              <span className="topic-number">{game.subtopic}</span>
               <img className="topic-hero" src={pictureUrl(game.picture)} alt="" />
             </div>
             <div className="topic-info">
@@ -40,8 +42,8 @@ export default function GameHub() {
               <Link className="topic-btn" to={`/student/games/${game.path}`}>{best[game.id] ? 'Play Again →' : 'Play Now →'}</Link>
             </div>
           </article>
-        ))}
-      </div>
+        )}
+      </ChapterGroups>
     </>
   )
 }

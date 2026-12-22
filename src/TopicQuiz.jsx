@@ -159,7 +159,7 @@ function Quiz({ topicNumber }) {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">QUIZ · TOPIC {String(topic.topic_number).padStart(2, '0')}</span>
+          <span className="admin-eyebrow">CHAPTER {topic.topic_number} · QUIZ ARENA</span>
           <h1>{topic.title}</h1>
         </div>
       </header>

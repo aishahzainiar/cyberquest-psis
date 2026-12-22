@@ -1,9 +1,9 @@
-// The four tools and three modes of the Tool Simulator.
+// The four tools, in the order of the syllabus (3.6), and the three modes of the Tool Simulator.
 export const TOOLS = [
-  { id: 'wireshark', name: 'Wireshark', picture: '🦈', color: 'cyan', use: 'Capture and read network packets.' },
   { id: 'nmap', name: 'Nmap', picture: '📡', color: 'mint', use: 'Find devices, open ports and services.' },
-  { id: 'ftk', name: 'FTK Imager', picture: '💾', color: 'yellow', use: 'Copy a disk without changing the evidence.' },
+  { id: 'wireshark', name: 'Wireshark', picture: '🦈', color: 'cyan', use: 'Capture and read network packets.' },
   { id: 'autopsy', name: 'Autopsy', picture: '🔎', color: 'pink', use: 'Study a disk and recover digital evidence.' },
+  { id: 'ftk', name: 'FTK Imager', picture: '💾', color: 'yellow', use: 'Copy a disk without changing the evidence.' },
 ]
 export const MODES = [
   { id: 'easy', name: 'Easy', icon: '🟢' },

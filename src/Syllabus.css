@@ -1,0 +1,40 @@
+/* The chapters in the side menu */
+.jump-to { width: 100%; margin: 0 0 14px; padding: 11px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); color: var(--text); font-size: 0.8125rem; font-weight: 700; text-overflow: ellipsis; cursor: pointer; }
+.jump-to optgroup, .jump-to option { background: var(--surface); color: var(--text); }
+.menu-chapter { margin-top: 14px; }
+.menu-chapter > button { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 12px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 0.75rem; font-weight: 900; line-height: 1.5; letter-spacing: 1px; text-align: left; text-transform: uppercase; cursor: pointer; }
+.menu-chapter > button:hover { color: var(--accent-text); }
+.menu-chapter > button span { flex-shrink: 0; transition: transform .2s; }
+.menu-chapter > button[aria-expanded=false] span { transform: rotate(-90deg); }
+.menu-chapter .sidebar-link { padding: 8px 12px; line-height: 1.35; }
+
+/* Lists that are grouped by chapter */
+.chapter-group { margin-top: 34px; }
+.chapter-group > h2 { margin: 0 0 16px; font-family: var(--display); font-size: 1.25rem; line-height: 1.4; }
+.chapter-group > h2 small { display: block; color: var(--accent-text); font-family: var(--body, inherit); font-size: 0.8125rem; font-weight: 900; letter-spacing: 1.5px; }
+.chapter-group.centered > h2 { text-align: center; }
+.chapter-steps { max-width: 51.25rem; }
+.chapter-steps .primary-btn { display: inline-block; }
+
+.activity-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.activity-list a { display: flex; align-items: center; gap: 13px; height: 100%; padding: 12px 15px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); color: var(--text); text-decoration: none; }
+.activity-list a:hover { border-color: var(--glow); }
+.activity-list img { width: 46px; height: 46px; }
+.activity-list small { display: block; color: var(--muted); font-size: 0.8125rem; font-weight: 800; }
+
+/* The page of one subtopic */
+.subtopic-outline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 14px; }
+.subtopic-outline article { padding: 18px 20px; border: 1px solid var(--border); border-radius: 17px; background: var(--surface); }
+.subtopic-outline small { color: var(--gold); font-size: 0.875rem; font-weight: 900; }
+.subtopic-outline h3 { margin: 4px 0 0; font-size: 1rem; line-height: 1.45; }
+.subtopic-outline ol { margin: 12px 0 0; padding-left: 22px; color: var(--muted); font-size: 0.9375rem; line-height: 1.75; list-style: lower-alpha; }
+.subtopic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 34px; }
+.subtopic-nav a:last-child { margin-left: auto; text-align: right; }
+
+/* The subtopics on the topic cards of the main page */
+.card-subtopics { display: grid; gap: 4px; margin: 0 0 18px; padding: 0; list-style: none; }
+.card-subtopics a { display: block; padding: 6px 0; color: var(--muted); font-size: 0.875rem; font-weight: 700; line-height: 1.4; text-decoration: none; }
+.card-subtopics a:hover { color: var(--accent-text); }
+.topic-card:has(.card-subtopics), .topic-card:has(.card-subtopics) .topic-info { display: flex; flex-direction: column; }
+.topic-card:has(.card-subtopics) .topic-info { flex: 1; }
+.topic-card:has(.card-subtopics) .topic-btn { margin-top: auto; }

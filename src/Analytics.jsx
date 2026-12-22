@@ -132,7 +132,7 @@ function Report({ data, classId }) {
         </div>
       </dl>
 
-      <h2 className="admin-section-title">Results by Topic</h2>
+      <h2 className="admin-section-title">Results by Chapter</h2>
       <div className="analytics-panels">
         <TopicBars title="Average best quiz score" rows={quizRows} />
         <TopicBars title="Notes completed" rows={completionRows('notes')} />
@@ -191,7 +191,7 @@ export default function Analytics() {
         <div>
           <span className="admin-eyebrow">ADMIN PORTAL</span>
           <h1>Learning Analytics</h1>
-          <p>See how classes are progressing and which topics need more support.</p>
+          <p>See how classes are progressing and which chapters need more support.</p>
         </div>
       </header>
 

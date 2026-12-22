@@ -96,7 +96,7 @@ function TopicProgress({ students, topics, kind }) {
               <th>Name</th>
               <th>Student ID</th>
               {topics.map((topic) => (
-                <th key={topic.id} title={topic.title}>Topic {topic.topic_number}</th>
+                <th key={topic.id} title={topic.title}>Chapter {topic.topic_number}</th>
               ))}
               <th>Completed</th>
             </tr>
@@ -149,7 +149,7 @@ function QuizScores({ students, topics }) {
               <th>Name</th>
               <th>Student ID</th>
               {topics.map((topic) => (
-                <th key={topic.id} title={topic.title}>Topic {topic.topic_number}</th>
+                <th key={topic.id} title={topic.title}>Chapter {topic.topic_number}</th>
               ))}
             </tr>
           </thead>

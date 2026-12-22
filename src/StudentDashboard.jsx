@@ -50,7 +50,7 @@ export default function StudentDashboard() {
       <header className="admin-header">
         <div>
           <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
-          <h1>{isStudent ? `Hi, ${profile.username || profile.full_name}! 👋` : 'Learning Topics 📚'}</h1>
+          <h1>{isStudent ? `Hi, ${profile.username || profile.full_name}! 👋` : 'Learning Path 📚'}</h1>
           <p>
             {profile.user_id_number}
             {data?.topics && isStudent && ` · ${data.classNames || 'Not enrolled in a class yet. Ask your lecturer or administrator.'}`}
@@ -80,20 +80,20 @@ export default function StudentDashboard() {
 
           <HomeworkList />
 
-          {isStudent && <h2 className="admin-section-title">Learning Topics</h2>}
-          <p className="student-status">Read the notes 📖, finish the Cyber Mission 🚀, then take the quiz 🧠. {isStudent ? 'Each step unlocks the next one.' : 'You can open every step. Students unlock them one by one.'}</p>
-          {topics.length === 0 && <p>No topics are available yet.</p>}
+          {isStudent && <h2 className="admin-section-title">Learning Path</h2>}
+          <p className="student-status">Read every subtopic 📖, finish the Cyber Mission 🚀, then take the quiz 🧠. {isStudent ? 'The mission opens after all the notes, and the quiz opens after the mission.' : 'You can open everything. Students open the mission after all the notes, and the quiz after the mission.'}</p>
+          {topics.length === 0 && <p>No chapters are available yet.</p>}
           <div className="topic-grid centered journey-grid">
             {topics.map((topic) => (
               <article className="topic-card" key={topic.id}>
                 <TopicArt number={topic.topic_number} />
                 <div className="topic-info">
-                  <h3>{topic.title}</h3>
+                  <h3><Link to={`/student/topics/${topic.topic_number}`}>{topic.title}</Link></h3>
                   {topic.steps.length === 0 && <p className="student-status">Coming soon</p>}
                   <TopicSteps topic={topic} />
                   {topic.next && <Link className="topic-btn" to={topic.next.path}>{topic.next.action}</Link>}
                   {!topic.next && topic.steps.length > 0 && (
-                    <Link className="topic-btn done" to={topic.steps.at(-1).path}>✓ Topic Completed</Link>
+                    <Link className="topic-btn done" to={topic.steps.at(-1).path}>✓ Chapter Completed</Link>
                   )}
                 </div>
               </article>

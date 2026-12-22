@@ -68,7 +68,7 @@ function Mission({ missionId }) {
     <StepGate topicNumber={mission.topics.topic_number} kind="mission" id={mission.id}>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">MISSION · TOPIC {String(mission.topics.topic_number).padStart(2, '0')}</span>
+          <span className="admin-eyebrow">CHAPTER {mission.topics.topic_number} · CYBER MISSION</span>
           <h1>{mission.title}</h1>
         </div>
       </header>
@@ -111,8 +111,10 @@ function Mission({ missionId }) {
   )
 }
 
-export default function MissionPlay() {
-  const { missionId } = useParams()
+// id is given when the page is the mission of a chapter.
+export default function MissionPlay({ id }) {
+  const params = useParams()
+  const missionId = id ?? params.missionId
   return (
     <>
       <HomeLink className="student-back" before="← Back to" />

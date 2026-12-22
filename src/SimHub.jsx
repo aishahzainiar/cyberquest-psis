@@ -53,9 +53,9 @@ export default function SimHub() {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
+          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL · 3.6 CYBERSECURITY TOOLS</span>
           <h1>Tool Simulator 🖥️</h1>
-          <p>Practise with Wireshark, Nmap, FTK Imager and Autopsy, with pretend data. Nothing to install.</p>
+          <p>Practise with Nmap, Wireshark, Autopsy and FTK Imager, with pretend data. Nothing to install.</p>
         </div>
       </header>
 

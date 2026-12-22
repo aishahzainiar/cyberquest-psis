@@ -5,9 +5,10 @@ import { useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
 import Register from './Register'
-import { Link, Navigate, Routes, Route } from 'react-router-dom'
+import { Link, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
 import { topicCards } from './topicCards'
+import { CHAPTERS, subtopicPath } from './syllabus'
 import TopicArt from './TopicArt'
 import RequireRole from './RequireRole'
 import PortalLayout from './PortalLayout'
@@ -16,7 +17,8 @@ import BadgeRail from './BadgeRail'
 import MainMenu from './MainMenu'
 import Profile from './Profile'
 import StudentDashboard from './StudentDashboard'
-import TopicNotes from './TopicNotes'
+import ChapterPage, { ChapterMission } from './ChapterPage'
+import SubtopicPage from './SubtopicPage'
 import TopicQuiz from './TopicQuiz'
 import MissionPlay from './MissionPlay'
 import PracticeHub from './PracticeHub'
@@ -92,7 +94,7 @@ function HomePage() {
 
               <div className="hero-proof">
                 <span>⭐</span>
-                <div><strong>5 Learning Topics</strong><small>One exciting cyber journey</small></div>
+                <div><strong>{CHAPTERS.length} Chapters</strong><small>One exciting cyber journey</small></div>
                 <span className="proof-divider"></span>
                 <span>🏆</span>
                 <div><strong>Level Up!</strong><small>Learn, earn and achieve</small></div>
@@ -118,7 +120,7 @@ function HomePage() {
           </section>
 
           <section className="stats">
-            <div><strong>05</strong><span>Learning Topics</span></div>
+            <div><strong>05</strong><span>Chapters</span></div>
             <div><strong>100</strong><span>Quiz Questions</span></div>
             <div><strong>06</strong><span>Achievement Badges</span></div>
           </section>
@@ -128,7 +130,7 @@ function HomePage() {
               <div>
                 <span className="eyebrow">📚 LEARNING HUB</span>
                 <h2>Choose your <span>learning path.</span></h2>
-                <p>Five topics. Countless skills. One Cyber Hero journey.</p>
+                <p>Five chapters, step by step. One Cyber Hero journey.</p>
               </div>
             </div>
 
@@ -137,8 +139,13 @@ function HomePage() {
                 <article className="topic-card" key={topic.number}>
                   <TopicArt number={topic.number} />
                   <div className="topic-info">
-                    <span className="topic-label">{topic.hero.role}</span>
+                    <span className="topic-label">CHAPTER {topic.number}</span>
                     <h3>{topic.title}</h3>
+                    <ul className="card-subtopics">
+                      {CHAPTERS.find((chapter) => chapter.number === topic.number).subtopics.map(({ code, name }) => (
+                        <li key={code}><Link to={subtopicPath(code)}>{code} {name}</Link></li>
+                      ))}
+                    </ul>
                     <Link className="topic-btn" to={`/student/topics/${topic.number}`}>Start Learning →</Link>
                   </div>
                 </article>
@@ -191,7 +198,7 @@ function HomePage() {
             <div>
               <span className="eyebrow">TOOL SIMULATOR</span>
               <h2>Real tools. <span>Safe practice!</span></h2>
-              <p>Work with Wireshark, Nmap, FTK Imager and Autopsy, with pretend data.</p>
+              <p>Work with Nmap, Wireshark, Autopsy and FTK Imager, with pretend data.</p>
             </div>
             <Link className="arena-btn" to="/student/simulators">Open the Simulator →</Link>
           </section>
@@ -202,7 +209,7 @@ function HomePage() {
             <span className="brand-icon">C</span>
             <span>CYBER<span className="brand-purple">QUEST</span><small>LEARN. PLAY. DEFEND.</small></span>
           </a>
-          <p>© 2026 CYBERQUEST · Cybersecurity Fundamentals · PSIS</p>
+          <p>© 2026 CYBERQUEST · PSIS</p>
           <span>Made for future Cyber Guardians 💜</span>
         </footer>
       </div>
@@ -212,6 +219,7 @@ function HomePage() {
 }
 
 function App() {
+  const { pathname } = useLocation()
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
@@ -247,7 +255,9 @@ function App() {
       {/* Everybody can learn and play. Lecturers and admins open the simulators in their own portal. */}
       <Route path="/student" element={<RequireRole><PortalLayout /></RequireRole>}>
         <Route index element={<StudentDashboard />} />
-        <Route path="topics/:topicNumber" element={<TopicNotes />} />
+        <Route path="topics/:topicNumber" element={<ChapterPage />} />
+        <Route path="topics/:topicNumber/mission" element={<ChapterMission key={pathname} />} />
+        <Route path="topics/:topicNumber/:code" element={<SubtopicPage />} />
         <Route path="quiz" element={<Navigate to="/student" replace />} />
         <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
         <Route path="missions" element={<Navigate to="/student" replace />} />

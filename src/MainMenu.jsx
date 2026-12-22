@@ -1,18 +1,22 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Avatar from './Avatar'
+import JumpTo from './JumpTo'
 import SideMenu from './SideMenu'
+import { CHAPTERS, subtopicPath } from './syllabus'
 import './AdminDashboard.css'
+import './Syllabus.css'
 
 // What only lecturers and admins can open, below the menu that everybody has.
 const MANAGE = {
   student: [],
   lecturer: [
-    ['/student', '📚 Learning Topics'],
+    ['/student', '📚 Learning Path'],
     ['/lecturer/game-maker', '🕹️ Game Maker'],
   ],
   admin: [
-    ['/student', '📚 Learning Topics'],
+    ['/student', '📚 Learning Path'],
     ['/admin/lecturers', '👩‍🏫 Manage Lecturers'],
     ['/admin/classes', '🏫 Manage Classes'],
     ['/admin/students', '🎓 Manage Students'],
@@ -26,6 +30,55 @@ function MenuLink({ to, end, children }) {
   return <NavLink className="sidebar-link" to={to} end={end}>{children}</NavLink>
 }
 
+const CLOSED = 'cyberquest-closed-chapters'
+
+function loadClosed() {
+  try {
+    const list = JSON.parse(localStorage.getItem(CLOSED))
+    return Array.isArray(list) ? list : []
+  } catch {
+    return []
+  }
+}
+
+// The syllabus: every chapter with its subtopics, Cyber Mission and quiz.
+function ChapterLinks() {
+  const { pathname } = useLocation()
+  const [closed, setClosed] = useState(loadClosed)
+
+  // The page that is open now is always in view in the menu.
+  useEffect(() => {
+    const menu = document.getElementById('side-menu')
+    const link = menu?.querySelector('.menu-chapter .active')
+    if (!link) return
+    const top = link.getBoundingClientRect().top - menu.getBoundingClientRect().top
+    if (top < 0 || top > menu.clientHeight - 140) menu.scrollTop += top - menu.clientHeight / 2
+  }, [pathname])
+
+  function toggle(number) {
+    const next = closed.includes(number) ? closed.filter((other) => other !== number) : [...closed, number]
+    setClosed(next)
+    try {
+      localStorage.setItem(CLOSED, JSON.stringify(next))
+    } catch {
+      // The menu still works without it.
+    }
+  }
+
+  return CHAPTERS.map(({ number, title, subtopics }) => (
+    <div className="menu-chapter" key={number}>
+      <button type="button" aria-expanded={!closed.includes(number)} onClick={() => toggle(number)}>Chapter {number} · {title} <span aria-hidden="true">▾</span></button>
+      {!closed.includes(number) && (
+        <>
+          {subtopics.map(({ code, name }) => <MenuLink key={code} to={subtopicPath(code)}>{code} {name}</MenuLink>)}
+          <MenuLink to={`/student/topics/${number}/mission`}>🚀 Cyber Mission</MenuLink>
+          <MenuLink to={`/student/quiz/${number}`}>🧠 Quiz Arena</MenuLink>
+        </>
+      )}
+    </div>
+  ))
+}
+
 // The menu of the main page and of every page after login. It is the same for everybody.
 // A visitor sees it too: the pages behind it ask them to log in.
 export default function MainMenu() {
@@ -35,6 +88,20 @@ export default function MainMenu() {
   const mine = user && profile?.id === user.id && MANAGE[profile.role] ? profile : null
   const home = `/${mine?.role ?? 'student'}`
   const manage = MANAGE[mine?.role] ?? []
+  const groups = [
+    ['Practice', [
+      ['/student/quiz-games', '🧩 Quiz Games'],
+      ['/student/labs', '🧪 Cyber Labs'],
+      [`${home}/simulators`, '🖥️ Tool Simulator'],
+      ['/student/games', '🎮 Cyber Games'],
+      ['/student/join', '🎯 Join Class Game'],
+    ]],
+    ['My progress', [
+      ['/student/achievements', '🏅 My Badges'],
+      ['/student/leaderboard', '🏆 Leaderboard'],
+    ]],
+    ...(manage.length > 0 ? [['Manage', manage]] : []),
+  ]
 
   async function handleLogout() {
     try {
@@ -67,19 +134,19 @@ export default function MainMenu() {
         </NavLink>
       )}
 
-      <p className="sidebar-label">MAIN MENU</p>
+      <JumpTo groups={groups} />
+      <p className="sidebar-label">START</p>
       <MenuLink to={home} end>🏠 My Dashboard</MenuLink>
-      <MenuLink to="/student/quiz-games">🧩 Quiz Games</MenuLink>
-      <MenuLink to="/student/labs">🧪 Cyber Labs</MenuLink>
-      <MenuLink to={`${home}/simulators`}>🖥️ Tool Simulator</MenuLink>
-      <MenuLink to="/student/games">🎮 Cyber Games</MenuLink>
-      <MenuLink to="/student/join">🎯 Join Class Game</MenuLink>
-      <MenuLink to="/student/achievements">🏅 My Badges</MenuLink>
-      <MenuLink to="/student/leaderboard">🏆 Leaderboard</MenuLink>
       <MenuLink to="/" end>🌐 Main Page</MenuLink>
 
-      {manage.length > 0 && <p className="sidebar-label">MANAGE</p>}
-      {manage.map(([to, name]) => <MenuLink key={to} to={to} end={to === '/student'}>{name}</MenuLink>)}
+      <ChapterLinks />
+
+      {groups.map(([name, links]) => (
+        <div className="menu-group" key={name}>
+          <p className="sidebar-label">{name.toUpperCase()}</p>
+          {links.map(([to, text]) => <MenuLink key={to} to={to} end={to === '/student'}>{text}</MenuLink>)}
+        </div>
+      ))}
     </SideMenu>
   )
 }

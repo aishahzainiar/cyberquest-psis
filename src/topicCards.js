@@ -14,7 +14,7 @@ export const topicCards = [
     hero: { name: 'Volt', role: 'The Defender', picture: '🦸‍♂️', cheer: 'Shields up! Your defences are strong.' },
   },
   {
-    number: 4, title: 'Information Security Governance', icon: '📋', color: 'mint',
+    number: 4, title: 'Information Security Governance Principles', icon: '📋', color: 'mint',
     hero: { name: 'Rune', role: 'The Rule Keeper', picture: '🧙', cheer: 'Wise work! You keep the rules and the secrets safe.' },
   },
   {

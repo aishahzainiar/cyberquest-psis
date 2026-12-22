@@ -33,6 +33,8 @@ create table if not exists public.practice_questions (
   why text not null, -- shown after the right answer
   is_active boolean not null default true
 );
+-- The subtopic of the syllabus, such as 1.2. See supabase/syllabus.sql.
+alter table public.practice_questions add column if not exists subtopic text;
 create index if not exists practice_questions_topic on public.practice_questions (topic_id, level);
 
 create table if not exists public.practice_answers (
@@ -179,14 +181,14 @@ set search_path = ''
 as $$
   select jsonb_build_object('title', t.title, 'questions', (
     select coalesce(jsonb_agg(public.practice_public(q.style, q.data) || jsonb_build_object(
-      'id', q.id, 'style', q.style, 'question', q.question, 'solved', q.solved)), '[]'::jsonb)
+      'id', q.id, 'style', q.style, 'question', q.question, 'subtopic', q.subtopic, 'solved', q.solved)), '[]'::jsonb)
     from (
       select p.*, exists (
         select 1 from public.practice_answers a
         where a.question_id = p.id and a.student_id = auth.uid() and a.solved_at is not null) as solved
       from public.practice_questions p
       where p.topic_id = t.id and p.level = p_level and p.is_active
-      order by random()
+      order by p.subtopic nulls last, random()
     ) q))
   from public.topics t
   where t.topic_number = p_topic and t.is_active;

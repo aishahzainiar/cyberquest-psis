@@ -9,6 +9,9 @@ begin
     or to_regclass('public.quiz_answer_keys') is null then
     raise exception 'Please run quiz.sql, missions.sql and pop_quiz.sql first, then run this file again.';
   end if;
+  if to_regclass('public.subtopic_progress') is null then
+    raise exception 'Please run syllabus.sql first, then run this file again.';
+  end if;
 end;
 $$;
 
@@ -56,7 +59,7 @@ as $$
           join public.missions m on m.id = s.mission_id where m.topic_id = t.id) u',
       '0', 'topic'),
     ('note', 'learning_notes', 't.id::text', 'topic_id', 'note_order', 't.note_order, t.title',
-      array['title', 'content'], '0', '0', 'note'),
+      array['subtopic', 'title', 'content'], '0', '0', 'note'),
     ('pop', 'pop_quiz_questions', 't.id::text', 'topic_id', 'after_note', 't.after_note',
       array['after_note', 'question', 'options', 'correct_option'], '0', '0', 'pop'),
     ('mission', 'missions', 't.id::text', 'topic_id', null, 't.title, t.id',
@@ -68,20 +71,20 @@ as $$
       array['situation', 'question', 'options', 'correct_option', 'feedback'],
       'select count(*) from public.mission_answers a where a.step_id = t.id', '0', 'mission'),
     ('question', 'quiz_questions', 't.id::text', 'topic_id', 'question_number', 't.question_order, t.question_number',
-      array['question_type', 'question_text', 'question_data', 'bloom_level', 'marks', 'is_active'],
+      array['subtopic', 'question_type', 'question_text', 'question_data', 'bloom_level', 'marks', 'is_active'],
       'select count(distinct a.student_id) from public.quiz_responses r
         join public.quiz_attempts a on a.id = r.attempt_id where r.question_id = t.id',
       '0', 'question'),
     ('practice', 'practice_questions', 't.id::text', 'topic_id', null,
-      'array_position(array[''easy'', ''intermediate'', ''hard''], t.level), t.code, t.id',
-      array['level', 'style', 'question', 'data', 'why', 'is_active'],
+      'array_position(array[''easy'', ''intermediate'', ''hard''], t.level), t.subtopic, t.code, t.id',
+      array['subtopic', 'level', 'style', 'question', 'data', 'why', 'is_active'],
       'select count(*) from public.practice_answers a where a.question_id = t.id', '0', 'practice'),
     ('level', 'cyber_game_levels', 't.id::text', 'game_id', null, 't.difficulty, t.code',
       array['difficulty', 'level_data', 'answer', 'why', 'careful', 'is_active'], '0', '0', 'level'),
     ('summit', 'summit_messages', 't.id::text', null, null, 't.message',
       array['picture', 'message', 'options', 'correct_person', 'why', 'careful', 'is_active'], '0', '0', 'summit'),
-    ('lab', 'cyber_labs', 't.id::text', null, 'lab_number', 't.lab_number, t.id',
-      array['topic_number', 'title', 'tagline', 'story', 'level', 'minutes', 'picture', 'color', 'xp_reward', 'world', 'is_active'],
+    ('lab', 'cyber_labs', 't.id::text', null, 'lab_number', 't.subtopic, t.lab_number, t.id',
+      array['subtopic', 'topic_number', 'title', 'tagline', 'story', 'level', 'minutes', 'picture', 'color', 'xp_reward', 'world', 'is_active'],
       'select count(distinct a.student_id) from public.cyber_lab_answers a where a.lab_id = t.id',
       'select count(*) from public.cyber_lab_tasks k where k.lab_id = t.id', 'lab'),
     ('lab_task', 'cyber_lab_tasks', 't.lab_id || ''#'' || t.task_number', 'lab_id', 'task_number', 't.task_number',
@@ -89,7 +92,7 @@ as $$
       'select count(*) from public.cyber_lab_answers a where a.lab_id = t.lab_id and a.task_number = t.task_number',
       '0', 'lab'),
     ('sim', 'sim_labs', 't.id::text', null, 'lab_number',
-      'array_position(array[''wireshark'', ''nmap'', ''ftk'', ''autopsy''], t.tool), array_position(array[''easy'', ''intermediate'', ''hard''], t.mode), t.lab_number, t.id',
+      'array_position(array[''nmap'', ''wireshark'', ''autopsy'', ''ftk''], t.tool), array_position(array[''easy'', ''intermediate'', ''hard''], t.mode), t.lab_number, t.id',
       array['mode', 'title', 'tagline', 'story', 'minutes', 'picture', 'xp_reward', 'world', 'is_active'],
       'select count(distinct a.student_id) from public.sim_answers a where a.lab_id = t.id',
       'select count(*) from public.sim_tasks k where k.lab_id = t.id', 'sim'),

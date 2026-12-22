@@ -23,11 +23,11 @@ const LESSONS = {
   '2.1 Security Attacks and Attack Vectors': ['Every attacker needs a way in. Learn how attacks begin and which path they take.', '🏹', '🚪', '💥'],
   '2.1.1 Classification of Security Attacks': ['Some attackers only listen quietly. Others break things. Learn how to tell them apart.', '👂', '💥', '📦'],
   '2.1.2 Types of Security Attacks': ['From spying on a target to flooding a website with traffic, see how the most common attacks work.', '🚨', '🔭', '🌊'],
-  'Types of Malicious Code': ['Viruses, worms, Trojans and more. Flip the cards to meet the malware family and find out what each one wants.', '👾', '🐛', '🐴'],
+  '2.1.2 Types of Malicious Code': ['Viruses, worms, Trojans and more. Flip the cards to meet the malware family and find out what each one wants.', '👾', '🐛', '🐴'],
   '2.2.1 Impersonation-based Social Engineering': ['The easiest thing to hack may be a person. See the tricks that attackers use when they pretend to be someone else.', '🎭', '📞', '👀'],
   '2.2.2 Computer-based Social Engineering: Phishing': ['"Your account will be closed today!" Would you click? Learn how to spot the bait before you bite.', '🎣', '📧', '🔗'],
   '2.2.3 Mobile-based Social Engineering': ['Your phone is always with you, and so are the scammers. Learn which messages, calls and apps to watch out for.', '📱', '💬', '🚩'],
-  '2.3 Cyber Kill Methodology': ['A cyberattack happens step by step. If you know the steps, you can stop the attacker early.', '🪜', '🔭', '🛑'],
+  '2.3.1 Cyber Kill Methodology Flow': ['A cyberattack happens step by step. If you know the steps, you can stop the attacker early.', '🪜', '🔭', '🛑'],
 
   '3.1 Levels of IT Infrastructure': ['An IT system is like a building with several floors. Each level needs its own protection.', '🏢', '💾', '🌐'],
   '3.2.1 Classification of Infrastructure Security': ['One lock is not enough. See how devices, media and networks are protected together.', '🧱', '💻', '💿'],
@@ -75,7 +75,7 @@ const CARDS = {
   'data': '💾', 'application': '📱', 'network': '🌐', 'physical': '🏢',
   'devices': '💻', 'media': '💿', 'security topologies': '🗺️', 'intrusion detection': '🚨', 'security baseline': '📏', 'application hardening': '🛠️',
   'firewall': '🔥', 'virtual private network': '🔐', 'intrusion detection system': '🚨', 'honeypot': '🍯', 'demilitarized zone': '🚧', 'network monitoring / diagnostic': '📊',
-  'antivirus': '💊', 'antimalware': '🛡️', 'endpoint protection program': '💻', 'endpoint detection and response': '🔎', 'ids / ips': '🚨', 'web filtering / secure web gateway': '🌐', 'email security': '📧', 'patch management': '🩹', 'backup and recovery': '💾', 'siem': '📊',
+  'phishing tools': '🧰', 'phishing kits': '🎣', 'antivirus': '💊', 'antimalware': '🛡️', 'endpoint protection program': '💻', 'endpoint detection and response': '🔎', 'ids / ips': '🚨', 'web filtering / secure web gateway': '🌐', 'email security': '📧', 'patch management': '🩹', 'backup and recovery': '💾', 'siem': '📊',
   'access control': '🪪', 'environment protection': '🧯',
   'service pack': '📦', 'security patch': '🩹', 'hotfix': '🔥', 'cold fix': '❄️', 'bug fix': '🐞', 'example': '💡',
   'nmap': '🗺️', 'wireshark': '🦈', 'autopsy': '🔬', 'ftk imager': '💽', 'important': '⚠️',
@@ -91,8 +91,12 @@ const CARDS = {
   'law': '⚖️', 'regulation': '📜', 'types of laws': '📚', 'why it is important': '⭐', 'key components': '🧩',
 }
 
+// The number in front may change, so titles are matched without it.
+const bare = (title) => title.replace(/^[\d.]+\s+/, '').toLowerCase()
+const BY_NAME = Object.fromEntries(Object.entries(LESSONS).map(([title, lesson]) => [bare(title), lesson]))
+
 export function lessonFor(title) {
-  const [intro, main, ...extras] = LESSONS[title] ?? ['Ready to learn something new? Let\'s begin!', '📘', '💡', '⭐']
+  const [intro, main, ...extras] = BY_NAME[bare(title)] ?? ['Ready to learn something new? Let\'s begin!', '📘', '💡', '⭐']
   return { intro, main, extras }
 }
 
