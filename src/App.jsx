@@ -142,14 +142,14 @@ function HomePage() {
             </div>
           </section>
 
-          <section className="arena-section" id="arena">
-            <div className="arena-icon">🧠</div>
-            <div>
-              <span className="eyebrow">QUIZ ARENA</span>
-              <h2>Think fast. <span>Score high!</span></h2>
-              <p>Challenge yourself with 100 questions across five cybersecurity topics.</p>
+          <section className="section practice-heading" id="practice">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">🚀 CYBER MISSION</span>
+                <h2>Choose your <span>cyber mission.</span></h2>
+                <p>Practise in the labs, play the games and try real security tools.</p>
+              </div>
             </div>
-            <Link className="arena-btn" to="/student">Enter Quiz Arena →</Link>
           </section>
 
           <section className="arena-section" id="labs">
@@ -170,6 +170,16 @@ function HomePage() {
               <p>Catch phishing, tame malware, guard a gate, crack a safe and more.</p>
             </div>
             <Link className="arena-btn" to="/student/games">Play Now →</Link>
+          </section>
+
+          <section className="arena-section" id="simulator">
+            <div className="arena-icon">🖥️</div>
+            <div>
+              <span className="eyebrow">TOOL SIMULATOR</span>
+              <h2>Real tools. <span>Safe practice!</span></h2>
+              <p>Work with Wireshark, Nmap, FTK Imager and Autopsy, with pretend data.</p>
+            </div>
+            <Link className="arena-btn" to="/student/simulators">Open the Simulator →</Link>
           </section>
         </main>
 

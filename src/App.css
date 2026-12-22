@@ -86,7 +86,7 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; }
 .section-heading h2, .arena-section h2 { font-family: var(--display); font-size: 2.25rem; margin: 10px 0; letter-spacing: -1px; }
 .section-heading p, .arena-section p { color: var(--muted); line-height: 1.7; }
-#topics .section-heading { justify-content: center; text-align: center; }
+.section .section-heading { justify-content: center; text-align: center; }
 
 .topic-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
 /* The cards of a last row that is not full stand in the middle. */
@@ -129,7 +129,9 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 /* Grey once the student has finished it. */
 .topic-art + .topic-info .topic-btn.done { background: #3b3850; color: #cdc9dc; box-shadow: none; }
 
-.arena-section { margin: 0 max(9%, calc((100% - 78rem) / 2)) 75px; padding: 28px 35px; border: 1px solid var(--border); border-radius: 20px; display: flex; align-items: center; gap: 25px; }
+.practice-heading { padding-top: 0; padding-bottom: 0; }
+.arena-section { margin: 0 max(9%, calc((100% - 78rem) / 2)) 24px; padding: 28px 35px; border: 1px solid var(--border); border-radius: 20px; display: flex; align-items: center; gap: 25px; }
+.arena-section:last-child { margin-bottom: 75px; }
 .arena-icon { width: 75px; height: 75px; border-radius: 20px; background: var(--pink-soft); display: grid; place-items: center; font-size: 2.375rem; flex-shrink: 0; }
 .arena-section h2 { font-size: 1.5625rem; margin: 5px 0; }
 .arena-section p { margin: 0; font-size: 0.875rem; }
@@ -162,6 +164,7 @@ footer p, footer > span { color: var(--muted); font-size: 0.8125rem; }
   .space-2 { right: -46px; }
   .stats { padding: 20px 8px; }
   .section { padding: 60px 6%; }
+  .practice-heading { padding-top: 0; padding-bottom: 0; }
   .section-heading { display: block; }
   .section-heading h2 { font-size: 1.8125rem; }
   .topic-grid { grid-template-columns: 1fr; }
