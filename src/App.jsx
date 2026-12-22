@@ -142,19 +142,6 @@ function HomePage() {
             </div>
           </section>
 
-          <section className="mission-section" id="missions">
-            <div className="mission-copy">
-              <span className="eyebrow">🎮 CYBER MISSIONS</span>
-              <h2>Ready for your<br /><span>next mission?</span></h2>
-              <p>Put your cybersecurity knowledge to the test. Investigate threats, defend networks and protect the digital world!</p>
-              <Link className="primary-btn" to="/student">Explore Missions →</Link>
-            </div>
-            <div className="mission-art">
-              <div className="mission-icon">🕵️</div>
-              <div className="mission-sticker">MISSION<br />CONTROL 🚀</div>
-            </div>
-          </section>
-
           <section className="arena-section" id="arena">
             <div className="arena-icon">🧠</div>
             <div>
