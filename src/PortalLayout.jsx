@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from 'react-router-dom'
+import { Link, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import './AdminDashboard.css'
 
@@ -19,16 +19,17 @@ export default function PortalLayout({ name, children }) {
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
-        <div className="admin-logo">
+        <Link className="admin-logo" to="/">
           <span>🤖</span>
           <div>
             CYBER<span>QUEST</span>
             <small>{name}</small>
           </div>
-        </div>
+        </Link>
 
         <p className="sidebar-label">MAIN MENU</p>
         {children}
+        <Link className="sidebar-link" to="/">🌐 Main Page</Link>
 
         <div className="sidebar-bottom">
           <button onClick={handleLogout}>↪ Log Out</button>
