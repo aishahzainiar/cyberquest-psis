@@ -11,6 +11,7 @@ export default function AdminLayout() {
         <NavLink className="sidebar-link" to="/admin/classes">🏫 Manage Classes</NavLink>
         <NavLink className="sidebar-link" to="/admin/students">🎓 Manage Students</NavLink>
         <NavLink className="sidebar-link" to="/admin/analytics">📊 Analytics</NavLink>
+        <NavLink className="sidebar-link" to="/admin/game-maker">🎮 Game Maker</NavLink>
       </PortalLayout>
     </RequireRole>
   )

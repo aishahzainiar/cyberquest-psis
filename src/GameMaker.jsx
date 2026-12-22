@@ -1,0 +1,120 @@
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate, useOutletContext } from 'react-router-dom'
+import { supabase } from './lib/supabase'
+import { pictureUrl } from './noteArt'
+import { themeOf } from './classThemes'
+import './App.css'
+import './Student.css'
+import './ManageClasses.css'
+import './ClassGames.css'
+
+async function fetchGames() {
+  const [games, rooms] = await Promise.all([
+    supabase.from('class_games').select('id, title, theme, questions').order('updated_at', { ascending: false }),
+    supabase.from('game_rooms').select('id, title, theme, status, created_at').neq('status', 'lobby')
+      .order('created_at', { ascending: false }).limit(20),
+  ])
+  return { games: games.data, rooms: rooms.data, error: games.error || rooms.error }
+}
+
+export default function GameMaker() {
+  const { profile } = useOutletContext()
+  const navigate = useNavigate()
+  const notice = useLocation().state?.notice
+  const [data, setData] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const home = `/${profile.role}/game-maker`
+
+  useEffect(() => {
+    let mounted = true
+    fetchGames().then((result) => { if (mounted) setData(result) })
+    return () => { mounted = false }
+  }, [])
+
+  async function openRoom(game) {
+    setBusy(true)
+    setError('')
+    const { data: room, error: roomError } = await supabase.rpc('open_game_room', { p_game: game.id })
+    setBusy(false)
+    if (roomError) setError(`Could not open the room: ${roomError.message}`)
+    else navigate(`${home}/room/${room}`)
+  }
+
+  async function removeGame(game) {
+    if (!window.confirm(`Delete "${game.title}"? Its past results stay.`)) return
+    setBusy(true)
+    setError('')
+    const { error: deleteError } = await supabase.from('class_games').delete().eq('id', game.id)
+    setBusy(false)
+    if (deleteError) setError(`Could not delete the game: ${deleteError.message}`)
+    else setData({ ...data, games: data.games.filter((item) => item.id !== game.id) })
+  }
+
+  return (
+    <>
+      <header className="admin-header">
+        <div>
+          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
+          <h1>Game Maker 🎮</h1>
+          <p>Write your questions, choose a theme and play live with your class.</p>
+        </div>
+        <Link className="primary-btn" to={`${home}/new`}>+ Create a Game</Link>
+      </header>
+
+      {notice && <div className="class-message success" role="status">{notice}</div>}
+      {error && <div className="class-message error" role="alert">{error}</div>}
+      {!data && <p className="class-empty">Loading your games...</p>}
+      {data?.error && (
+        <div className="class-message error" role="alert">
+          {['42P01', 'PGRST205'].includes(data.error.code)
+            ? 'The Game Maker is not in the database yet. Run supabase/class_games.sql first.'
+            : `Could not load your games: ${data.error.message}`}
+        </div>
+      )}
+      {data?.games?.length === 0 && <p className="class-empty">No games yet. Create your first one!</p>}
+
+      <div className="topic-grid">
+        {data?.games?.map((game) => {
+          const theme = themeOf(game.theme)
+          return (
+            <article className="topic-card" key={game.id}>
+              <div className={`topic-art ${theme.color}`}><img className="topic-hero" src={pictureUrl(theme.picture)} alt="" /></div>
+              <div className="topic-info maker-card">
+                <span className="topic-label">{theme.title}</span>
+                <h3>{game.title}</h3>
+                <p>{game.questions.length} question{game.questions.length === 1 ? '' : 's'}</p>
+                <button className="topic-btn" disabled={busy} onClick={() => openRoom(game)}>Play Live →</button>
+                <div className="class-actions">
+                  <Link className="class-btn" to={`${home}/${game.id}`} aria-label={`Edit ${game.title}`}>Edit</Link>
+                  <button className="class-btn danger" disabled={busy} aria-label={`Delete ${game.title}`} onClick={() => removeGame(game)}>Delete</button>
+                </div>
+              </div>
+            </article>
+          )
+        })}
+      </div>
+
+      {data?.rooms?.length > 0 && (
+        <>
+          <h2 className="admin-section-title maker-past">Recent live games</h2>
+          <div className="class-table-wrap">
+            <table className="class-table">
+              <thead><tr><th>Game</th><th>Theme</th><th>Date</th><th>Results</th></tr></thead>
+              <tbody>
+                {data.rooms.map((room) => (
+                  <tr key={room.id}>
+                    <td><strong>{room.title}</strong></td>
+                    <td>{themeOf(room.theme).title}</td>
+                    <td>{new Date(room.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</td>
+                    <td><Link className="class-btn" to={`${home}/room/${room.id}`}>{room.status === 'playing' ? 'Go back to the game' : 'View results'}</Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </>
+  )
+}

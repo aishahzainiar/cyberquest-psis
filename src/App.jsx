@@ -24,6 +24,11 @@ import { ALL_GAMES } from './games'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
 import SignalSummit from './SignalSummit'
+import GameMaker from './GameMaker'
+import GameEditor from './GameEditor'
+import GameHost from './GameHost'
+import JoinGame from './JoinGame'
+import ClassGame from './ClassGame'
 import Leaderboard from './Leaderboard'
 import Achievements from './Achievements'
 import AdminLayout from './AdminLayout'
@@ -246,10 +251,18 @@ function App() {
         <Route path="classes" element={<ManageClasses />} />
         <Route path="students" element={<ManageStudents />} />
         <Route path="analytics" element={<Analytics />} />
+        <Route path="game-maker" element={<GameMaker />} />
+        <Route path="game-maker/new" element={<GameEditor />} />
+        <Route path="game-maker/:gameId" element={<GameEditor />} />
+        <Route path="game-maker/room/:roomId" element={<GameHost />} />
         <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="/lecturer" element={<LecturerLayout />}>
         <Route index element={<LecturerDashboard />} />
+        <Route path="game-maker" element={<GameMaker />} />
+        <Route path="game-maker/new" element={<GameEditor />} />
+        <Route path="game-maker/:gameId" element={<GameEditor />} />
+        <Route path="game-maker/room/:roomId" element={<GameHost />} />
         <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="/student" element={<StudentLayout />}>
@@ -264,6 +277,8 @@ function App() {
         <Route path="games" element={<GameHub />} />
         <Route path="games/signal-summit" element={<SignalSummit />} />
         <Route path="games/:gamePath" element={<CyberGame />} />
+        <Route path="join" element={<JoinGame />} />
+        <Route path="join/:roomId" element={<ClassGame />} />
         <Route path="achievements" element={<Achievements />} />
         <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="profile" element={<Profile />} />
