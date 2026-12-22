@@ -1,22 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import { boxTime, fetchMyClasses } from './lib/classes'
 import ClassCheckboxes from './ClassCheckboxes'
-
-// The classes that this lecturer teaches. An admin can choose every active class.
-async function fetchClasses(profile) {
-  const { data, error } = profile.role === 'admin'
-    ? await supabase.from('classes').select('id, class_name, is_active').order('class_name')
-    : await supabase.from('lecturer_classes').select('classes(id, class_name, is_active)').eq('lecturer_id', profile.id)
-  if (error) return { error }
-  const classes = profile.role === 'admin' ? data : data.map((row) => row.classes)
-  return { classes: classes.filter((item) => item && item.is_active !== false).sort((a, b) => a.class_name.localeCompare(b.class_name)) }
-}
-
-// The value of a date and time box, in the time zone of this computer.
-function boxTime(date) {
-  const two = (n) => String(n).padStart(2, '0')
-  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}T${two(date.getHours())}:${two(date.getMinutes())}`
-}
 
 function nextWeek() {
   const date = new Date()
@@ -34,7 +19,7 @@ export default function HomeworkForm({ profile, game, onDone, onCancel }) {
 
   useEffect(() => {
     let mounted = true
-    fetchClasses(profile).then((result) => {
+    fetchMyClasses(profile).then((result) => {
       if (!mounted) return
       if (result.error) setError(`Could not load your classes: ${result.error.message}`)
       setClasses(result.classes ?? [])

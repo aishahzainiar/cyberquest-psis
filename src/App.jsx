@@ -20,6 +20,10 @@ import TopicQuiz from './TopicQuiz'
 import MissionPlay from './MissionPlay'
 import LabHub from './LabHub'
 import LabPlay from './LabPlay'
+import SimHub from './SimHub'
+import SimPlay from './SimPlay'
+import SimManager from './SimManager'
+import SimPreview from './SimPreview'
 import { ALL_GAMES } from './games'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
@@ -251,6 +255,8 @@ function App() {
         <Route path="classes" element={<ManageClasses />} />
         <Route path="students" element={<ManageStudents />} />
         <Route path="analytics" element={<Analytics />} />
+        <Route path="simulators" element={<SimManager />} />
+        <Route path="simulators/:labId" element={<SimPreview />} />
         <Route path="game-maker" element={<GameMaker />} />
         <Route path="game-maker/new" element={<GameEditor />} />
         <Route path="game-maker/:gameId" element={<GameEditor />} />
@@ -259,6 +265,8 @@ function App() {
       </Route>
       <Route path="/lecturer" element={<LecturerLayout />}>
         <Route index element={<LecturerDashboard />} />
+        <Route path="simulators" element={<SimManager />} />
+        <Route path="simulators/:labId" element={<SimPreview />} />
         <Route path="game-maker" element={<GameMaker />} />
         <Route path="game-maker/new" element={<GameEditor />} />
         <Route path="game-maker/:gameId" element={<GameEditor />} />
@@ -274,6 +282,8 @@ function App() {
         <Route path="missions/:missionId" element={<MissionPlay />} />
         <Route path="labs" element={<LabHub />} />
         <Route path="labs/:labId" element={<LabPlay />} />
+        <Route path="simulators" element={<SimHub />} />
+        <Route path="simulators/:labId" element={<SimPlay />} />
         <Route path="games" element={<GameHub />} />
         <Route path="games/signal-summit" element={<SignalSummit />} />
         <Route path="games/:gamePath" element={<CyberGame />} />

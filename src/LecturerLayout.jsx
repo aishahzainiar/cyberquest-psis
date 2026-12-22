@@ -7,6 +7,7 @@ export default function LecturerLayout() {
     <RequireRole role="lecturer">
       <PortalLayout name="LECTURER PORTAL">
         <NavLink className="sidebar-link" to="/lecturer" end>🏠 My Classes</NavLink>
+        <NavLink className="sidebar-link" to="/lecturer/simulators">🖥️ Tool Simulator</NavLink>
         <NavLink className="sidebar-link" to="/lecturer/game-maker">🎮 Game Maker</NavLink>
       </PortalLayout>
     </RequireRole>

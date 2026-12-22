@@ -6,8 +6,8 @@ import { caesar, firewallState, fromBase64, toBase64 } from './lib/labTools'
 // The practice area of a lab. world comes from the database. onState tells the page
 // what the student has done, for tasks that are checked by looking at the work.
 
-export function Terminal({ world, onState }) {
-  const [shell] = useState(() => createShell(world))
+export function Terminal({ world, onState, create = createShell, tip = 'CyberQuest practice terminal. Type help to see all commands.' }) {
+  const [shell] = useState(() => create(world))
   const [entries, setEntries] = useState([])
   const [line, setLine] = useState('')
   const [history, setHistory] = useState([])
@@ -59,7 +59,7 @@ export function Terminal({ world, onState }) {
 
   return (
     <div className="terminal" ref={screen} onClick={focusInput}>
-      <p className="terminal-tip">CyberQuest practice terminal. Type help to see all commands.</p>
+      <p className="terminal-tip">{tip}</p>
       <div role="log" aria-label="Terminal output">
         {entries.map((entry, i) => (
           <div key={i}>
