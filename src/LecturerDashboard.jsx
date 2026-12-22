@@ -7,7 +7,7 @@ import './ManageClasses.css'
 import './Student.css'
 
 async function fetchDashboard(lecturerId) {
-  const [assigned, topics] = await Promise.all([
+  const [assigned, topics, scores] = await Promise.all([
     supabase
       .from('lecturer_classes')
       .select(`classes(id, class_name, student_enrolments(
@@ -17,6 +17,7 @@ async function fetchDashboard(lecturerId) {
       ))`)
       .eq('lecturer_id', lecturerId),
     supabase.from('topics').select('id, topic_number, title').eq('is_active', true).order('topic_number'),
+    supabase.from('summit_scores').select('student_id, best_stars, games_finished'),
   ])
   const error = assigned.error || topics.error
   if (error) return { error }
@@ -38,6 +39,7 @@ async function fetchDashboard(lecturerId) {
             .filter(Boolean)
             .sort((a, b) => a.badge_order - b.badge_order)
             .map((badge) => badge.badge_name),
+          game: scores.data?.find((row) => row.student_id === student.id),
           best: bestByTopic(student.quiz_attempts),
           notes: student.learning_progress.filter((row) => row.notes_completed).map((row) => row.topic_id),
           missions: student.learning_progress.filter((row) => row.mission_completed).map((row) => row.topic_id),
@@ -45,7 +47,8 @@ async function fetchDashboard(lecturerId) {
         .sort((a, b) => a.full_name.localeCompare(b.full_name)),
     }))
     .sort((a, b) => a.name.localeCompare(b.name))
-  return { classes, topics: topics.data }
+  // The rest of the dashboard still works before summit_game.sql has been run.
+  return { classes, topics: topics.data, gameError: scores.error }
 }
 
 // kind is 'notes' or 'missions'.
@@ -171,6 +174,33 @@ function XpAndBadges({ students }) {
   )
 }
 
+function GameScores({ students, error }) {
+  if (error) {
+    return <div className="class-message error" role="alert">Could not load the game scores: {error.message}</div>
+  }
+  const ranked = [...students].sort((a, b) => (b.game?.best_stars ?? 0) - (a.game?.best_stars ?? 0))
+
+  return (
+    <div className="class-table-wrap">
+      <table className="class-table">
+        <thead>
+          <tr><th>Name</th><th>Student ID</th><th>Signal Summit best</th><th>Games finished</th></tr>
+        </thead>
+        <tbody>
+          {ranked.map((student) => (
+            <tr key={student.id}>
+              <td><strong>{student.full_name}</strong></td>
+              <td>{student.user_id_number || '–'}</td>
+              <td>{student.game ? `⭐ ${student.game.best_stars} of 24` : '–'}</td>
+              <td>{student.game?.games_finished ?? 0}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export default function LecturerDashboard() {
   const { profile } = useOutletContext()
   const [data, setData] = useState(null)
@@ -217,6 +247,7 @@ export default function LecturerDashboard() {
               <option value="notes">Notes progress</option>
               <option value="missions">Mission progress</option>
               <option value="quiz">Best quiz scores</option>
+              <option value="game">Game scores</option>
               <option value="xp">XP and badges</option>
             </select>
           </div>
@@ -224,6 +255,8 @@ export default function LecturerDashboard() {
             <p className="class-empty">No students are enrolled in this class yet.</p>
           ) : view === 'quiz' ? (
             <QuizScores students={current.students} topics={data.topics} />
+          ) : view === 'game' ? (
+            <GameScores students={current.students} error={data.gameError} />
           ) : view === 'xp' ? (
             <XpAndBadges students={current.students} />
           ) : (

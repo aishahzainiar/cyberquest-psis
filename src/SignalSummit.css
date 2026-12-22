@@ -68,6 +68,8 @@
 .summit-screen ol { max-width: 470px; margin: 0 auto 26px; padding: 18px 20px 18px 42px; border-radius: 18px; background: var(--surface); text-align: left; line-height: 1.6; }
 .summit-screen li + li { margin-top: 8px; }
 .summit-screen li::marker { color: var(--gold); font-weight: 900; }
+.summit-xp { color: var(--green-text); font-weight: 800; }
+.summit-screen .reward-notice { justify-content: center; }
 .summit-total { color: var(--gold); font-size: 22px; font-weight: 900; }
 .summit-screen .student-complete { justify-content: center; }
 

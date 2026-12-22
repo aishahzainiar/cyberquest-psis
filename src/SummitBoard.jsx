@@ -1,5 +1,5 @@
 import { pictureUrl } from './noteArt'
-import { PEOPLE } from './summitMessages'
+import { PEOPLE } from './summitPeople'
 import { COLS, ROWS } from './lib/beam'
 
 const W = 100

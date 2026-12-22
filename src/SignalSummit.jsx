@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
 import { useMaximize } from './lib/useMaximize'
-import { LEVEL_COUNT, makeGame, traceBeam } from './lib/beam'
-import { HACKER_ADVICE, MESSAGES, PEOPLE } from './summitMessages'
+import { supabase } from './lib/supabase'
+import { LEVEL_COUNT, makeLevels, traceBeam } from './lib/beam'
+import { PEOPLE } from './summitPeople'
+import RewardNotice from './RewardNotice'
 import SummitBoard from './SummitBoard'
 import './Student.css'
 import './FlipNotes.css'
@@ -32,34 +34,45 @@ function Stars({ count }) {
   return <span className="summit-stars" role="img" aria-label={`${count} of 3 stars`}>{'★'.repeat(count)}<i>{'★'.repeat(3 - count)}</i></span>
 }
 
-function readBest(key) {
-  try { return Number(localStorage.getItem(key)) || 0 } catch { return 0 }
-}
-
 export default function SignalSummit() {
   const { profile } = useOutletContext()
-  const bestKey = `cyberquest-summit-${profile.id}`
-  const [levels, setLevels] = useState(null) // null: the start screen
+  const [game, setGame] = useState(null) // null: the start screen
   const [index, setIndex] = useState(0)
   const [total, setTotal] = useState(0)
-  const [best, setBest] = useState(() => readBest(bestKey))
+  const [best, setBest] = useState(0)
+  const [error, setError] = useState('')
+  const [starting, setStarting] = useState(false)
   const [maximized, setMaximized] = useMaximize()
-  const finished = levels && index === LEVEL_COUNT
+  const finished = game && index === LEVEL_COUNT
 
-  function start() {
-    setLevels(makeGame(MESSAGES))
+  useEffect(() => {
+    let mounted = true
+    supabase.from('summit_scores').select('best_stars').eq('student_id', profile.id).maybeSingle()
+      .then(({ data }) => { if (mounted && data) setBest(data.best_stars) })
+    return () => { mounted = false }
+  }, [profile.id])
+
+  async function start() {
+    setError('')
+    setStarting(true)
+    const { data, error: startError } = await supabase.rpc('start_summit_game')
+    setStarting(false)
+    if (startError) {
+      setError(startError.code === 'PGRST202'
+        ? 'The game is not ready yet. Please tell your lecturer.'
+        : `Could not start the game: ${startError.message}`)
+      return
+    }
+    setGame({ id: data.game_id, levels: makeLevels(data.messages) })
     setIndex(0)
     setTotal(0)
   }
 
+  // stars is the total of this game, counted by the database.
   function finishLevel(stars) {
-    const sum = total + stars
-    setTotal(sum)
+    setTotal(stars)
     setIndex(index + 1)
-    if (index + 1 === LEVEL_COUNT && sum > best) {
-      setBest(sum)
-      try { localStorage.setItem(bestKey, sum) } catch { /* the score still shows on this page */ }
-    }
+    if (index + 1 === LEVEL_COUNT) setBest(Math.max(best, stars))
   }
 
   return (
@@ -74,14 +87,16 @@ export default function SignalSummit() {
 
       <div className={`summit ${maximized ? 'maximized' : ''}`}>
         <div className="summit-top">
-          <strong>{levels && !finished ? `Level ${index + 1} of ${LEVEL_COUNT}` : 'Signal Summit'}</strong>
-          <span>{levels ? `⭐ ${total}` : ''}{best > 0 && ` 🏆 Best ${best} of ${MAX_STARS}`}</span>
+          <strong>{game && !finished ? `Level ${index + 1} of ${LEVEL_COUNT}` : 'Signal Summit'}</strong>
+          <span>{game ? `⭐ ${total}` : ''}{best > 0 && ` 🏆 Best ${best} of ${MAX_STARS}`}</span>
           <button type="button" className="note-maximize" onClick={() => setMaximized(!maximized)}>
             {maximized ? 'Minimize' : 'Maximize'}
           </button>
         </div>
 
-        {!levels && (
+        {error && <div className="student-error" role="alert">{error}</div>}
+
+        {!game && (
           <section className="summit-screen">
             <img src={pictureUrl('🏔️')} alt="" />
             <h2>Help BYTE reach the top!</h2>
@@ -90,11 +105,12 @@ export default function SignalSummit() {
               <li><strong>Turn the mirrors.</strong> Bounce the light to that person.</li>
               <li><strong>Send it.</strong> A wrong choice costs a star. Watch out for the hacker!</li>
             </ol>
-            <button className="primary-btn" onClick={start}>Start Climbing 🚀</button>
+            <p className="summit-xp">Earn 2 XP for every star of your best game!</p>
+            <button className="primary-btn" disabled={starting} onClick={start}>{starting ? 'Starting...' : 'Start Climbing 🚀'}</button>
           </section>
         )}
 
-        {levels && !finished && <Level key={`${index}-${levels[index].message.text}`} level={levels[index]} number={index} onDone={finishLevel} />}
+        {game && !finished && <Level key={`${game.id}-${index}`} gameId={game.id} level={game.levels[index]} number={index} onDone={finishLevel} />}
 
         {finished && (
           <section className="summit-screen" role="status">
@@ -104,8 +120,10 @@ export default function SignalSummit() {
             <p>{total === MAX_STARS
               ? 'Perfect! You always think before you share.'
               : 'Remember: before you share, ask yourself who really needs to see it.'}</p>
+            <RewardNotice studentId={profile.id} eventKey={`game:summit:${profile.id}:${game.id}`} />
+            {total < MAX_STARS && <p className="summit-xp">Beat your best score to earn more XP.</p>}
             <div className="student-complete">
-              <button className="primary-btn" onClick={start}>Play Again</button>
+              <button className="primary-btn" disabled={starting} onClick={start}>Play Again</button>
               <Link className="secondary-btn" to="/student">My Dashboard</Link>
             </div>
           </section>
@@ -115,26 +133,32 @@ export default function SignalSummit() {
   )
 }
 
-function Level({ level, number, onDone }) {
+function Level({ gameId, level, number, onDone }) {
   const { message } = level
   const [mirrors, setMirrors] = useState(level.mirrors)
   const [mistakes, setMistakes] = useState(0)
   const [sending, setSending] = useState(false)
-  const [result, setResult] = useState(null) // id of the person who received the message
+  const [result, setResult] = useState(null) // the answer of the database
+  const [error, setError] = useState('')
   const feedbackRef = useRef(null)
   const beam = traceBeam({ ...level, mirrors })
-  const solved = result === message.answer
-  const stars = Math.max(1, 3 - mistakes)
+  const solved = Boolean(result?.is_correct)
 
-  useEffect(() => {
-    if (!sending) return
-    const timer = setTimeout(() => {
-      setSending(false)
-      setResult(beam.hit)
-      if (beam.hit !== message.answer) setMistakes((count) => count + 1)
-    }, SEND_TIME)
-    return () => clearTimeout(timer)
-  }, [sending, beam.hit, message.answer])
+  async function send() {
+    setError('')
+    setSending(true)
+    const [{ data, error: sendError }] = await Promise.all([
+      supabase.rpc('send_summit_message', { p_game_id: gameId, p_level: number + 1, p_person: beam.hit }),
+      new Promise((resolve) => setTimeout(resolve, SEND_TIME)),
+    ])
+    setSending(false)
+    if (sendError) {
+      setError(`Could not send the message: ${sendError.message}`)
+      return
+    }
+    setResult(data)
+    if (!data.is_correct) setMistakes(mistakes + 1)
+  }
 
   useEffect(() => {
     if (result) feedbackRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
@@ -142,6 +166,7 @@ function Level({ level, number, onDone }) {
 
   function turnMirror(index) {
     setResult(null)
+    setError('')
     setMirrors(mirrors.map((mirror, i) => (i === index ? { ...mirror, slash: !mirror.slash } : mirror)))
   }
 
@@ -161,15 +186,16 @@ function Level({ level, number, onDone }) {
       <SummitBoard level={level} mirrors={mirrors} beam={beam} sending={sending} disabled={sending || solved} onTurn={turnMirror} />
 
       <div className="summit-actions" ref={feedbackRef}>
+        {error && <div className="summit-feedback wrong" role="alert"><p>{error}</p></div>}
         {result && (
           <div className={`summit-feedback ${solved ? 'right' : 'wrong'}`} role="status">
             {solved
-              ? <><Stars count={stars} /><p><strong>Great choice!</strong> {message.why}</p></>
-              : <p><strong>Not the right one.</strong> {result === 'hacker' ? HACKER_ADVICE : message.careful}</p>}
+              ? <><Stars count={Math.max(1, 3 - mistakes)} /><p><strong>Great choice!</strong> {result.feedback}</p></>
+              : <p><strong>Not the right one.</strong> {result.feedback}</p>}
           </div>
         )}
         {solved ? (
-          <button className="primary-btn" autoFocus onClick={() => onDone(stars)}>
+          <button className="primary-btn" autoFocus onClick={() => onDone(result.stars)}>
             {number + 1 === LEVEL_COUNT ? 'Reach the Summit 🏆' : 'Climb Higher →'}
           </button>
         ) : (
@@ -177,7 +203,7 @@ function Level({ level, number, onDone }) {
             <span aria-live="polite">
               {beam.hit ? `The light reaches: ${PEOPLE[beam.hit].name}` : 'Tap the mirrors to guide the light.'}
             </span>
-            <button className="primary-btn" disabled={!beam.hit || sending || Boolean(result)} onClick={() => setSending(true)}>
+            <button className="primary-btn" disabled={!beam.hit || sending || Boolean(result)} onClick={send}>
               {sending ? 'Sending...' : beam.hit ? `Send to ${PEOPLE[beam.hit].name}` : 'Send'}
             </button>
           </>

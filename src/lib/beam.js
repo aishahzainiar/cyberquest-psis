@@ -76,7 +76,7 @@ function litCells({ points }) {
 }
 
 // Makes a random puzzle in which the light can reach every target, but reaches none at the start.
-export function makeLevel({ ids, answer, mirrorCount, treeCount, minTurns }) {
+export function makeLevel({ ids, mirrorCount, treeCount, minTurns }) {
   for (let attempt = 1; ; attempt++) {
     const source = { c: 0, r: Math.floor(Math.random() * ROWS) }
     const cells = shuffled(Array.from({ length: COLS * ROWS }, (_, i) => ({ c: i % COLS, r: Math.floor(i / COLS) })))
@@ -103,13 +103,14 @@ export function makeLevel({ ids, answer, mirrorCount, treeCount, minTurns }) {
     const turns = fewestTurns(level)
     if (!ids.every((id) => turns[id])) continue
 
-    // The right person stands where the light is hardest to bring.
-    const hardest = ids.reduce((a, b) => (turns[b] > turns[a] ? b : a))
-    const swap = { [answer]: hardest, [hardest]: answer }
     // Hard puzzles are rare, so accept an easier one after many attempts.
-    if (turns[hardest] >= minTurns || attempt > 200) {
-      return { ...level, targets: level.targets.map((target) => ({ ...target, id: swap[target.id] ?? target.id })) }
-    }
+    if (Math.max(...Object.values(turns)) < minTurns && attempt <= 200) continue
+
+    // The hacker is the easiest one to hit by accident.
+    const fromHardest = [...level.targets].sort((a, b) => turns[b.id] - turns[a.id])
+    const [people, others] = [ids.filter((id) => id !== 'hacker'), ids.filter((id) => id === 'hacker')]
+    const order = [...shuffled(people), ...others]
+    return { ...level, targets: fromHardest.map((target, i) => ({ ...target, id: order[i] })) }
   }
 }
 
@@ -127,14 +128,13 @@ const HACKER_FROM = 3 // the hacker joins on the fourth level
 
 export const LEVEL_COUNT = DIFFICULTY.length
 
-// One game: random messages, each with its own puzzle.
-export function makeGame(messages) {
-  return shuffled(messages).slice(0, LEVEL_COUNT).map((message, index) => ({
+// Makes one puzzle for each message of a game.
+export function makeLevels(messages) {
+  return messages.map((message, index) => ({
     message,
     ...makeLevel({
       ...DIFFICULTY[index],
       ids: index >= HACKER_FROM ? [...message.options, 'hacker'] : message.options,
-      answer: message.answer,
     }),
   }))
 }
