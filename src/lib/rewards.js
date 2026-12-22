@@ -1,5 +1,8 @@
 import { supabase } from './supabase'
 
+// Sent to the window when a page shows newly earned XP, so the badge list looks again.
+export const REWARDS_CHANGED = 'cyberquest:rewards'
+
 // XP and badges are given by the database. See supabase/xp_badges.sql.
 export async function fetchRewards(studentId) {
   const [xp, badges, unlocked] = await Promise.all([

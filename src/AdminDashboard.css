@@ -77,7 +77,7 @@
   --page: 78rem;
   flex: 1;
   min-width: 0;
-  padding: 42px max(5%, calc((100vw - var(--sidebar) - var(--page)) / 2));
+  padding: 42px max(5%, calc((100vw - var(--sidebar) - var(--rail, 0rem) - var(--page)) / 2));
 }
 /* Pages with one narrow column. */
 .admin-main:has(> .note-deck) { --page: 61.25rem; }

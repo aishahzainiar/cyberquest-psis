@@ -1,5 +1,5 @@
 .home-layout { display: flex; min-height: 100vh; }
-.home-layout > .app { flex: 1; min-width: 0; }
+.home-layout .app { flex: 1; min-width: 0; }
 .home-layout section { scroll-margin-top: 20px; }
 
 /* The hero picture gets smaller, so it stays clear of the text. */
@@ -12,4 +12,11 @@
 @media (max-width: 1050px) {
   .home-layout { display: block; }
   .home-layout section { scroll-margin-top: 90px; }
+}
+
+/* The badge column takes some of the hero's room. */
+@media (min-width: 1401px) and (max-width: 1650px) {
+  .with-badges .hero { padding-inline: 6%; }
+  .with-badges .hero-content { padding-right: 36px; }
+  .with-badges .hero-visual { zoom: .85; }
 }

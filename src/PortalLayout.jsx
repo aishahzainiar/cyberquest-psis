@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
+import BadgeRail from './BadgeRail'
 import MainMenu from './MainMenu'
 import './AdminDashboard.css'
 
@@ -10,9 +11,11 @@ export default function PortalLayout() {
   return (
     <div className="admin-layout">
       <MainMenu />
-      <main className="admin-main">
-        <Outlet context={{ profile }} />
-      </main>
+      <BadgeRail>
+        <main className="admin-main">
+          <Outlet context={{ profile }} />
+        </main>
+      </BadgeRail>
     </div>
   )
 }

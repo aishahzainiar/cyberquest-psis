@@ -12,6 +12,7 @@ import TopicArt from './TopicArt'
 import RequireRole from './RequireRole'
 import PortalLayout from './PortalLayout'
 import LecturerDashboard from './LecturerDashboard'
+import BadgeRail from './BadgeRail'
 import MainMenu from './MainMenu'
 import Profile from './Profile'
 import StudentDashboard from './StudentDashboard'
@@ -65,6 +66,7 @@ function HomePage() {
   return (
     <div className="home-layout">
       <MainMenu />
+      <BadgeRail>
       <div className="app">
         <main>
           <section className="hero" id="home">
@@ -192,6 +194,7 @@ function HomePage() {
           <span>Made for future Cyber Guardians 💜</span>
         </footer>
       </div>
+      </BadgeRail>
     </div>
   )
 }

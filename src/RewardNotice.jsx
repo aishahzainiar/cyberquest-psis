@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { fetchRewards } from './lib/rewards'
+import { fetchRewards, REWARDS_CHANGED } from './lib/rewards'
 
 // Shows the XP earned for one event, and any badge that XP unlocked.
 export default function RewardNotice({ studentId, eventKey }) {
@@ -8,6 +8,7 @@ export default function RewardNotice({ studentId, eventKey }) {
 
   useEffect(() => {
     let mounted = true
+    window.dispatchEvent(new Event(REWARDS_CHANGED))
     fetchRewards(studentId).then((result) => {
       if (mounted) setRewards(result)
     })
