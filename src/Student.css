@@ -115,6 +115,9 @@
 }
 .reward-notice a { color: var(--accent-text); font-weight: 800; }
 
+.next-badge { margin: 12px 0 0; color: var(--muted); font-size: 0.875rem; }
+.next-badge strong { color: var(--accent-text); }
+
 .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin-bottom: 40px; }
 .badge-card { padding: 24px 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); text-align: center; }
 .badge-icon {

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { fetchMyClasses } from './lib/classes'
+import { fetchBadges } from './lib/rewards'
 import Avatar from './Avatar'
 import './Student.css'
 import './Leaderboard.css'
@@ -13,6 +14,29 @@ function StudentName({ row }) {
 }
 
 const badgeText = (count) => `${count} badge${count === 1 ? '' : 's'}`
+
+// How much XP each badge needs. Without it the board still works, so an error shows nothing.
+function BadgePoints() {
+  const [badges, setBadges] = useState([])
+
+  useEffect(() => {
+    let mounted = true
+    fetchBadges().then(({ data }) => { if (mounted && data) setBadges(data.filter((badge) => badge.xp_requirement > 0)) })
+    return () => { mounted = false }
+  }, [])
+
+  if (badges.length === 0) return null
+  return (
+    <section className="board-badges">
+      <h2>XP for each badge</h2>
+      <ul>
+        {badges.map((badge) => (
+          <li key={badge.id}><i aria-hidden="true">{badge.icon}</i><strong>{badge.badge_name}</strong><b>{badge.xp_requirement} XP</b></li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 export default function Leaderboard() {
   const { profile } = useOutletContext()
@@ -119,6 +143,7 @@ export default function Leaderboard() {
       {me && !me.username && (
         <p>Your classmates see you as &quot;Secret Hero&quot;. <Link className="board-link" to="/student/profile">Choose a username</Link></p>
       )}
+      <BadgePoints />
     </>
   )
 }

@@ -39,3 +39,11 @@
   .board-list li { gap: 10px; padding: 10px 12px; }
   .board-list small { display: none; }
 }
+
+.board-badges { margin-top: 34px; }
+.board-badges h2 { margin: 0 0 14px; font-family: var(--display); font-size: 1.25rem; text-align: center; }
+.board-badges ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.board-badges li { display: grid; justify-items: center; gap: 4px; padding: 14px 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); font-size: 0.875rem; text-align: center; }
+.board-badges i { font-size: 1.75rem; font-style: normal; }
+.board-badges b { color: var(--gold); }
+@media (max-width: 560px) { .board-badges ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

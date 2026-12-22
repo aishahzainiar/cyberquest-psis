@@ -26,7 +26,7 @@ export default function Achievements() {
         <div>
           <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
           <h1>My Badges 🏅</h1>
-          <p>Complete notes, missions and quizzes to earn XP and unlock badges.</p>
+          <p>Earn XP to unlock badges. Every note, mission, quiz, lab and game counts.</p>
         </div>
       </header>
 
