@@ -100,8 +100,8 @@ export default function StudentDashboard() {
                   <div className="topic-info">
                     <h3>{topic.title}</h3>
                     <p className="student-status">{topicStatus(topic)}</p>
-                    <Link className="topic-btn" to={`/student/topics/${topic.topic_number}`}>
-                      {topic.done ? 'Review Notes →' : 'Start Learning →'}
+                    <Link className={`topic-btn ${topic.done ? 'done' : ''}`} to={`/student/topics/${topic.topic_number}`}>
+                      {topic.done ? '✓ Review Notes' : 'Start Learning →'}
                     </Link>
                   </div>
                 </article>

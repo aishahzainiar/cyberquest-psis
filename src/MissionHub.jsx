@@ -30,7 +30,7 @@ async function fetchMissions(studentId) {
 }
 
 function missionState({ solved, mission_steps: steps }) {
-  if (solved === steps.length) return { status: '✅ Mission completed', button: 'Review Mission →' }
+  if (solved === steps.length) return { status: '✅ Mission completed', button: '✓ Review Mission' }
   if (solved > 0) return { status: `${solved} of ${steps.length} decisions made`, button: 'Continue Mission →' }
   return { status: `${steps.length} decisions`, button: 'Start Mission →' }
 }
@@ -73,7 +73,7 @@ export default function MissionHub() {
                   <span className="topic-label">{mission.topics.title}</span>
                   <h3>{mission.title}</h3>
                   <p className="student-status">{status} · ⭐ {mission.xp_reward} XP</p>
-                  <Link className="topic-btn" to={`/student/missions/${mission.id}`}>{button}</Link>
+                  <Link className={`topic-btn ${mission.solved === mission.mission_steps.length ? 'done' : ''}`} to={`/student/missions/${mission.id}`}>{button}</Link>
                 </div>
               </article>
             )

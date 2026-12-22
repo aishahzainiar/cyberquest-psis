@@ -143,7 +143,14 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .progress-row strong { color: var(--accent-text); }
 .progress-track { height: 6px; background: var(--accent-soft); border-radius: 10px; margin: 9px 0 18px; overflow: hidden; }
 .progress-track span { display: block; height: 100%; background: linear-gradient(90deg, #1fb981, var(--glow)); border-radius: 10px; }
-.topic-btn { width: 100%; background: var(--accent-soft); color: var(--accent-text); padding: 12px; transition: .2s; }
+.topic-btn { width: 100%; padding: 13px; background: linear-gradient(120deg, #7c3aed, #9333ea); color: white; box-shadow: 0 6px 16px #00000059; transition: .2s; }
+.topic-btn:hover { filter: brightness(1.12); }
+.topic-art.pink + .topic-info .topic-btn { background: linear-gradient(120deg, #be185d, #a21caf); }
+.topic-art.cyan + .topic-info .topic-btn { background: linear-gradient(120deg, #0369a1, #0e7490); }
+.topic-art.mint + .topic-info .topic-btn { background: linear-gradient(120deg, #047857, #0f766e); }
+.topic-art.yellow + .topic-info .topic-btn { background: linear-gradient(120deg, #b45309, #92400e); }
+/* Grey once the student has finished it. */
+.topic-art + .topic-info .topic-btn.done { background: #3b3850; color: #cdc9dc; box-shadow: none; }
 
 .mission-section { margin: 10px 9% 65px; padding: 45px 6%; border-radius: 25px; background: linear-gradient(110deg,var(--accent-soft),var(--cyan-soft)); display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 .mission-copy h2 { font-size: 39px; }
