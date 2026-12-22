@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { contentError, fetchItems, gameOf } from './lib/content'
 import { checkLevel, checkQuestion, checkTask } from './lib/checkAnswer'
+import { checkPractice, expected, hideAnswer, readAnswer } from './lib/practice'
 import { describeAnswer } from './lib/quizAnswers'
 import { makeLevels } from './lib/beam'
 import { makeSlides } from './lib/slides'
@@ -12,12 +13,15 @@ import LabRoom from './LabRoom'
 import MissionStep from './MissionStep'
 import NoteDeck from './NoteDeck'
 import NoteSlide from './NoteSlide'
+import PracticeQuestion from './PracticeQuestion'
 import PopQuiz from './PopQuiz'
 import QuizQuestion from './QuizQuestion'
 import SummitLevel from './SummitLevel'
 import './App.css'
 import './Student.css'
 import './FlipNotes.css'
+import './Games.css'
+import './Practice.css'
 import './Sims.css'
 
 function NotePreview({ row }) {
@@ -55,6 +59,27 @@ function QuestionPreview({ row }) {
         <p>{row._explanation}</p>
       </details>
     </section>
+  )
+}
+
+function PracticePreview({ row }) {
+  const [round, setRound] = useState(0)
+  const [question, setQuestion] = useState(() => hideAnswer(row))
+  function again() {
+    setQuestion(hideAnswer(row))
+    setRound(round + 1)
+  }
+  return (
+    <>
+      <div className="game practice">
+        <PracticeQuestion key={round} question={question} isLast onSend={async (answer) => ({ data: checkPractice(row, answer) })} onDone={again} />
+      </div>
+      <details className="lab-key">
+        <summary>Show the right answer</summary>
+        <ul>{readAnswer(question, expected(row.style, row.data)).map((line) => <li key={line}><strong>{line}</strong></li>)}</ul>
+        <p>{row.why}</p>
+      </details>
+    </>
   )
 }
 
@@ -201,7 +226,7 @@ function ClassGamePreview({ row }) {
 
 const PREVIEWS = {
   topic: TopicPreview, note: NotePreview, pop: PopPreview, mission: MissionPreview, step: StepPreview, question: QuestionPreview,
-  level: LevelPreview, summit: SummitPreview, lab: LabPreview, sim: LabPreview, lab_task: TaskPreview, sim_task: TaskPreview, class_game: ClassGamePreview,
+  practice: PracticePreview, level: LevelPreview, summit: SummitPreview, lab: LabPreview, sim: LabPreview, lab_task: TaskPreview, sim_task: TaskPreview, class_game: ClassGamePreview,
 }
 
 // An item as students see it. Nothing here is saved, and it gives no XP.

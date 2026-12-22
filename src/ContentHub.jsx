@@ -61,7 +61,7 @@ export default function ContentHub() {
             {data.topics.map((topic) => (
               <Card
                 key={topic._id} to={`/admin/content/topic/${topic._id}`} picture="📘" title={`${topic.topic_number}. ${topic.title}`}
-                parts={['topic', 'note', 'pop', 'mission', 'question'].flatMap((kind) => partsOf(kind, topic._id))}
+                parts={['topic', 'note', 'pop', 'mission', 'question', 'practice'].flatMap((kind) => partsOf(kind, topic._id))}
               />
             ))}
           </div>

@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { contentError, fetchItems, KINDS, MODES, TYPE_NAMES } from './lib/content'
 import { addTo, FORMS } from './lib/contentForms'
+import { STYLES } from './lib/practice'
 import { RULES, tidyAnswer } from './lib/gameRules'
 import { PEOPLE } from './summitPeople'
 import ValueEditor, { PicturePicker, TextField } from './ValueEditor'
@@ -75,6 +76,50 @@ function Items({ legend, list, onChange, move, choices }) {
       ))}
       <button type="button" className="class-btn" onClick={() => onChange(addTo(list))}>+ Add</button>
     </fieldset>
+  )
+}
+
+const LINES = {
+  match: ['pairs', 'Pairs', 'One pair on each line: Firewall = Filters network traffic'],
+  sort: ['boxes', 'Boxes and cards', 'One card on each line, after its box: Data = Customer records'],
+  order: ['steps', 'Steps in the right order', 'One step on each line. Students see them mixed.'],
+  search: ['clues', 'Clues and words', 'One word on each line, after its clue: A weakness = FLAW. Use 3 to 10 letters.'],
+}
+
+function PracticeFields({ form, set }) {
+  const { style } = form
+  const lines = LINES[style]
+  return (
+    <>
+      <div className="value-row">
+        <Choose label="Level" value={form.level} onChange={(level) => set({ level })} options={MODES.map((mode) => [mode.id, mode.name])} />
+        <Choose label="Style" value={style} onChange={(next) => set({ style: next })} options={Object.entries(STYLES).map(([id, item]) => [id, item.name])} />
+      </div>
+      <TextField label={style === 'scramble' ? 'Clue' : 'Question'} long value={form.question} onChange={(question) => set({ question })} />
+      {style === 'choice' && <Options form={form} set={set} />}
+      {style === 'truefalse' && <Choose label="Right answer" value={String(form.value)} onChange={(value) => set({ value: value === 'true' })} options={[['true', 'True'], ['false', 'False']]} />}
+      {lines && (
+        <>
+          <TextField label={lines[1]} long value={form[lines[0]]} onChange={(text) => set({ [lines[0]]: text })} />
+          <p className="value-help">{lines[2]}</p>
+        </>
+      )}
+      {style === 'blanks' && (
+        <>
+          <TextField label="Sentences" long value={form.text} onChange={(text) => set({ text })} />
+          <p className="value-help">Put every missing word in square brackets: A [firewall] filters traffic.</p>
+          <TextField label="Extra wrong words (one on each line)" long value={form.extra} onChange={(extra) => set({ extra })} />
+        </>
+      )}
+      {style === 'scramble' && <TextField label="Word" long={false} value={form.word} onChange={(word) => set({ word })} />}
+      {style === 'pick' && (
+        <>
+          <TextField label="Right cards (one on each line)" long value={form.right} onChange={(right) => set({ right })} />
+          <TextField label="Wrong cards (one on each line)" long value={form.wrong} onChange={(wrong) => set({ wrong })} />
+        </>
+      )}
+      <TextField label="Explanation after the right answer" long value={form.why} onChange={(why) => set({ why })} />
+    </>
   )
 }
 
@@ -272,6 +317,7 @@ function Fields({ kind, form, set, parent }) {
         </>
       )
     case 'question': return <QuestionFields form={form} set={set} />
+    case 'practice': return <PracticeFields form={form} set={set} />
     case 'level':
       return (
         <>

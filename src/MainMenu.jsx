@@ -69,6 +69,7 @@ export default function MainMenu() {
 
       <p className="sidebar-label">MAIN MENU</p>
       <MenuLink to={home} end>🏠 My Dashboard</MenuLink>
+      <MenuLink to="/student/quiz-games">🧩 Quiz Games</MenuLink>
       <MenuLink to="/student/labs">🧪 Cyber Labs</MenuLink>
       <MenuLink to={`${home}/simulators`}>🖥️ Tool Simulator</MenuLink>
       <MenuLink to="/student/games">🎮 Cyber Games</MenuLink>

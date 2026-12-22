@@ -1,5 +1,6 @@
 import { checkLevelForm, RULES, tidyAnswer } from './gameRules'
 import { blankLike, newId } from './content'
+import { practiceData, practiceForm } from './practiceForm'
 
 // Turns the rows of the database into form values and back. toSave throws a message
 // that says what is missing.
@@ -157,6 +158,17 @@ export const FORMS = {
         ? { ...values, question_data: { left: items, right: mixed(groups, items.map((item) => right[item.id])) }, _answer: { pairs: right } }
         : { ...values, question_data: { categories: groups, items }, _answer: { placement: right } }
     },
+  },
+
+  practice: {
+    toForm: (row) => ({
+      level: row?.level ?? 'easy', style: row?.style ?? 'choice', question: row?.question ?? '', why: row?.why ?? '',
+      ...practiceForm(row?.data ?? {}),
+    }),
+    toSave: (form) => ({
+      level: form.level, style: form.style, question: need(form.question, 'Please write the question.'),
+      data: practiceData(form), why: need(form.why, 'Please write the explanation.'),
+    }),
   },
 
   level: {

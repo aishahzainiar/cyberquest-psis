@@ -19,6 +19,8 @@ import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
 import TopicQuiz from './TopicQuiz'
 import MissionPlay from './MissionPlay'
+import PracticeHub from './PracticeHub'
+import PracticePlay from './PracticePlay'
 import LabHub from './LabHub'
 import LabPlay from './LabPlay'
 import SimHub from './SimHub'
@@ -149,9 +151,19 @@ function HomePage() {
               <div>
                 <span className="eyebrow">🚀 CYBER MISSION</span>
                 <h2>Choose your <span>cyber mission.</span></h2>
-                <p>Practise in the labs, play the games and try real security tools.</p>
+                <p>Play the quiz, practise in the labs and try real security tools.</p>
               </div>
             </div>
+          </section>
+
+          <section className="arena-section" id="quiz-games">
+            <div className="arena-icon">🧩</div>
+            <div>
+              <span className="eyebrow">QUIZ GAMES</span>
+              <h2>Drag, match, <span>find the words!</span></h2>
+              <p>Practise every chapter in nine question styles. Easy, intermediate and hard.</p>
+            </div>
+            <Link className="arena-btn" to="/student/quiz-games">Play the Quiz →</Link>
           </section>
 
           <section className="arena-section" id="labs">
@@ -240,6 +252,8 @@ function App() {
         <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
         <Route path="missions" element={<Navigate to="/student" replace />} />
         <Route path="missions/:missionId" element={<MissionPlay />} />
+        <Route path="quiz-games" element={<PracticeHub />} />
+        <Route path="quiz-games/:topicNumber/:level" element={<PracticePlay />} />
         <Route path="labs" element={<LabHub />} />
         <Route path="labs/:labId" element={<LabPlay />} />
         <Route path="simulators" element={<SimRoute><SimHub /></SimRoute>} />

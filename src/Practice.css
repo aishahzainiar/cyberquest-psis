@@ -1,0 +1,89 @@
+/* Quiz Games: choosing a chapter and a level */
+.practice-styles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.practice-styles li { padding: 6px 12px; border-radius: 20px; background: var(--accent-soft); color: var(--accent-text); font-size: 0.8125rem; font-weight: 800; }
+.practice-topics .topic-info h3 { min-height: 2.6em; }
+.practice-levels { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.practice-levels a { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 11px 14px; border: 2px solid var(--accent); border-radius: 13px; background: var(--surface-2); color: var(--text); font-weight: 800; text-decoration: none; }
+.practice-levels a:hover { border-color: var(--glow); }
+.practice-levels a.done { border-color: var(--border); }
+.practice-levels small { white-space: nowrap; color: var(--muted); font-size: 0.8125rem; }
+.practice-levels .done small { color: var(--green-text); }
+.practice-levels i { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--bg); overflow: hidden; }
+.practice-levels b { display: block; height: 100%; background: var(--glow); }
+
+/* One question */
+.practice .note-maximize { margin-left: auto; }
+.practice .progress-track { margin-bottom: 18px; }
+.practice-style { display: inline-block; padding: 5px 12px; border-radius: 20px; background: var(--gold-soft); color: var(--gold-text); font-size: 0.8125rem; font-weight: 900; }
+.practice-question h2 { margin: 12px 0 6px; font-size: 1.375rem; line-height: 1.4; }
+.practice-help { margin: 0 0 18px; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.practice-count { margin: 0 0 10px; color: var(--gold); font-size: 0.875rem; font-weight: 800; }
+.practice-question button { cursor: pointer; }
+.practice-question button:disabled { cursor: default; }
+.practice-status { flex: 1 1 380px; }
+.practice-status .game-feedback { flex-basis: auto; }
+.practice-reveal { margin-top: 8px; }
+.practice-reveal summary { color: var(--gold-text); font-weight: 800; cursor: pointer; }
+.practice-reveal ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; }
+
+.practice-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.practice-options.pick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.practice-options button { min-height: 68px; padding: 14px 16px; border: 2px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.practice-options.truefalse button { font-size: 1.25rem; }
+.practice-options button:hover:enabled { border-color: var(--accent-text); }
+.practice-options button[aria-pressed=true] { border-color: var(--gold); background: var(--accent-soft); }
+
+/* Cards that move */
+.practice-chip { max-width: 100%; padding: 10px 15px; border: 2px solid #8f6bff; border-radius: 13px; background: #4b2fa8; color: white; font-weight: 800; line-height: 1.35; text-align: left; overflow-wrap: anywhere; touch-action: none; user-select: none; }
+.practice-chip[aria-pressed=true] { border-color: var(--gold); box-shadow: 0 0 0 3px #ffd16655; }
+.practice-chip.dragging { box-shadow: 0 14px 30px #000000a0; opacity: .92; pointer-events: none; }
+.practice-tray { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; min-height: 66px; margin-top: 18px; padding: 12px; border: 2px dashed var(--border); border-radius: 16px; }
+.practice-tray small { color: var(--muted); font-size: 0.875rem; }
+.practice-tray.letters .practice-chip { width: 48px; padding: 10px 0; font-size: 1.25rem; text-align: center; }
+.practice-tray.letters .practice-chip:disabled { opacity: .2; }
+.practice-slot { display: inline-flex; align-items: center; min-width: 9rem; min-height: 48px; border: 2px dashed var(--accent-text); border-radius: 13px; background: #0c092080; vertical-align: middle; }
+.practice-slot.full { min-width: 0; border-color: transparent; background: none; }
+.carrying .practice-slot:not(.full), .carrying .practice-boxes section { border-color: var(--gold); }
+.practice-pairs, .practice-steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.practice-pairs li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 14px; padding: 8px 8px 8px 16px; border-radius: 15px; background: var(--surface); font-weight: 800; }
+.practice-pairs .practice-slot, .practice-pairs .practice-chip, .practice-steps .practice-slot, .practice-steps .practice-chip { width: 100%; }
+.practice-steps li { display: flex; align-items: center; gap: 12px; }
+.practice-steps b { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: #0c0920; }
+.practice-text { margin: 0; padding: 18px; border-radius: 16px; background: var(--surface); font-size: 1.125rem; font-weight: 700; line-height: 3.2; }
+.practice-text .practice-slot { margin: 0 6px; line-height: 1.35; }
+.practice-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.practice-boxes section { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 8px; border: 2px dashed var(--border); border-radius: 16px; background: var(--surface); }
+.practice-boxes section > button:first-child { padding: 9px; border: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); font-weight: 900; }
+
+/* Mixed letters */
+.practice-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.practice-word button { width: 46px; height: 54px; border: 2px dashed var(--accent-text); border-radius: 11px; background: #0c092080; color: var(--text); font-size: 1.375rem; font-weight: 900; }
+
+/* Word search */
+.practice-search { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.practice-search ol { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.practice-search li button { width: 100%; padding: 11px 14px; border: 2px solid var(--border); border-radius: 13px; background: var(--surface); color: var(--text); font-size: 0.9375rem; line-height: 1.4; text-align: left; }
+.practice-search li button[aria-pressed=true] { border-color: var(--gold); }
+.practice-search li strong { display: block; color: var(--gold); letter-spacing: 1px; }
+.practice-grid { display: grid; gap: 3px; padding: 8px; border-radius: 16px; background: var(--surface); touch-action: none; }
+.practice-grid button { display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 7px; background: var(--surface-2); color: var(--text); font-weight: 900; touch-action: none; user-select: none; }
+.practice-grid button.found { background: #6d3df0; }
+.practice-grid button.first { background: var(--gold); color: #0c0920; }
+
+/* After Check */
+.practice-question .right, .practice-options button.right[aria-pressed] { border-style: solid; border-color: var(--glow); background: var(--green-soft); color: var(--text); }
+.practice-question .wrong, .practice-options button.wrong[aria-pressed] { border-style: solid; border-color: var(--red-text); background: var(--red-soft); color: var(--text); }
+.practice-word.right, .practice-word.wrong { padding: 10px; border: 2px solid; border-radius: 16px; }
+
+@media (max-width: 640px) {
+  .practice { padding: 14px; }
+  .practice-options, .practice-options.pick { grid-template-columns: 1fr; }
+  .practice-options.truefalse { grid-template-columns: 1fr 1fr; }
+  .practice-options button { min-height: 54px; }
+  .practice-pairs li { grid-template-columns: 1fr; gap: 6px; padding: 10px; }
+  .practice-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .practice-search { grid-template-columns: 1fr; }
+  .practice-word button { width: 38px; height: 46px; }
+  .practice-tray.letters .practice-chip { width: 44px; }
+  .practice-grid { padding: 5px; gap: 2px; }
+}

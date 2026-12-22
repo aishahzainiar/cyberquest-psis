@@ -6,7 +6,7 @@ import ContentList from './ContentList'
 import './ManageClasses.css'
 import './Content.css'
 
-const PARENTS = { note: 'topic', pop: 'topic', mission: 'topic', question: 'topic', step: 'mission' }
+const PARENTS = { note: 'topic', pop: 'topic', mission: 'topic', question: 'topic', practice: 'topic', step: 'mission' }
 
 // One item with everything inside it, such as a topic with its notes, or a lab with its tasks.
 function Parent({ kind, id }) {

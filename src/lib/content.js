@@ -1,6 +1,7 @@
 import { ALL_GAMES } from '../games'
 import { MODES, toolOf, TOOLS } from '../simTools'
 import { PEOPLE } from '../summitPeople'
+import { STYLES } from './practice'
 import { supabase } from './supabase'
 
 export const TYPE_NAMES = {
@@ -23,7 +24,7 @@ const firstText = (data) => data.title || data.question || data.name || data.fac
 //   copy      can be copied                     add       has an empty form for a new one
 export const KINDS = {
   topic: {
-    name: 'Topic', plural: 'Learning Topics', icon: '🗺️', verify: true, hide: true, add: true, children: ['note', 'pop', 'mission', 'question'],
+    name: 'Topic', plural: 'Learning Topics', icon: '🗺️', verify: true, hide: true, add: true, children: ['note', 'pop', 'mission', 'question', 'practice'],
     title: (row) => row.title, detail: (row) => `Topic ${row.topic_number}`,
   },
   note: {
@@ -45,6 +46,10 @@ export const KINDS = {
   question: {
     name: 'Question', plural: 'Quiz Questions', icon: '🧠', verify: true, hide: true, order: true, add: true, copy: true,
     title: (row) => row.question_text, detail: (row, index) => `Question ${index + 1} · ${TYPE_NAMES[row.question_type] ?? row.question_type}`,
+  },
+  practice: {
+    name: 'Quiz Game Question', plural: 'Quiz Games', icon: '🧩', verify: true, hide: true, add: true, copy: true,
+    title: (row) => (row.style === 'blanks' ? row.data.text : row.question), detail: (row) => `${modeName(row.level)} · ${STYLES[row.style]?.name ?? row.style}`,
   },
   level: {
     name: 'Level', plural: 'Game Levels', icon: '🎮', verify: true, hide: true, add: true, copy: true,

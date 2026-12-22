@@ -72,6 +72,10 @@ as $$
       'select count(distinct a.student_id) from public.quiz_responses r
         join public.quiz_attempts a on a.id = r.attempt_id where r.question_id = t.id',
       '0', 'question'),
+    ('practice', 'practice_questions', 't.id::text', 'topic_id', null,
+      'array_position(array[''easy'', ''intermediate'', ''hard''], t.level), t.code, t.id',
+      array['level', 'style', 'question', 'data', 'why', 'is_active'],
+      'select count(*) from public.practice_answers a where a.question_id = t.id', '0', 'practice'),
     ('level', 'cyber_game_levels', 't.id::text', 'game_id', null, 't.difficulty, t.code',
       array['difficulty', 'level_data', 'answer', 'why', 'careful', 'is_active'], '0', '0', 'level'),
     ('summit', 'summit_messages', 't.id::text', null, null, 't.message',
@@ -167,7 +171,7 @@ begin
   if not public.is_content_admin() then
     raise exception 'Only admins can manage the content.';
   end if;
-  foreach v_kind in array array['topic', 'note', 'pop', 'mission', 'question', 'level', 'summit', 'lab', 'sim', 'class_game'] loop
+  foreach v_kind in array array['topic', 'note', 'pop', 'mission', 'question', 'practice', 'level', 'summit', 'lab', 'sim', 'class_game'] loop
     select * into k from public.content_kind(v_kind);
     continue when to_regclass('public.' || k.tbl) is null;
     execute format(
@@ -486,7 +490,7 @@ begin
   if not public.is_content_admin() then
     raise exception 'Only admins can manage the content.';
   end if;
-  if p_kind not in ('mission', 'question', 'level', 'summit', 'lab', 'sim', 'class_game') then
+  if p_kind not in ('mission', 'question', 'practice', 'level', 'summit', 'lab', 'sim', 'class_game') then
     raise exception 'This kind of content cannot be copied.';
   end if;
   select * into k from public.content_kind(p_kind);
