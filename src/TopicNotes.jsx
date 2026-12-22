@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { splitNote } from './lib/noteBlocks'
+import { topicCards } from './topicCards'
+import NoteIntro from './NoteIntro'
 import NoteSlide from './NoteSlide'
 import PopQuiz from './PopQuiz'
 import RewardNotice from './RewardNotice'
@@ -36,7 +38,11 @@ async function fetchTopic(topicNumber, studentId) {
   const slides = topic.learning_notes.flatMap((note, index, notes) => {
     const isLastWithOrder = notes[index + 1]?.note_order !== note.note_order
     const quiz = isLastWithOrder && quizzes.data?.find((item) => item.after_note === note.note_order)
-    return quiz ? [{ id: note.id, note }, { id: quiz.id, quiz }] : [{ id: note.id, note }]
+    return [
+      { id: `intro-${note.id}`, intro: note, part: index + 1 },
+      { id: note.id, note },
+      ...(quiz ? [{ id: quiz.id, quiz }] : []),
+    ]
   })
   return {
     error: progress.error,
@@ -66,7 +72,7 @@ function savePlace(key, place) {
   }
 }
 
-function Slides({ slides, placeKey, freeToSkip, saving, onFinish }) {
+function Slides({ slides, parts, color, placeKey, freeToSkip, saving, onFinish }) {
   const [place, setPlace] = useState(() => loadPlace(placeKey, slides.length))
   const [showing, setShowing] = useState({}) // slide id -> cards facing up
   const [opened, setOpened] = useState({})   // slide id -> cards flipped at least once
@@ -98,7 +104,7 @@ function Slides({ slides, placeKey, freeToSkip, saving, onFinish }) {
   const cardCount = slide.note ? splitNote(slide.note.content).filter((block) => block.title).length : 0
   const openCount = Object.keys(opened[slide.id] ?? {}).length
   const tried = picked[slide.id] ?? []
-  const finished = slide.note ? openCount >= cardCount : tried.includes(slide.quiz.correct_option)
+  const finished = slide.quiz ? tried.includes(slide.quiz.correct_option) : openCount >= cardCount
   const canGoOn = freeToSkip || place.index < place.furthest || finished
 
   let hint = ''
@@ -118,16 +124,18 @@ function Slides({ slides, placeKey, freeToSkip, saving, onFinish }) {
         <div className="progress-track"><span style={{ width: `${((place.index + 1) / slides.length) * 100}%` }}></span></div>
       </section>
 
-      {slide.note
-        ? <NoteSlide key={slide.id} note={slide.note} showing={showing[slide.id] ?? {}} onFlip={flip} />
-        : <PopQuiz key={slide.id} quiz={slide.quiz} picked={tried} onPick={(option) => setPicked({ ...picked, [slide.id]: [...tried, option] })} />}
+      {slide.intro && <NoteIntro key={slide.id} note={slide.intro} part={slide.part} parts={parts} color={color} />}
+      {slide.note && <NoteSlide key={slide.id} note={slide.note} showing={showing[slide.id] ?? {}} onFlip={flip} />}
+      {slide.quiz && (
+        <PopQuiz key={slide.id} quiz={slide.quiz} picked={tried} onPick={(option) => setPicked({ ...picked, [slide.id]: [...tried, option] })} />
+      )}
 
       <div className="note-nav">
         <button className="secondary-btn" disabled={place.index === 0} onClick={() => go(place.index - 1)}>← Previous</button>
         <span role="status">{hint}</span>
         {isLast
           ? <button className="primary-btn" disabled={!canGoOn || saving} onClick={onFinish}>{saving ? 'Saving...' : 'Finish Topic 🎉'}</button>
-          : <button className="primary-btn" disabled={!canGoOn} onClick={() => go(place.index + 1)}>Next →</button>}
+          : <button className="primary-btn" disabled={!canGoOn} onClick={() => go(place.index + 1)}>{slide.intro ? 'Start 🚀' : 'Next →'}</button>}
       </div>
     </div>
   )
@@ -157,7 +165,7 @@ function TopicContent({ topicNumber }) {
   if (!data.topic) return <p>This topic was not found.</p>
 
   const { topic, slides, done, quizError } = data
-  const placeKey = `cyberquest-notes-${profile.id}-${topic.id}`
+  const placeKey = `cyberquest-slides-${profile.id}-${topic.id}`
 
   async function finish() {
     setSaving(true)
@@ -196,7 +204,15 @@ function TopicContent({ topicNumber }) {
       {saveError && <div className="student-error" role="alert">{saveError}</div>}
 
       {slides.length > 0 && reading && (
-        <Slides slides={slides} placeKey={placeKey} freeToSkip={done} saving={saving} onFinish={finish} />
+        <Slides
+          slides={slides}
+          parts={topic.learning_notes.length}
+          color={topicCards.find((item) => item.number === topic.topic_number)?.color ?? 'purple'}
+          placeKey={placeKey}
+          freeToSkip={done}
+          saving={saving}
+          onFinish={finish}
+        />
       )}
 
       {slides.length > 0 && !reading && (

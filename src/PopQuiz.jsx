@@ -1,3 +1,5 @@
+import { pictureUrl } from './noteArt'
+
 // A practice question between slides. Students try until they get it right.
 export default function PopQuiz({ quiz, picked, onPick }) {
   const last = picked.at(-1)
@@ -11,7 +13,8 @@ export default function PopQuiz({ quiz, picked, onPick }) {
 
   return (
     <section className="note-slide pop-quiz">
-      <span className="pop-label">⚡ POP QUIZ</span>
+      <img className="pop-picture" src={pictureUrl(solved ? '🎉' : '⚡')} alt="" />
+      <span className="pop-label">POP QUIZ</span>
       <h2 tabIndex={-1}>{quiz.question}</h2>
       <div className="mission-options">
         {quiz.options.map((option) => (
