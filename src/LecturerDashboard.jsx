@@ -11,7 +11,7 @@ async function fetchDashboard(lecturerId) {
     supabase
       .from('lecturer_classes')
       .select(`classes(id, class_name, student_enrolments(
-        profiles(id, full_name, user_id_number, role, learning_progress(topic_id, notes_completed),
+        profiles(id, full_name, user_id_number, role, learning_progress(topic_id, notes_completed, mission_completed),
           quiz_attempts(topic_id, status, score, max_score),
           xp_transactions(xp_earned), student_achievements(achievements(badge_name, xp_requirement)))
       ))`)
@@ -39,7 +39,8 @@ async function fetchDashboard(lecturerId) {
             .sort((a, b) => a.xp_requirement - b.xp_requirement)
             .map((badge) => badge.badge_name),
           best: bestByTopic(student.quiz_attempts),
-          done: student.learning_progress.filter((row) => row.notes_completed).map((row) => row.topic_id),
+          notes: student.learning_progress.filter((row) => row.notes_completed).map((row) => row.topic_id),
+          missions: student.learning_progress.filter((row) => row.mission_completed).map((row) => row.topic_id),
         }))
         .sort((a, b) => a.full_name.localeCompare(b.full_name)),
     }))
@@ -47,8 +48,9 @@ async function fetchDashboard(lecturerId) {
   return { classes, topics: topics.data }
 }
 
-function NotesProgress({ students, topics }) {
-  const countDone = (student) => topics.filter((topic) => student.done.includes(topic.id)).length
+// kind is 'notes' or 'missions'.
+function TopicProgress({ students, topics, kind }) {
+  const countDone = (student) => topics.filter((topic) => student[kind].includes(topic.id)).length
   const possible = students.length * topics.length
   const total = students.reduce((sum, student) => sum + countDone(student), 0)
   const percent = possible ? Math.round((total / possible) * 100) : 0
@@ -57,7 +59,7 @@ function NotesProgress({ students, topics }) {
     <>
       <section className="student-progress">
         <div className="progress-row">
-          <span>Class notes completion · {students.length} student{students.length === 1 ? '' : 's'}</span>
+          <span>Class {kind === 'missions' ? 'mission' : 'notes'} completion · {students.length} student{students.length === 1 ? '' : 's'}</span>
           <strong>{percent}%</strong>
         </div>
         <div className="progress-track"><span style={{ width: `${percent}%` }}></span></div>
@@ -72,7 +74,7 @@ function NotesProgress({ students, topics }) {
               {topics.map((topic) => (
                 <th key={topic.id} title={topic.title}>Topic {topic.topic_number}</th>
               ))}
-              <th>Notes completed</th>
+              <th>Completed</th>
             </tr>
           </thead>
           <tbody>
@@ -81,7 +83,7 @@ function NotesProgress({ students, topics }) {
                 <td><strong>{student.full_name}</strong></td>
                 <td>{student.user_id_number || '–'}</td>
                 {topics.map((topic) => {
-                  const done = student.done.includes(topic.id)
+                  const done = student[kind].includes(topic.id)
                   return (
                     <td key={topic.id}>
                       <span role="img" aria-label={done ? 'Completed' : 'Not completed'}>{done ? '✅' : '–'}</span>
@@ -213,6 +215,7 @@ export default function LecturerDashboard() {
             </select>
             <select aria-label="Show" value={view} onChange={(e) => setView(e.target.value)}>
               <option value="notes">Notes progress</option>
+              <option value="missions">Mission progress</option>
               <option value="quiz">Best quiz scores</option>
               <option value="xp">XP and badges</option>
             </select>
@@ -224,7 +227,7 @@ export default function LecturerDashboard() {
           ) : view === 'xp' ? (
             <XpAndBadges students={current.students} />
           ) : (
-            <NotesProgress students={current.students} topics={data.topics} />
+            <TopicProgress students={current.students} topics={data.topics} kind={view} />
           )}
         </>
       )}

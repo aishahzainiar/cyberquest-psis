@@ -14,6 +14,8 @@ import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
 import QuizArena from './QuizArena'
 import TopicQuiz from './TopicQuiz'
+import MissionHub from './MissionHub'
+import MissionPlay from './MissionPlay'
 import Achievements from './Achievements'
 import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
@@ -163,7 +165,7 @@ function HomePage() {
             <span className="eyebrow">🎮 CYBER MISSIONS</span>
             <h2>Ready for your<br /><span>next mission?</span></h2>
             <p>Put your cybersecurity knowledge to the test. Investigate threats, defend networks and protect the digital world!</p>
-            <button className="primary-btn" onClick={() => alert('Cyber Missions module coming soon!')}>Explore Missions →</button>
+            <Link className="primary-btn" to="/student/missions">Explore Missions →</Link>
           </div>
           <div className="mission-art">
             <div className="mission-icon">🕵️</div>
@@ -214,6 +216,8 @@ function App() {
         <Route path="topics/:topicNumber" element={<TopicNotes />} />
         <Route path="quiz" element={<QuizArena />} />
         <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
+        <Route path="missions" element={<MissionHub />} />
+        <Route path="missions/:missionId" element={<MissionPlay />} />
         <Route path="achievements" element={<Achievements />} />
       </Route>
       <Route path="*" element={<HomePage />} />

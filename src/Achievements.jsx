@@ -26,7 +26,7 @@ export default function Achievements() {
         <div>
           <span className="admin-eyebrow">STUDENT PORTAL</span>
           <h1>My Badges 🏅</h1>
-          <p>Complete notes and quizzes to earn XP and unlock badges.</p>
+          <p>Complete notes, missions and quizzes to earn XP and unlock badges.</p>
         </div>
       </header>
 
@@ -51,6 +51,7 @@ export default function Achievements() {
           <h2 className="admin-section-title">How to Earn XP</h2>
           <ul className="xp-rules">
             <li><strong>50 XP</strong> for completing the notes of a topic</li>
+            <li><strong>50 XP</strong> for completing a Cyber Mission</li>
             <li><strong>Up to 100 XP</strong> for each quiz. Your best score counts, so 80% gives 80 XP. Beat it to earn the difference.</li>
           </ul>
 

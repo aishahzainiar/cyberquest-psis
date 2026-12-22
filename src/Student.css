@@ -138,3 +138,20 @@
 .xp-history li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 4px; border-bottom: 1px solid #eeeaf6; }
 .xp-history small { display: block; margin-top: 4px; color: #66657a; }
 .xp-history strong { color: #6a3fd6; white-space: nowrap; }
+
+.mission-situation { margin: 0 0 14px; line-height: 1.7; }
+.mission-options { display: grid; gap: 10px; }
+.mission-options button {
+  padding: 15px 18px;
+  border: 1px solid #cfc6e6;
+  border-radius: 12px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.mission-options button:hover:enabled { border-color: #8057e8; background: #f8f5ff; }
+.mission-options button:disabled { color: #77758a; background: #f7f6fa; cursor: not-allowed; }
+.mission-hint { margin: 16px 0 0; padding: 14px 18px; border-radius: 12px; background: #fff0f2; color: #8f2b40; line-height: 1.6; }
