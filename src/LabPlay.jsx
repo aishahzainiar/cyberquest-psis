@@ -4,9 +4,7 @@ import { supabase } from './lib/supabase'
 import { labError } from './lib/labErrors'
 import LabRoom from './LabRoom'
 import RewardNotice from './RewardNotice'
-import { Terminal, CipherBench, Firewall, LogViewer } from './LabWorkspaces'
-
-const WORKSPACES = { terminal: Terminal, cipher: CipherBench, firewall: Firewall, logs: LogViewer }
+import { WORKSPACES } from './labTypes'
 
 async function fetchLab(labId, studentId) {
   const [lab, answers] = await Promise.all([

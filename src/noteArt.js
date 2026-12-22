@@ -7,6 +7,10 @@ export function pictureUrl(emoji) {
   return files[`./assets/notes/${name}.webp`]
 }
 
+// Every picture that can be chosen, as emoji.
+export const PICTURES = Object.keys(files).map((path) =>
+  String.fromCodePoint(...path.slice(path.lastIndexOf('/') + 1, -5).split('-').map((code) => parseInt(code, 16))))
+
 // title: [introduction, main picture, two small pictures]
 const LESSONS = {
   '1.1 Key Terms: Risk, Threat, Vulnerability and Attack': ['Imagine leaving your front door unlocked. The open lock, the thief and the break-in all have different names in cybersecurity. Let\'s learn them!', '🏠', '🔓', '🦹'],

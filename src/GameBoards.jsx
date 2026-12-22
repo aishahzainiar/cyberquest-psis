@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { pictureUrl } from './noteArt'
+import { ANSWERS, ROLES } from './gameLabels'
 
 // One board for each Cyber Game. All of them get:
 // level (from the database), number (from 0), value and onChange (the player's answer),
@@ -130,13 +131,6 @@ function PeopleBoard({ level, labels, value, onChange, disabled, card }) {
   )
 }
 
-const ANSWERS = [
-  { id: 'support', name: 'Support', picture: '💚' },
-  { id: 'celebrate', name: 'Celebrate', picture: '🎉' },
-  { id: 'stop', name: 'Stop the spread', picture: '✋' },
-  { id: 'block', name: 'Block & report', picture: '🚫' },
-]
-
 export function KindBoard({ number, solved, ...board }) {
   const lit = number + (solved ? 1 : 0)
   return (
@@ -148,14 +142,6 @@ export function KindBoard({ number, solved, ...board }) {
     </>
   )
 }
-
-const ROLES = [
-  { id: 'attacker', name: 'Hacker', picture: '🦹' },
-  { id: 'victim', name: 'Victim', picture: '😟' },
-  { id: 'defender', name: 'Defender', picture: '🛡️' },
-  { id: 'insider', name: 'Insider threat', picture: '🎭' },
-  { id: 'ethical', name: 'Ethical hacker', picture: '🎩' },
-]
 
 export function RolesBoard({ number, solved, ...board }) {
   return (

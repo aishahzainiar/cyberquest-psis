@@ -22,6 +22,8 @@ import LabHub from './LabHub'
 import LabPlay from './LabPlay'
 import SimHub from './SimHub'
 import SimPlay from './SimPlay'
+import ContentHub from './ContentHub'
+import ContentPage from './ContentPage'
 import SimManager from './SimManager'
 import SimPreview from './SimPreview'
 import { ALL_GAMES } from './games'
@@ -255,6 +257,9 @@ function App() {
         <Route path="classes" element={<ManageClasses />} />
         <Route path="students" element={<ManageStudents />} />
         <Route path="analytics" element={<Analytics />} />
+        <Route path="content" element={<ContentHub />} />
+        <Route path="content/:kind" element={<ContentPage />} />
+        <Route path="content/:kind/:id" element={<ContentPage />} />
         <Route path="simulators" element={<SimManager />} />
         <Route path="simulators/:labId" element={<SimPreview />} />
         <Route path="game-maker" element={<GameMaker />} />

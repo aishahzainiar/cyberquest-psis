@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import HeroSays from './HeroSays'
+import MissionStep from './MissionStep'
 import RewardNotice from './RewardNotice'
 import { NextStep, StepGate } from './TopicSteps'
 import './App.css'
@@ -36,47 +37,6 @@ function SolvedStep({ step, answer }) {
       <p><strong>✅ {step.options.find((option) => option.id === answer.option)?.text}</strong></p>
       <p className="quiz-explanation" role="status">{answer.feedback}</p>
     </article>
-  )
-}
-
-function CurrentStep({ step, onSolved }) {
-  const [wrong, setWrong] = useState({})
-  const [latest, setLatest] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-
-  async function choose(option) {
-    setBusy(true)
-    setError('')
-    const { data, error: answerError } = await supabase.rpc('answer_mission_step', {
-      p_step_id: step.id,
-      p_option: option,
-    })
-    setBusy(false)
-    if (answerError) {
-      setError(answerError.message)
-    } else if (data.is_correct) {
-      onSolved(step.id, { option, feedback: data.feedback })
-    } else {
-      setWrong({ ...wrong, [option]: true })
-      setLatest(data.feedback)
-    }
-  }
-
-  return (
-    <section className="student-note">
-      <p className="mission-situation">{step.situation}</p>
-      <h2>{step.step_number}. {step.question}</h2>
-      <div className="mission-options">
-        {step.options.map((option) => (
-          <button key={option.id} disabled={busy || wrong[option.id]} onClick={() => choose(option.id)}>
-            {wrong[option.id] ? '❌ ' : ''}{option.text}
-          </button>
-        ))}
-      </div>
-      {latest && <p className="mission-hint" role="status"><strong>Not quite.</strong> {latest} Try another choice.</p>}
-      {error && <div className="student-error" role="alert">{error}</div>}
-    </section>
   )
 }
 
@@ -125,9 +85,10 @@ function Mission({ missionId }) {
       {done.map((step) => <SolvedStep key={step.id} step={step} answer={solved[step.id]} />)}
 
       {current && (
-        <CurrentStep
+        <MissionStep
           key={current.id}
           step={current}
+          onAnswer={(option) => supabase.rpc('answer_mission_step', { p_step_id: current.id, p_option: option })}
           onSolved={(stepId, answer) => setData({ mission, solved: { ...solved, [stepId]: answer } })}
         />
       )}

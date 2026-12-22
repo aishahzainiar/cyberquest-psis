@@ -9,9 +9,10 @@ import './Student.css'
 import './ManageClasses.css'
 import './ClassGames.css'
 
-async function fetchGames() {
+// An admin may read the games of every lecturer, so this asks only for their own.
+async function fetchGames(ownerId) {
   const [games, rooms] = await Promise.all([
-    supabase.from('class_games').select('id, title, theme, questions').order('updated_at', { ascending: false }),
+    supabase.from('class_games').select('id, title, theme, questions').eq('owner_id', ownerId).order('updated_at', { ascending: false }),
     supabase.from('game_rooms').select('id, title, theme, status, created_at, ends_at, classes(class_name)').neq('status', 'lobby')
       .order('created_at', { ascending: false }).limit(50),
   ])
@@ -31,9 +32,9 @@ export default function GameMaker() {
 
   useEffect(() => {
     let mounted = true
-    fetchGames().then((result) => { if (mounted) setData(result) })
+    fetchGames(profile.id).then((result) => { if (mounted) setData(result) })
     return () => { mounted = false }
-  }, [])
+  }, [profile.id])
 
   async function openRoom(game) {
     setBusy(true)
@@ -65,7 +66,7 @@ export default function GameMaker() {
     setHomework(null)
     setNotice(message)
     setError(problem)
-    setData(await fetchGames())
+    setData(await fetchGames(profile.id))
   }
 
   return (

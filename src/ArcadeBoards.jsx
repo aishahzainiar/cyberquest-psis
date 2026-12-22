@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { pictureUrl } from './noteArt'
+import { CREATURES, PERMISSIONS, TEMPLES } from './gameLabels'
 import { caesar } from './lib/labTools'
 import { shopCost } from './lib/shopCost'
 
@@ -9,12 +10,6 @@ const Picture = ({ of, ...props }) => <img src={pictureUrl(of)} alt="" {...props
 
 function Clue({ name, children }) {
   return <p className="game-clue"><strong>{name}</strong> {children}</p>
-}
-
-const CREATURES = {
-  virus: ['Virus', '🦠'], worm: ['Worm', '🐛'], trojan: ['Trojan', '🐴'], ransomware: ['Ransomware', '🔒'],
-  spyware: ['Spyware', '👀'], adware: ['Adware', '📢'], keylogger: ['Keylogger', '⌨️'],
-  rootkit: ['Rootkit', '🥷'], bomb: ['Logic bomb', '💣'],
 }
 
 export function ZooBoard({ level, value, onChange, solved, disabled }) {
@@ -64,12 +59,6 @@ export function TrainBoard({ level, value, onChange, solved, disabled }) {
     </>
   )
 }
-
-const TEMPLES = [
-  ['c', 'Confidentiality', 'Only the right people can see it', '🔒'],
-  ['i', 'Integrity', 'Nobody changed it', '⚖️'],
-  ['a', 'Availability', 'It works when you need it', '⚡'],
-]
 
 export function TempleBoard({ level, value, onChange, disabled }) {
   const [picked, setPicked] = useState(null)
@@ -274,11 +263,6 @@ export function ChatBoard({ level, value, onChange, disabled }) {
     </div>
   )
 }
-
-const PERMISSIONS = [
-  ['camera', 'Camera', '📷'], ['microphone', 'Microphone', '🎤'], ['location', 'Location', '📍'],
-  ['contacts', 'Contacts', '📇'], ['photos', 'Photos and files', '🖼️'], ['notifications', 'Notifications', '🔔'],
-]
 
 export function GateBoard({ level, value, onChange, result, solved, disabled }) {
   return (

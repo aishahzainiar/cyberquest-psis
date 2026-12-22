@@ -1,13 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
-import { splitNote } from './lib/noteBlocks'
-import { useMaximize } from './lib/useMaximize'
-import { topicCard } from './topicCards'
+import { makeSlides, savePlace } from './lib/slides'
 import HeroSays from './HeroSays'
-import NoteIntro from './NoteIntro'
-import NoteSlide from './NoteSlide'
-import PopQuiz from './PopQuiz'
+import NoteDeck from './NoteDeck'
 import RewardNotice from './RewardNotice'
 import { NextStep } from './TopicSteps'
 import './App.css'
@@ -38,15 +34,7 @@ async function fetchTopic(topicNumber, studentId) {
   ])
 
   // Notes still work if the pop quizzes cannot be loaded.
-  const slides = topic.learning_notes.flatMap((note, index, notes) => {
-    const isLastWithOrder = notes[index + 1]?.note_order !== note.note_order
-    const quiz = isLastWithOrder && quizzes.data?.find((item) => item.after_note === note.note_order)
-    return [
-      { id: `intro-${note.id}`, intro: note, part: index + 1 },
-      { id: note.id, note },
-      ...(quiz ? [{ id: quiz.id, quiz }] : []),
-    ]
-  })
+  const slides = makeSlides(topic.learning_notes, quizzes.data)
   return {
     error: progress.error,
     quizError: quizzes.error,
@@ -54,102 +42,6 @@ async function fetchTopic(topicNumber, studentId) {
     slides,
     done: Boolean(progress.data?.notes_completed),
   }
-}
-
-// The place where a student stopped is kept on this device.
-function loadPlace(key, slideCount) {
-  try {
-    const { index, furthest } = JSON.parse(localStorage.getItem(key))
-    if (index >= 0 && index <= furthest && furthest < slideCount) return { index, furthest }
-  } catch {
-    // Nothing saved yet, or storage is blocked.
-  }
-  return { index: 0, furthest: 0 }
-}
-
-function savePlace(key, place) {
-  try {
-    localStorage.setItem(key, JSON.stringify(place))
-  } catch {
-    // The slides still work without it.
-  }
-}
-
-function Slides({ slides, parts, topicNumber, placeKey, freeToSkip, saving, onFinish }) {
-  const [place, setPlace] = useState(() => loadPlace(placeKey, slides.length))
-  const [showing, setShowing] = useState({}) // slide id -> cards facing up
-  const [opened, setOpened] = useState({})   // slide id -> cards flipped at least once
-  const [picked, setPicked] = useState({})   // quiz id -> options tried
-  const [maximized, setMaximized] = useMaximize()
-  const slideRef = useRef(null)
-  const moved = useRef(false)
-
-  const slide = slides[place.index]
-  const isLast = place.index === slides.length - 1
-
-  useEffect(() => {
-    if (!moved.current) return
-    slideRef.current.querySelector('h2').focus({ preventScroll: true })
-    slideRef.current.scrollTop = 0 // when maximized, the deck itself scrolls
-    slideRef.current.scrollIntoView({ block: 'start' })
-  }, [place.index])
-
-  function go(index) {
-    const next = { index, furthest: Math.max(index, place.furthest) }
-    moved.current = true
-    setPlace(next)
-    savePlace(placeKey, next)
-  }
-
-  function flip(card) {
-    setShowing({ ...showing, [slide.id]: { ...showing[slide.id], [card]: !showing[slide.id]?.[card] } })
-    setOpened({ ...opened, [slide.id]: { ...opened[slide.id], [card]: true } })
-  }
-
-  const cardCount = slide.note ? splitNote(slide.note.content).filter((block) => block.title).length : 0
-  const openCount = Object.keys(opened[slide.id] ?? {}).length
-  const tried = picked[slide.id] ?? []
-  const finished = slide.quiz ? tried.includes(slide.quiz.correct_option) : openCount >= cardCount
-  const canGoOn = freeToSkip || place.index < place.furthest || finished
-
-  let hint = ''
-  if (!canGoOn) {
-    hint = slide.note
-      ? `Flip every card to continue: ${openCount} of ${cardCount}`
-      : 'Answer the pop quiz to continue'
-  }
-
-  return (
-    <div className={`note-deck ${maximized ? 'maximized' : ''}`} ref={slideRef}>
-      <section className="student-progress">
-        <div className="progress-row">
-          <span>Slide {place.index + 1} of {slides.length}</span>
-          <strong>{Math.round(((place.index + 1) / slides.length) * 100)}%</strong>
-          <button type="button" className="note-maximize" onClick={() => setMaximized(!maximized)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={maximized ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} />
-            </svg>
-            {maximized ? 'Minimize' : 'Maximize'}
-          </button>
-        </div>
-        <div className="progress-track"><span style={{ width: `${((place.index + 1) / slides.length) * 100}%` }}></span></div>
-      </section>
-
-      {slide.intro && <NoteIntro key={slide.id} note={slide.intro} part={slide.part} parts={parts} color={topicCard(topicNumber)?.color ?? 'purple'} topicNumber={topicNumber} />}
-      {slide.note && <NoteSlide key={slide.id} note={slide.note} showing={showing[slide.id] ?? {}} onFlip={flip} />}
-      {slide.quiz && (
-        <PopQuiz key={slide.id} quiz={slide.quiz} picked={tried} onPick={(option) => setPicked({ ...picked, [slide.id]: [...tried, option] })} />
-      )}
-
-      <div className="note-nav">
-        <button className="secondary-btn" disabled={place.index === 0} onClick={() => go(place.index - 1)}>← Previous</button>
-        <span role="status">{hint}</span>
-        {isLast
-          ? <button className="primary-btn" disabled={!canGoOn || saving} onClick={() => { setMaximized(false); onFinish() }}>{saving ? 'Saving...' : 'Finish Topic 🎉'}</button>
-          : <button className="primary-btn" disabled={!canGoOn} onClick={() => go(place.index + 1)}>{slide.intro ? 'Start 🚀' : 'Next →'}</button>}
-      </div>
-    </div>
-  )
 }
 
 function TopicContent({ topicNumber }) {
@@ -215,7 +107,7 @@ function TopicContent({ topicNumber }) {
       {saveError && <div className="student-error" role="alert">{saveError}</div>}
 
       {slides.length > 0 && reading && (
-        <Slides
+        <NoteDeck
           slides={slides}
           parts={topic.learning_notes.length}
           topicNumber={topic.topic_number}

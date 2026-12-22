@@ -18,7 +18,7 @@ export default function AdminDashboard() {
         <div>
           <span>🚀 YOUR PLATFORM, YOUR CONTROL</span>
           <h2>Ready to manage CYBERQUEST?</h2>
-          <p>Manage lecturers, classes and students from one place.</p>
+          <p>Manage people, classes and all learning content from one place.</p>
         </div>
         <div className="admin-welcome-bot">🤖</div>
       </section>
@@ -44,6 +44,13 @@ export default function AdminDashboard() {
           <div className="admin-card-icon">🎓</div>
           <h3>Manage Students</h3>
           <p>Enrol registered students in classes.</p>
+          <span>Open →</span>
+        </Link>
+
+        <Link className="admin-card lavender" to="/admin/content">
+          <div className="admin-card-icon">🗂️</div>
+          <h3>Content Manager</h3>
+          <p>View, add, edit, delete and verify topics, games and labs.</p>
           <span>Open →</span>
         </Link>
 

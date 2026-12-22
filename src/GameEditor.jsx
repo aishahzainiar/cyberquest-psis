@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { pictureUrl } from './noteArt'
 import { THEMES } from './classThemes'
@@ -44,7 +44,8 @@ function Editor({ gameId }) {
   const [bankOpen, setBankOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
-  const home = `/${profile.role}/game-maker`
+  const from = useLocation().state?.from // the Content Manager, for an admin
+  const home = from ?? `/${profile.role}/game-maker`
 
   useEffect(() => {
     if (!gameId) return
@@ -116,13 +117,13 @@ function Editor({ gameId }) {
   }
 
   if (loading) return <p className="class-empty">Loading the game...</p>
-  if (missing) return <p className="class-empty">This game was not found. <Link className="board-link" to={home}>Back to Game Maker</Link></p>
+  if (missing) return <p className="class-empty">This game was not found. <Link className="board-link" to={home}>Go back</Link></p>
 
   return (
     <form className="maker" onSubmit={save}>
       <header className="admin-header">
         <div>
-          <Link className="maker-back" to={home}>← Back to Game Maker</Link>
+          <Link className="maker-back" to={home}>← Back</Link>
           <h1>{gameId ? 'Edit Game' : 'Create a Game'}</h1>
         </div>
       </header>
