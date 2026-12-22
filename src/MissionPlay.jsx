@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import HeroSays from './HeroSays'
 import RewardNotice from './RewardNotice'
 import './App.css'
 import './Student.css'
@@ -107,9 +108,10 @@ function Mission({ missionId }) {
         <div>
           <span className="admin-eyebrow">MISSION · TOPIC {String(mission.topics.topic_number).padStart(2, '0')}</span>
           <h1>{mission.title}</h1>
-          <p>{mission.description}</p>
         </div>
       </header>
+
+      <HeroSays topicNumber={mission.topics.topic_number}>{mission.description}</HeroSays>
 
       <section className="student-progress">
         <div className="progress-row">

@@ -3,7 +3,7 @@ import { Link, useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { fetchRewards } from './lib/rewards'
 import XpProgress from './XpProgress'
-import { topicCards } from './topicCards'
+import TopicArt from './TopicArt'
 import './App.css'
 import './Student.css'
 
@@ -94,13 +94,9 @@ export default function StudentDashboard() {
           {topics.length === 0 && <p>No topics are available yet.</p>}
           <div className="topic-grid student-topics">
             {topics.map((topic) => {
-              const card = topicCards.find((item) => item.number === topic.topic_number)
               return (
                 <article className="topic-card" key={topic.id}>
-                  <div className={`topic-art ${card?.color ?? 'purple'}`}>
-                    <span className="topic-number">{String(topic.topic_number).padStart(2, '0')}</span>
-                    <span className="topic-icon">{card?.icon ?? '📘'}</span>
-                  </div>
+                  <TopicArt number={topic.topic_number} />
                   <div className="topic-info">
                     <h3>{topic.title}</h3>
                     <p className="student-status">{topicStatus(topic)}</p>

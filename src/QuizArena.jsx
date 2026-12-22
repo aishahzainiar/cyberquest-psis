@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { bestByTopic, percentOf } from './lib/quizAttempts'
-import { topicCards } from './topicCards'
+import TopicArt from './TopicArt'
 import './App.css'
 import './Student.css'
 
@@ -58,15 +58,11 @@ export default function QuizArena() {
       {data?.topics && (
         <div className="topic-grid student-topics">
           {data.topics.map((topic) => {
-            const card = topicCards.find((item) => item.number === topic.topic_number)
             const count = topic.quiz_questions.length
             const top = best[topic.id]
             return (
               <article className="topic-card" key={topic.id}>
-                <div className={`topic-art ${card?.color ?? 'purple'}`}>
-                  <span className="topic-number">{String(topic.topic_number).padStart(2, '0')}</span>
-                  <span className="topic-icon">{card?.icon ?? '📘'}</span>
-                </div>
+                <TopicArt number={topic.topic_number} />
                 <div className="topic-info">
                   <h3>{topic.title}</h3>
                   <p className="student-status">

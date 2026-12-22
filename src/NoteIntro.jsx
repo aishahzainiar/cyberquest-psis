@@ -1,8 +1,9 @@
 import { splitNote } from './lib/noteBlocks'
+import HeroSays from './HeroSays'
 import { cardPicture, lessonFor, pictureUrl } from './noteArt'
 
 // The opening slide of each subtopic.
-export default function NoteIntro({ note, part, parts, color }) {
+export default function NoteIntro({ note, part, parts, color, topicNumber }) {
   const { intro, main, extras } = lessonFor(note.title)
   const cards = splitNote(note.content).filter((block) => block.title)
 
@@ -11,7 +12,7 @@ export default function NoteIntro({ note, part, parts, color }) {
       <div className="note-intro-copy">
         <span className="note-part">PART {part} OF {parts}</span>
         <h2 tabIndex={-1}>{note.title}</h2>
-        <p>{intro}</p>
+        <HeroSays topicNumber={topicNumber}>{intro}</HeroSays>
         {cards.length > 0 && (
           <>
             <strong>What you will explore</strong>

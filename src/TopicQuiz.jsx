@@ -3,6 +3,7 @@ import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { describeAnswer, isAnswered } from './lib/quizAnswers'
 import { percentOf } from './lib/quizAttempts'
+import HeroSays from './HeroSays'
 import QuizQuestion from './QuizQuestion'
 import RewardNotice from './RewardNotice'
 import './App.css'
@@ -32,6 +33,9 @@ function Results({ topic, attemptId, answers, result, onRetry }) {
           <p>{percent >= 80 ? 'Excellent work, Cyber Hero!' : 'Review the answers below, then try again.'}</p>
         </div>
       </section>
+      <HeroSays topicNumber={topic.topic_number}>
+        {percent >= 80 ? undefined : percent >= 50 ? 'Good effort! Check your mistakes, then beat your score.' : 'Heroes never give up. Read the notes again, then try once more!'}
+      </HeroSays>
       <RewardNotice studentId={profile.id} eventKey={`quiz:${profile.id}:${topic.id}:${attemptId}`} />
       <div className="student-complete">
         <button className="primary-btn" onClick={onRetry}>Try Again</button>
@@ -161,6 +165,10 @@ function Quiz({ topicNumber }) {
       {error && <div className="student-error" role="alert">{error}</div>}
 
       {questions.length === 0 && <p>This quiz is coming soon.</p>}
+
+      {questions.length > 0 && !attemptId && (
+        <HeroSays topicNumber={topic.topic_number}>Show me what you have learned. You can do this!</HeroSays>
+      )}
 
       {questions.length > 0 && !attemptId && (
         <section className="student-note">

@@ -8,6 +8,7 @@ import { Link, Routes, Route } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import { pictureUrl } from './noteArt'
 import { topicCards } from './topicCards'
+import TopicArt from './TopicArt'
 import LecturerLayout from './LecturerLayout'
 import LecturerDashboard from './LecturerDashboard'
 import StudentLayout from './StudentLayout'
@@ -122,8 +123,8 @@ function HomePage() {
               <span className="portal-ring"></span>
               <span className="portal-core"></span>
               <img className="hero-byte" src={pictureUrl('🤖')} alt="" />
-              {['🦸‍♀️', '🧙', '🥷', '🦸‍♂️'].map((hero, index) => (
-                <img className={`hero-team team-${index + 1}`} key={hero} src={pictureUrl(hero)} alt="" />
+              {topicCards.map(({ number, hero }) => (
+                <img className={`hero-team team-${number}`} key={number} src={pictureUrl(hero.picture)} alt="" />
               ))}
               <img className="hero-space space-1" src={pictureUrl('🪐')} alt="" />
               <img className="hero-space space-2" src={pictureUrl('☄️')} alt="" />
@@ -141,6 +142,23 @@ function HomePage() {
           <div><strong>06</strong><span>Achievement Badges</span></div>
         </section>
 
+        <section className="section heroes-section" id="heroes">
+          <span className="eyebrow">🦸 YOUR TEAM</span>
+          <h2>Meet the <span>Cyber Heroes.</span></h2>
+          <p>Each hero protects one world. Learn from all five to become a Cyber Hero yourself!</p>
+          <div className="heroes-grid">
+            {topicCards.map(({ number, title, color, hero }) => (
+              <Link className="hero-card" key={number} to={`/student/topics/${number}`}>
+                <span className={`hero-photo ${color}`}><img src={pictureUrl(hero.picture)} alt="" /></span>
+                <h3>{hero.name}</h3>
+                <strong>{hero.role}</strong>
+                <p>{hero.power}</p>
+                <small>Topic {number}: {title}</small>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section className="section" id="topics">
           <div className="section-heading">
             <div>
@@ -154,10 +172,7 @@ function HomePage() {
           <div className="topic-grid">
             {topicCards.map((topic) => (
               <article className="topic-card" key={topic.number}>
-                <div className={`topic-art ${topic.color}`}>
-                  <span className="topic-number">{String(topic.number).padStart(2, '0')}</span>
-                  <span className="topic-icon">{topic.icon}</span>
-                </div>
+                <TopicArt number={topic.number} />
                 <div className="topic-info">
                   <span className="topic-label">CYBERSECURITY FUNDAMENTALS</span>
                   <h3>{topic.title}</h3>

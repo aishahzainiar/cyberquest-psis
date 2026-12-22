@@ -1,0 +1,25 @@
+.hero-says { display: flex; align-items: flex-end; gap: 18px; max-width: 820px; margin: 0 0 22px; }
+.hero-says > img { width: 88px; height: 88px; flex-shrink: 0; filter: drop-shadow(0 8px 8px #00000066); }
+.hero-says > div { position: relative; flex: 1; padding: 14px 18px; border: 2px solid var(--glow); border-radius: 18px; background: var(--surface); }
+/* The tail of the speech bubble. */
+.hero-says > div::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  bottom: 22px;
+  width: 16px;
+  height: 16px;
+  border: solid var(--glow);
+  border-width: 0 0 2px 2px;
+  background: var(--surface);
+  transform: rotate(45deg);
+}
+.hero-says strong { color: var(--green-text); font-size: 13px; }
+.hero-says p, .note-intro .hero-says p { margin: 5px 0 0; line-height: 1.6; }
+
+@media (max-width: 560px) {
+  .hero-says { gap: 14px; }
+  .hero-says > img { width: 62px; height: 62px; }
+}
+
+.quiz-score + .hero-says { margin-top: 22px; }

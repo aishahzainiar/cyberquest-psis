@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
-import { topicCards } from './topicCards'
+import TopicArt from './TopicArt'
 import './App.css'
 import './Student.css'
 
@@ -65,14 +65,10 @@ export default function MissionHub() {
         <div className="topic-grid student-topics">
           {data.missions.map((mission) => {
             const number = mission.topics.topic_number
-            const card = topicCards.find((item) => item.number === number)
             const { status, button } = missionState(mission)
             return (
               <article className="topic-card" key={mission.id}>
-                <div className={`topic-art ${card?.color ?? 'purple'}`}>
-                  <span className="topic-number">{String(number).padStart(2, '0')}</span>
-                  <span className="topic-icon">{card?.icon ?? '🚀'}</span>
-                </div>
+                <TopicArt number={number} />
                 <div className="topic-info">
                   <span className="topic-label">{mission.topics.title}</span>
                   <h3>{mission.title}</h3>

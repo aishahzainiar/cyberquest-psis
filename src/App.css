@@ -71,10 +71,11 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .portal img { position: absolute; filter: drop-shadow(0 12px 12px #00000080); }
 .hero-byte { width: 200px; height: 200px; bottom: 58px; z-index: 2; animation: hero-float 4s ease-in-out infinite; }
 .hero-team { width: 108px; height: 108px; bottom: -8px; z-index: 3; }
-.team-1 { left: -42px; }
-.team-2 { left: 58px; bottom: -34px; }
-.team-3 { right: 58px; bottom: -34px; }
-.team-4 { right: -42px; }
+.team-1 { left: -58px; }
+.team-2 { left: 22px; bottom: -30px; }
+.team-3 { left: 111px; bottom: -44px; z-index: 4; }
+.team-4 { right: 22px; bottom: -30px; }
+.team-5 { right: -58px; }
 .hero-space { width: 74px; height: 74px; animation: hero-float 5s ease-in-out infinite; }
 .space-1 { top: -14px; left: -34px; }
 .space-2 { top: 74px; right: -62px; width: 60px; height: 60px; animation-delay: -2s; }
@@ -111,7 +112,30 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .topic-art.mint { background: var(--green-soft); }
 .topic-art.yellow { background: var(--gold-soft); }
 .topic-number { position: absolute; left: 17px; top: 14px; font-size: 11px; font-weight: 900; color: var(--accent-text); }
-.topic-icon { font-size: 66px; filter: drop-shadow(0 8px 5px #00000059); }
+.topic-art { overflow: hidden; }
+.topic-hero { width: 128px; height: 128px; align-self: end; filter: drop-shadow(0 6px 8px #00000066); transition: transform .25s; }
+.topic-card:hover .topic-hero { transform: translateY(-5px) scale(1.05); }
+.topic-icon { position: absolute; right: 16px; top: 12px; font-size: 34px; filter: drop-shadow(0 5px 4px #00000059); }
+.topic-hero-name { position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 20px; background: #0c0920d9; color: var(--gold); font-size: 11px; font-weight: 900; }
+
+.heroes-section { padding-bottom: 0; text-align: center; }
+.heroes-section h2 { margin: 10px 0; font-family: var(--display); font-size: 36px; }
+.heroes-section h2 span { background: linear-gradient(95deg, var(--glow), var(--gold)); background-clip: text; color: transparent; }
+.heroes-section > p { margin: 0 0 30px; color: var(--muted); line-height: 1.7; }
+.heroes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+.hero-card { padding: 18px 16px 20px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); transition: .2s; }
+.hero-card:hover { transform: translateY(-6px); border-color: var(--glow); box-shadow: 0 0 28px #45e6a83d; }
+.hero-photo { display: grid; place-items: end center; height: 140px; border-radius: 16px; overflow: hidden; }
+.hero-photo img { width: 126px; height: 126px; filter: drop-shadow(0 6px 8px #00000066); }
+.hero-photo.purple { background: linear-gradient(160deg, #6d3fd9, #2a1a63); }
+.hero-photo.pink { background: linear-gradient(160deg, #b02a7c, #43174a); }
+.hero-photo.cyan { background: linear-gradient(160deg, #1d7fae, #15305c); }
+.hero-photo.mint { background: linear-gradient(160deg, #1c9072, #123c40); }
+.hero-photo.yellow { background: linear-gradient(160deg, #b9821f, #4a2f1c); }
+.hero-card h3 { margin: 16px 0 4px; font-family: var(--display); font-size: 21px; }
+.hero-card strong { color: var(--gold); font-size: 13px; }
+.hero-card p { margin: 10px 0 12px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.hero-card small { color: var(--accent-text); font-size: 11px; font-weight: 800; }
 .topic-info { padding: 20px; }
 .topic-label { color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: 1px; }
 .topic-info h3 { min-height: 49px; font-family: var(--display); font-size: 17px; margin: 10px 0 20px; }
@@ -157,10 +181,11 @@ footer p, footer > span { color: var(--muted); font-size: 11px; }
   .portal { width: 230px; height: 230px; }
   .hero-byte { width: 140px; height: 140px; bottom: 44px; }
   .hero-team { width: 80px; height: 80px; }
-  .team-1 { left: -34px; }
-  .team-2 { left: 34px; }
-  .team-3 { right: 34px; }
-  .team-4 { right: -34px; }
+  .team-1 { left: -42px; }
+  .team-2 { left: 12px; }
+  .team-3 { left: 75px; }
+  .team-4 { right: 12px; }
+  .team-5 { right: -42px; }
   .space-2 { right: -46px; }
   .stats { grid-template-columns: repeat(2,1fr); gap: 20px; }
   .stats div:nth-child(2) { border: 0; }

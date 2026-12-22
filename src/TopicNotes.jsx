@@ -3,7 +3,8 @@ import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { splitNote } from './lib/noteBlocks'
 import { useMaximize } from './lib/useMaximize'
-import { topicCards } from './topicCards'
+import { topicCard } from './topicCards'
+import HeroSays from './HeroSays'
 import NoteIntro from './NoteIntro'
 import NoteSlide from './NoteSlide'
 import PopQuiz from './PopQuiz'
@@ -73,7 +74,7 @@ function savePlace(key, place) {
   }
 }
 
-function Slides({ slides, parts, color, placeKey, freeToSkip, saving, onFinish }) {
+function Slides({ slides, parts, topicNumber, placeKey, freeToSkip, saving, onFinish }) {
   const [place, setPlace] = useState(() => loadPlace(placeKey, slides.length))
   const [showing, setShowing] = useState({}) // slide id -> cards facing up
   const [opened, setOpened] = useState({})   // slide id -> cards flipped at least once
@@ -133,7 +134,7 @@ function Slides({ slides, parts, color, placeKey, freeToSkip, saving, onFinish }
         <div className="progress-track"><span style={{ width: `${((place.index + 1) / slides.length) * 100}%` }}></span></div>
       </section>
 
-      {slide.intro && <NoteIntro key={slide.id} note={slide.intro} part={slide.part} parts={parts} color={color} />}
+      {slide.intro && <NoteIntro key={slide.id} note={slide.intro} part={slide.part} parts={parts} color={topicCard(topicNumber)?.color ?? 'purple'} topicNumber={topicNumber} />}
       {slide.note && <NoteSlide key={slide.id} note={slide.note} showing={showing[slide.id] ?? {}} onFlip={flip} />}
       {slide.quiz && (
         <PopQuiz key={slide.id} quiz={slide.quiz} picked={tried} onPick={(option) => setPicked({ ...picked, [slide.id]: [...tried, option] })} />
@@ -216,7 +217,7 @@ function TopicContent({ topicNumber }) {
         <Slides
           slides={slides}
           parts={topic.learning_notes.length}
-          color={topicCards.find((item) => item.number === topic.topic_number)?.color ?? 'purple'}
+          topicNumber={topic.topic_number}
           placeKey={placeKey}
           freeToSkip={done}
           saving={saving}
@@ -233,6 +234,7 @@ function TopicContent({ topicNumber }) {
               <p>Ready to use what you have learned?</p>
             </div>
           </section>
+          <HeroSays topicNumber={topic.topic_number} />
           <RewardNotice studentId={profile.id} eventKey={`notes:${profile.id}:${topic.id}`} />
           <div className="student-complete">
             <Link className="primary-btn" to={`/student/quiz/${topic.topic_number}`}>🧠 Take the Quiz</Link>
