@@ -7,6 +7,8 @@ import Register from './Register'
 import { Link, Routes, Route } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import { topicCards } from './topicCards'
+import LecturerLayout from './LecturerLayout'
+import LecturerDashboard from './LecturerDashboard'
 import StudentLayout from './StudentLayout'
 import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
@@ -16,7 +18,7 @@ import ManageClasses from './ManageClasses'
 import ManageLecturers from './ManageLecturers'
 import ManageStudents from './ManageStudents'
 
-const DASHBOARDS = { admin: '/admin', student: '/student' }
+const DASHBOARDS = { admin: '/admin', lecturer: '/lecturer', student: '/student' }
 
 function HomeNavActions() {
   const { user, profile, logout } = useAuth()
@@ -200,6 +202,9 @@ function App() {
         <Route path="lecturers" element={<ManageLecturers />} />
         <Route path="classes" element={<ManageClasses />} />
         <Route path="students" element={<ManageStudents />} />
+      </Route>
+      <Route path="/lecturer" element={<LecturerLayout />}>
+        <Route index element={<LecturerDashboard />} />
       </Route>
       <Route path="/student" element={<StudentLayout />}>
         <Route index element={<StudentDashboard />} />
