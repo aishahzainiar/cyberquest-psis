@@ -3,10 +3,12 @@ import './App.css'
 import { useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
+import Register from './Register'
 import { Link, Routes, Route } from 'react-router-dom'
 import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
 import ManageClasses from './ManageClasses'
+import ManageLecturers from './ManageLecturers'
 
 const topics = [
   { number: '01', title: 'Introduction to Cybersecurity', icon: '🛡️', color: 'purple', progress: 0 },
@@ -51,7 +53,7 @@ function HomePage() {
 
         <div className="nav-actions">
           <Link to="/login" className="login-btn">Log In</Link>
-          <button className="signup-btn" onClick={() => alert('Registration module coming soon!')}>Join Now ↗</button>
+          <Link to="/register" className="signup-btn">Join Now ↗</Link>
         </div>
       </header>
 
@@ -180,8 +182,10 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<AdminDashboard />} />
+        <Route path="lecturers" element={<ManageLecturers />} />
         <Route path="classes" element={<ManageClasses />} />
       </Route>
       <Route path="*" element={<HomePage />} />

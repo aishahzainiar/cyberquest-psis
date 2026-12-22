@@ -134,6 +134,8 @@
   line-height: 1.6;
 }
 
+.login-footer a { color: #8057e8; font-weight: 900; }
+
 .login-home {
   display: inline-block;
   margin-top: 18px;

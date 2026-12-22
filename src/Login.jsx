@@ -114,7 +114,7 @@ export default function Login() {
         </form>
 
         <div className="login-footer">
-          Need an account? Contact your CYBERQUEST administrator.
+          Need an account? <Link to="/register">Join CYBERQUEST</Link>
         </div>
 
         <Link to="/" className="login-home">

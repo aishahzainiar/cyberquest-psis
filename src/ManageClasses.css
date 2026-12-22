@@ -50,7 +50,8 @@
 }
 
 .class-form input:not([type='checkbox']),
-.class-form textarea {
+.class-form textarea,
+.class-form select {
   width: 100%;
   padding: 11px 13px;
   margin-bottom: 18px;
@@ -66,6 +67,19 @@
   gap: 8px;
   margin-bottom: 20px;
 }
+
+.class-hint { margin: -10px 0 18px; color: #77788c; font-size: 12px; }
+
+.class-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.class-options legend { font-size: 13px; font-weight: 800; margin-bottom: 10px; }
 
 .class-table-wrap {
   overflow-x: auto;

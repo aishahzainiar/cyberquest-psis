@@ -26,14 +26,14 @@ export default function AdminDashboard() {
       <h2 className="admin-section-title">Platform Management</h2>
 
       <section className="admin-grid">
-        <article className="admin-card lavender" id="lecturers">
+        <Link className="admin-card lavender" to="/admin/lecturers">
           <div className="admin-card-icon">👩‍🏫</div>
           <h3>Manage Lecturers</h3>
           <p>Add, update and manage lecturer accounts.</p>
-          <span>Coming next →</span>
-        </article>
+          <span>Open →</span>
+        </Link>
 
-        <Link className="admin-card cyan" id="classes" to="/admin/classes">
+        <Link className="admin-card cyan" to="/admin/classes">
           <div className="admin-card-icon">🏫</div>
           <h3>Manage Classes</h3>
           <p>Manage DIT2A, DIT2B, DIT2C and DIT2D.</p>

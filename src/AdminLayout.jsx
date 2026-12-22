@@ -47,7 +47,7 @@ export default function AdminLayout() {
 
         <p className="sidebar-label">MAIN MENU</p>
         <NavLink className="sidebar-link" to="/admin" end>🏠 Overview</NavLink>
-        <a className="sidebar-link" href="/admin#lecturers">👩‍🏫 Manage Lecturers</a>
+        <NavLink className="sidebar-link" to="/admin/lecturers">👩‍🏫 Manage Lecturers</NavLink>
         <NavLink className="sidebar-link" to="/admin/classes">🏫 Manage Classes</NavLink>
         <a className="sidebar-link" href="/admin#students">🎓 Manage Students</a>
         <a className="sidebar-link" href="/admin#analytics">📊 Analytics</a>
