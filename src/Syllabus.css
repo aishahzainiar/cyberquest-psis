@@ -1,12 +1,15 @@
 /* The chapters in the side menu */
 .jump-to { width: 100%; margin: 0 0 14px; padding: 11px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); color: var(--text); font-size: 0.8125rem; font-weight: 700; text-overflow: ellipsis; cursor: pointer; }
 .jump-to optgroup, .jump-to option { background: var(--surface); color: var(--text); }
-.menu-chapter { margin-top: 14px; }
-.menu-chapter > button { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 12px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 0.75rem; font-weight: 900; line-height: 1.5; letter-spacing: 1px; text-align: left; text-transform: uppercase; cursor: pointer; }
-.menu-chapter > button:hover { color: var(--accent-text); }
-.menu-chapter > button span { flex-shrink: 0; transition: transform .2s; }
-.menu-chapter > button[aria-expanded=false] span { transform: rotate(-90deg); }
+.menu-hub { display: flex; justify-content: space-between; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+.menu-hub[aria-expanded=true] { color: var(--accent-text); }
+.menu-hub span, .menu-chapter > button span { flex-shrink: 0; transition: transform .2s; }
+.menu-hub[aria-expanded=false] span, .menu-chapter > button[aria-expanded=false] span { transform: rotate(-90deg); }
+.menu-chapter { margin-left: 12px; padding-left: 6px; border-left: 2px solid var(--border); }
+.menu-chapter > button { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 12px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 0.8125rem; font-weight: 800; line-height: 1.4; text-align: left; cursor: pointer; }
+.menu-chapter > button:hover, .menu-chapter > button[aria-expanded=true] { color: var(--accent-text); }
 .menu-chapter .sidebar-link { padding: 8px 12px; line-height: 1.35; }
+.menu-group { margin-top: 18px; }
 
 /* Lists that are grouped by chapter */
 .chapter-group { margin-top: 34px; }

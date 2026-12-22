@@ -30,23 +30,23 @@ function MenuLink({ to, end, children }) {
   return <NavLink className="sidebar-link" to={to} end={end}>{children}</NavLink>
 }
 
-const CLOSED = 'cyberquest-closed-chapters'
+// The chapter of the page that is open now, or null.
+const chapterAt = (pathname) => Number(pathname.match(/^\/student\/(?:topics|quiz)\/(\d+)/)?.[1]) || null
 
-function loadClosed() {
-  try {
-    const list = JSON.parse(localStorage.getItem(CLOSED))
-    return Array.isArray(list) ? list : []
-  } catch {
-    return []
-  }
-}
-
-// The syllabus: every chapter with its subtopics, Cyber Mission and quiz.
-function ChapterLinks() {
+// The syllabus. Learning Hub drops down the chapters, and a chapter drops down its subtopics,
+// Cyber Mission and quiz. They are closed until somebody opens them or goes to a lesson.
+function LearningHub() {
   const { pathname } = useLocation()
-  const [closed, setClosed] = useState(loadClosed)
+  const [shownAt, setShownAt] = useState(pathname)
+  const [open, setOpen] = useState(() => chapterAt(pathname) !== null)
+  const [chapter, setChapter] = useState(() => chapterAt(pathname))
+  if (shownAt !== pathname) {
+    setShownAt(pathname)
+    setOpen(chapterAt(pathname) !== null)
+    setChapter(chapterAt(pathname))
+  }
 
-  // The page that is open now is always in view in the menu.
+  // The lesson that is open now is always in view in the menu.
   useEffect(() => {
     const menu = document.getElementById('side-menu')
     const link = menu?.querySelector('.menu-chapter .active')
@@ -55,28 +55,23 @@ function ChapterLinks() {
     if (top < 0 || top > menu.clientHeight - 140) menu.scrollTop += top - menu.clientHeight / 2
   }, [pathname])
 
-  function toggle(number) {
-    const next = closed.includes(number) ? closed.filter((other) => other !== number) : [...closed, number]
-    setClosed(next)
-    try {
-      localStorage.setItem(CLOSED, JSON.stringify(next))
-    } catch {
-      // The menu still works without it.
-    }
-  }
-
-  return CHAPTERS.map(({ number, title, subtopics }) => (
-    <div className="menu-chapter" key={number}>
-      <button type="button" aria-expanded={!closed.includes(number)} onClick={() => toggle(number)}>Chapter {number} · {title} <span aria-hidden="true">▾</span></button>
-      {!closed.includes(number) && (
-        <>
-          {subtopics.map(({ code, name }) => <MenuLink key={code} to={subtopicPath(code)}>{code} {name}</MenuLink>)}
-          <MenuLink to={`/student/topics/${number}/mission`}>🚀 Cyber Mission</MenuLink>
-          <MenuLink to={`/student/quiz/${number}`}>🧠 Quiz Arena</MenuLink>
-        </>
-      )}
-    </div>
-  ))
+  return (
+    <>
+      <button type="button" className="sidebar-link menu-hub" aria-expanded={open} onClick={() => setOpen(!open)}>📚 Learning Hub <span aria-hidden="true">▾</span></button>
+      {open && CHAPTERS.map(({ number, title, subtopics }) => (
+        <div className="menu-chapter" key={number}>
+          <button type="button" aria-expanded={chapter === number} onClick={() => setChapter(chapter === number ? null : number)}>Chapter {number} · {title} <span aria-hidden="true">▾</span></button>
+          {chapter === number && (
+            <>
+              {subtopics.map(({ code, name }) => <MenuLink key={code} to={subtopicPath(code)}>{code} {name}</MenuLink>)}
+              <MenuLink to={`/student/topics/${number}/mission`}>🚀 Cyber Mission</MenuLink>
+              <MenuLink to={`/student/quiz/${number}`}>🧠 Quiz Arena</MenuLink>
+            </>
+          )}
+        </div>
+      ))}
+    </>
+  )
 }
 
 // The menu of the main page and of every page after login. It is the same for everybody.
@@ -138,8 +133,7 @@ export default function MainMenu() {
       <p className="sidebar-label">START</p>
       <MenuLink to={home} end>🏠 My Dashboard</MenuLink>
       <MenuLink to="/" end>🌐 Main Page</MenuLink>
-
-      <ChapterLinks />
+      <LearningHub />
 
       {groups.map(([name, links]) => (
         <div className="menu-group" key={name}>
