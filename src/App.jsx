@@ -18,6 +18,8 @@ import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
 import TopicQuiz from './TopicQuiz'
 import MissionPlay from './MissionPlay'
+import LabHub from './LabHub'
+import LabPlay from './LabPlay'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
 import SignalSummit from './SignalSummit'
@@ -198,6 +200,16 @@ function HomePage() {
           <Link className="arena-btn" to="/student">Enter Quiz Arena →</Link>
         </section>
 
+        <section className="arena-section" id="labs">
+          <div className="arena-icon">🧪</div>
+          <div>
+            <span className="eyebrow">CYBER LABS</span>
+            <h2>Do it yourself. <span>Think like an analyst!</span></h2>
+            <p>Use a terminal, build a firewall, break codes and hunt an attacker in the logs.</p>
+          </div>
+          <Link className="arena-btn" to="/student/labs">Open the Labs →</Link>
+        </section>
+
         <section className="arena-section" id="game">
           <div className="arena-icon">🎮</div>
           <div>
@@ -246,6 +258,8 @@ function App() {
         <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
         <Route path="missions" element={<Navigate to="/student" replace />} />
         <Route path="missions/:missionId" element={<MissionPlay />} />
+        <Route path="labs" element={<LabHub />} />
+        <Route path="labs/:labId" element={<LabPlay />} />
         <Route path="games" element={<GameHub />} />
         <Route path="games/signal-summit" element={<SignalSummit />} />
         <Route path="games/:gamePath" element={<CyberGame />} />

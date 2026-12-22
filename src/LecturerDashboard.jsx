@@ -18,8 +18,17 @@ async function fetchGameScores() {
   ]))
 }
 
+// Which students completed each lab. Read lab by lab, because one answer holds 1000 rows at most.
+async function fetchLabs() {
+  const { data } = await supabase.from('cyber_labs').select('id, lab_number, title').order('lab_number')
+  return Promise.all((data ?? []).map(async (lab) => {
+    const { data: rows } = await supabase.from('cyber_lab_completions').select('student_id').eq('lab_id', lab.id)
+    return { ...lab, completed: new Set((rows ?? []).map((row) => row.student_id)) }
+  }))
+}
+
 async function fetchDashboard(lecturerId) {
-  const [assigned, topics, games] = await Promise.all([
+  const [assigned, topics, games, labs] = await Promise.all([
     supabase
       .from('lecturer_classes')
       .select(`classes(id, class_name, student_enrolments(
@@ -30,6 +39,7 @@ async function fetchDashboard(lecturerId) {
       .eq('lecturer_id', lecturerId),
     supabase.from('topics').select('id, topic_number, title').eq('is_active', true).order('topic_number'),
     fetchGameScores(),
+    fetchLabs(),
   ])
   const error = assigned.error || topics.error
   if (error) return { error }
@@ -59,7 +69,7 @@ async function fetchDashboard(lecturerId) {
         .sort((a, b) => a.full_name.localeCompare(b.full_name)),
     }))
     .sort((a, b) => a.name.localeCompare(b.name))
-  return { classes, topics: topics.data }
+  return { classes, topics: topics.data, labs }
 }
 
 // kind is 'notes' or 'missions'.
@@ -212,6 +222,38 @@ function GameScores({ students }) {
   )
 }
 
+function LabProgress({ students, labs }) {
+  if (labs.length === 0) return <p>The labs are not in the database yet. Run the Cyber Labs SQL file first.</p>
+  return (
+    <div className="class-table-wrap">
+      <table className="class-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Student ID</th>
+            {labs.map((lab) => <th key={lab.id} title={lab.title}>Lab {lab.lab_number}</th>)}
+            <th>Completed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {students.map((student) => (
+            <tr key={student.id}>
+              <td><strong>{student.full_name}</strong></td>
+              <td>{student.user_id_number || '–'}</td>
+              {labs.map(({ id, completed }) => (
+                <td key={id}>
+                  <span role="img" aria-label={completed.has(student.id) ? 'Completed' : 'Not completed'}>{completed.has(student.id) ? '✅' : '–'}</span>
+                </td>
+              ))}
+              <td>{labs.filter((lab) => lab.completed.has(student.id)).length} of {labs.length}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export default function LecturerDashboard() {
   const { profile } = useOutletContext()
   const [data, setData] = useState(null)
@@ -258,6 +300,7 @@ export default function LecturerDashboard() {
               <option value="notes">Notes progress</option>
               <option value="missions">Mission progress</option>
               <option value="quiz">Best quiz scores</option>
+              <option value="labs">Lab progress</option>
               <option value="game">Game scores</option>
               <option value="xp">XP and badges</option>
             </select>
@@ -268,6 +311,8 @@ export default function LecturerDashboard() {
             <QuizScores students={current.students} topics={data.topics} />
           ) : view === 'game' ? (
             <GameScores students={current.students} />
+          ) : view === 'labs' ? (
+            <LabProgress students={current.students} labs={data.labs} />
           ) : view === 'xp' ? (
             <XpAndBadges students={current.students} />
           ) : (

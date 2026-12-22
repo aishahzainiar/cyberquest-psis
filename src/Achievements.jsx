@@ -53,6 +53,7 @@ export default function Achievements() {
             <li><strong>50 XP</strong> for completing the notes of a topic</li>
             <li><strong>50 XP</strong> for completing a Cyber Mission</li>
             <li><strong>Up to 100 XP</strong> for each quiz. Your best score counts, so 80% gives 80 XP. Beat it to earn the difference.</li>
+            <li><strong>40 XP</strong> for completing a Cyber Lab</li>
             <li><strong>Up to 60 XP</strong> for each Cyber Game: 2 XP for every star of your best game</li>
           </ul>
 
