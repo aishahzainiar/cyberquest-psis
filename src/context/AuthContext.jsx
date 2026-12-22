@@ -17,7 +17,7 @@ export function AuthProvider({ children }) {
 
     const { data, error } = await supabase
       .from('profiles')
-      .select('id, full_name, user_id_number, role')
+      .select('*') // also works before user_profile.sql adds its columns
       .eq('id', currentUser.id)
       .maybeSingle()
 
@@ -80,6 +80,10 @@ export function AuthProvider({ children }) {
     return data
   }
 
+  function refreshProfile() {
+    return loadProfile(user)
+  }
+
   async function logout() {
     const { error } = await supabase.auth.signOut()
     if (error) throw error
@@ -87,7 +91,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{
-      user, profile, loading, login, logout
+      user, profile, loading, login, logout, refreshProfile
     }}>
       {children}
     </AuthContext.Provider>

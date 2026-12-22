@@ -8,7 +8,7 @@ export default function AdminDashboard() {
       <header className="admin-header">
         <div>
           <span className="admin-eyebrow">ADMIN CONTROL CENTER</span>
-          <h1>Welcome back, {profile.full_name || 'Administrator'}! 👋</h1>
+          <h1>Welcome back, {profile.username || profile.full_name || 'Administrator'}! 👋</h1>
           <p>Manage your CYBERQUEST learning platform.</p>
         </div>
         <div className="admin-avatar">👑</div>

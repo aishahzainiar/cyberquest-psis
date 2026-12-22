@@ -11,6 +11,8 @@ import { topicCards } from './topicCards'
 import TopicArt from './TopicArt'
 import LecturerLayout from './LecturerLayout'
 import LecturerDashboard from './LecturerDashboard'
+import Avatar from './Avatar'
+import Profile from './Profile'
 import StudentLayout from './StudentLayout'
 import StudentDashboard from './StudentDashboard'
 import TopicNotes from './TopicNotes'
@@ -45,6 +47,11 @@ function HomeNavActions() {
     <div className="nav-actions">
       <button className="login-btn" onClick={() => logout().catch((error) => alert(error.message))}>Log Out</button>
       {dashboard && <Link to={dashboard} className="signup-btn">My Dashboard</Link>}
+      {dashboard && (
+        <Link to={`${dashboard}/profile`} className="nav-profile" aria-label="My Profile" title="My Profile">
+          <Avatar picture={profile.avatar} color={profile.avatar_color} />
+        </Link>
+      )}
     </div>
   )
 }
@@ -231,9 +238,11 @@ function App() {
         <Route path="classes" element={<ManageClasses />} />
         <Route path="students" element={<ManageStudents />} />
         <Route path="analytics" element={<Analytics />} />
+        <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="/lecturer" element={<LecturerLayout />}>
         <Route index element={<LecturerDashboard />} />
+        <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="/student" element={<StudentLayout />}>
         <Route index element={<StudentDashboard />} />
@@ -243,6 +252,7 @@ function App() {
         <Route path="missions" element={<MissionHub />} />
         <Route path="missions/:missionId" element={<MissionPlay />} />
         <Route path="achievements" element={<Achievements />} />
+        <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<HomePage />} />
     </Routes>

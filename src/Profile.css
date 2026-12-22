@@ -1,0 +1,28 @@
+.avatar { display: inline-grid; place-items: center; flex-shrink: 0; overflow: hidden; border-radius: 50%; }
+.avatar img { width: 82%; height: 82%; }
+
+.profile-link { display: flex; align-items: center; gap: 11px; margin-bottom: 26px; padding: 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-2); }
+.profile-link:hover, .profile-link.active { border-color: var(--glow); }
+.profile-link > div { min-width: 0; }
+.profile-link strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.profile-link small { color: var(--green-text); font-size: 11px; font-weight: 800; }
+
+.nav-profile { display: grid; place-items: center; border-radius: 50%; }
+.nav-profile:hover { box-shadow: 0 0 0 3px var(--glow); }
+
+.class-form.profile-form { max-width: 680px; }
+.profile-preview { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
+.profile-preview > div { min-width: 0; overflow-wrap: anywhere; }
+.profile-preview h2 { margin: 0 0 6px; font-size: 23px; }
+.profile-preview p { margin: 2px 0; color: var(--muted); font-size: 13px; }
+
+.profile-choices { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; padding: 0; border: 0; }
+.profile-choices legend { margin-bottom: 10px; font-size: 13px; font-weight: 800; }
+.class-form .profile-choices label { position: relative; margin: 0; cursor: pointer; }
+/* Still reachable with the keyboard; the ring around the picture shows the choice. */
+.class-form .profile-choices input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.profile-choices .avatar { display: grid; min-width: 38px; min-height: 38px; border: 3px solid transparent; background-origin: border-box; transition: transform .15s; }
+.profile-choices label:hover .avatar { transform: scale(1.08); }
+.profile-choices input:checked + .avatar { border-color: var(--glow); box-shadow: 0 0 16px #45e6a880; }
+.profile-choices input:focus-visible + .avatar { outline: 3px solid var(--gold); outline-offset: 2px; }
+.profile-note { margin: 0 0 18px; color: var(--muted); font-size: 12px; }

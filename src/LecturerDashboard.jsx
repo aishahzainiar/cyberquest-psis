@@ -193,7 +193,7 @@ export default function LecturerDashboard() {
       <header className="admin-header">
         <div>
           <span className="admin-eyebrow">LECTURER PORTAL</span>
-          <h1>Welcome, {profile.full_name}! 👋</h1>
+          <h1>Welcome, {profile.username || profile.full_name}! 👋</h1>
           <p>Follow the learning progress of your classes.</p>
         </div>
       </header>

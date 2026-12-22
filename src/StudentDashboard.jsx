@@ -62,7 +62,7 @@ export default function StudentDashboard() {
       <header className="admin-header">
         <div>
           <span className="admin-eyebrow">STUDENT PORTAL</span>
-          <h1>Hi, {profile.full_name}! 👋</h1>
+          <h1>Hi, {profile.username || profile.full_name}! 👋</h1>
           <p>
             {profile.user_id_number}
             {data?.topics && ` · ${data.classNames || 'Not enrolled in a class yet. Ask your lecturer or administrator.'}`}
