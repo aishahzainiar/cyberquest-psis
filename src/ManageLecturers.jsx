@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import { setClassLinks } from './lib/classLinks'
+import ClassCheckboxes from './ClassCheckboxes'
 import './ManageClasses.css'
 
 const EMPTY_FORM = { id: '', isNew: true, full_name: '', user_id_number: '', class_ids: [] }
@@ -37,25 +39,7 @@ async function saveLecturer(id, { full_name, user_id_number, class_ids }, classe
   if (error?.code === '23505') throw new Error(`Staff ID "${user_id_number}" is already in use.`)
   if (error) throw error
 
-  if (class_ids.length > 0) {
-    const { error: addError } = await supabase
-      .from('lecturer_classes')
-      .upsert(
-        class_ids.map((class_id) => ({ lecturer_id: id, class_id })),
-        { onConflict: 'lecturer_id,class_id', ignoreDuplicates: true }
-      )
-    if (addError) throw addError
-  }
-
-  const unticked = classes.map((item) => item.id).filter((classId) => !class_ids.includes(classId))
-  if (unticked.length > 0) {
-    const { error: removeError } = await supabase
-      .from('lecturer_classes')
-      .delete()
-      .eq('lecturer_id', id)
-      .in('class_id', unticked)
-    if (removeError) throw removeError
-  }
+  await setClassLinks('lecturer_classes', 'lecturer_id', id, class_ids, classes)
 }
 
 async function removeLecturer(id) {
@@ -123,15 +107,6 @@ export default function ManageLecturers() {
     })
   }
 
-  function toggleClass(classId) {
-    setForm({
-      ...form,
-      class_ids: form.class_ids.includes(classId)
-        ? form.class_ids.filter((id) => id !== classId)
-        : [...form.class_ids, classId],
-    })
-  }
-
   async function run(action) {
     setBusy(true)
     setError('')
@@ -179,11 +154,6 @@ export default function ManageLecturers() {
     return classes.filter((item) => ids.includes(item.id)).map((item) => item.class_name).join(', ')
   }
 
-  // Inactive classes are offered only when already ticked.
-  const classOptions = form
-    ? classes.filter((item) => item.is_active || form.class_ids.includes(item.id))
-    : []
-
   return (
     <>
       <header className="admin-header">
@@ -227,20 +197,11 @@ export default function ManageLecturers() {
           <label htmlFor="lecturer-staff-id">Staff ID</label>
           <input id="lecturer-staff-id" name="user_id_number" value={form.user_id_number} onChange={setField} required />
 
-          <fieldset className="class-options">
-            <legend>Classes</legend>
-            {classOptions.length === 0 && <p className="class-empty">No active classes.</p>}
-            {classOptions.map((item) => (
-              <label className="class-check" key={item.id}>
-                <input
-                  type="checkbox"
-                  checked={form.class_ids.includes(item.id)}
-                  onChange={() => toggleClass(item.id)}
-                />
-                {item.class_name}{!item.is_active && ' (inactive)'}
-              </label>
-            ))}
-          </fieldset>
+          <ClassCheckboxes
+            classes={classes}
+            selected={form.class_ids}
+            onChange={(class_ids) => setForm({ ...form, class_ids })}
+          />
 
           <div className="class-actions">
             <button className="class-btn primary" type="submit" disabled={busy}>

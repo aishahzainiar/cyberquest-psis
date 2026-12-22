@@ -81,6 +81,26 @@
 
 .class-options legend { font-size: 13px; font-weight: 800; margin-bottom: 10px; }
 
+.class-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.class-toolbar input,
+.class-toolbar select {
+  padding: 10px 13px;
+  border: 1px solid #e4def2;
+  border-radius: 11px;
+  background: white;
+  color: inherit;
+}
+
+.class-toolbar input { flex: 1; min-width: 180px; max-width: 320px; }
+
 .class-table-wrap {
   overflow-x: auto;
   border: 1px solid #eeeaf6;

@@ -9,6 +9,7 @@ import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
 import ManageClasses from './ManageClasses'
 import ManageLecturers from './ManageLecturers'
+import ManageStudents from './ManageStudents'
 
 const topics = [
   { number: '01', title: 'Introduction to Cybersecurity', icon: '🛡️', color: 'purple', progress: 0 },
@@ -187,6 +188,7 @@ function App() {
         <Route index element={<AdminDashboard />} />
         <Route path="lecturers" element={<ManageLecturers />} />
         <Route path="classes" element={<ManageClasses />} />
+        <Route path="students" element={<ManageStudents />} />
       </Route>
       <Route path="*" element={<HomePage />} />
     </Routes>

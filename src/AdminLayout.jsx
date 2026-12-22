@@ -49,7 +49,7 @@ export default function AdminLayout() {
         <NavLink className="sidebar-link" to="/admin" end>🏠 Overview</NavLink>
         <NavLink className="sidebar-link" to="/admin/lecturers">👩‍🏫 Manage Lecturers</NavLink>
         <NavLink className="sidebar-link" to="/admin/classes">🏫 Manage Classes</NavLink>
-        <a className="sidebar-link" href="/admin#students">🎓 Manage Students</a>
+        <NavLink className="sidebar-link" to="/admin/students">🎓 Manage Students</NavLink>
         <a className="sidebar-link" href="/admin#analytics">📊 Analytics</a>
 
         <div className="sidebar-bottom">
