@@ -1,0 +1,38 @@
+.board { max-width: 760px; margin-bottom: 24px; }
+.board ol, .board ul { margin: 0; padding: 0; list-style: none; }
+.board strong { max-width: 100%; overflow-wrap: anywhere; }
+.board em { margin-left: 8px; padding: 2px 9px; border-radius: 20px; background: var(--glow); color: #0c0920; font-size: 11px; font-style: normal; font-weight: 900; }
+.board-link { color: var(--green-text); font-weight: 800; text-decoration: underline; }
+
+/* First place stands in the middle, second on the left, third on the right. */
+.board-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; }
+.board-podium li { display: flex; flex-direction: column; align-items: center; gap: 10px; grid-row: 1; text-align: center; }
+.board-podium .place-1 { grid-column: 2; }
+.board-podium .place-2 { grid-column: 1; }
+.board-podium .place-3 { grid-column: 3; }
+.place-1 .avatar { box-shadow: 0 0 0 4px var(--gold), 0 0 34px #ffd16680; }
+.podium-step { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 100%; border: 1px solid var(--border); border-bottom: 0; border-radius: 18px 18px 0 0; background: linear-gradient(var(--accent-soft), var(--surface)); }
+.place-1 .podium-step { height: 170px; background: linear-gradient(#6b4a12, var(--surface)); }
+.place-2 .podium-step { height: 138px; }
+.place-3 .podium-step { height: 118px; }
+.podium-step span { font-size: 36px; }
+.podium-step b { font-family: var(--display); font-weight: 400; font-size: 19px; }
+.podium-step small, .board-list small { color: var(--muted); font-size: 12px; }
+.board-podium .podium-step small { color: var(--text); }
+.board-podium .me .podium-step { border-color: var(--glow); }
+
+.board-list { border: 1px solid var(--border); border-radius: 0 0 18px 18px; background: var(--surface); overflow: hidden; }
+.board-list li { display: flex; align-items: center; gap: 14px; padding: 11px 20px; }
+.board-list li + li { border-top: 1px solid var(--border); }
+.board-list li.me { background: var(--green-soft); }
+.board-list strong { flex: 1; min-width: 0; }
+.board-list b { min-width: 72px; color: var(--gold); text-align: right; }
+.board-rank { width: 26px; color: var(--muted); font-family: var(--display); text-align: center; }
+
+@media (max-width: 560px) {
+  .board-podium { gap: 7px; }
+  .board-podium strong { font-size: 13px; }
+  .board-podium em { display: block; width: fit-content; margin: 5px auto 0; }
+  .board-list li { gap: 10px; padding: 10px 12px; }
+  .board-list small { display: none; }
+}

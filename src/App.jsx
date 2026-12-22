@@ -21,6 +21,7 @@ import TopicQuiz from './TopicQuiz'
 import MissionHub from './MissionHub'
 import MissionPlay from './MissionPlay'
 import SignalSummit from './SignalSummit'
+import Leaderboard from './Leaderboard'
 import Achievements from './Achievements'
 import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
@@ -264,6 +265,7 @@ function App() {
         <Route path="missions/:missionId" element={<MissionPlay />} />
         <Route path="game" element={<SignalSummit />} />
         <Route path="achievements" element={<Achievements />} />
+        <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<HomePage />} />

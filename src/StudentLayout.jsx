@@ -11,6 +11,7 @@ export default function StudentLayout() {
         <NavLink className="sidebar-link" to="/student/quiz">🧠 Quiz Arena</NavLink>
         <NavLink className="sidebar-link" to="/student/game">🎮 Cyber Game</NavLink>
         <NavLink className="sidebar-link" to="/student/achievements">🏅 My Badges</NavLink>
+        <NavLink className="sidebar-link" to="/student/leaderboard">🏆 Leaderboard</NavLink>
       </PortalLayout>
     </RequireRole>
   )

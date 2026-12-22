@@ -90,7 +90,7 @@ function ProfileForm() {
         autoComplete="off"
         placeholder="e.g. cyber_ninja"
       />
-      <p className="class-hint">3 to 20 letters, numbers, dots or underscores. Leave it empty to use your full name.</p>
+      <p className="class-hint">3 to 20 letters, numbers, dots or underscores. Leave it empty to use your full name.{profile.role === 'student' && ' Your classmates see your username and icon on the leaderboard, but never your full name.'}</p>
 
       <fieldset className="profile-choices">
         <legend>Profile Icon</legend>
