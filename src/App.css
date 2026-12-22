@@ -76,11 +76,11 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .decoration-one { top: 35px; left: 40px; }
 .decoration-two { bottom: 40px; right: 40px; }
 
-.stats { margin: 0 8%; padding: 25px; border: 1px solid var(--border); border-radius: 20px; display: grid; grid-template-columns: repeat(4,1fr); background: var(--surface); box-shadow: 0 10px 35px #00000059; }
+.stats { margin: 0 8%; padding: 25px; border: 1px solid var(--border); border-radius: 20px; display: grid; grid-template-columns: repeat(3,1fr); background: var(--surface); box-shadow: 0 10px 35px #00000059; }
 .stats div { display: flex; align-items: center; flex-direction: column; gap: 4px; border-right: 1px solid var(--border); }
 .stats div:last-child { border: 0; }
 .stats strong { font-family: var(--display); color: var(--accent-text); font-size: 27px; }
-.stats span { color: var(--muted); font-size: 12px; font-weight: 800; }
+.stats span { padding: 0 6px; text-align: center; color: var(--muted); font-size: 12px; font-weight: 800; }
 
 .section { padding: 85px 9%; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; }
@@ -160,8 +160,7 @@ footer p, footer > span { color: var(--muted); font-size: 11px; }
   .team-4 { right: 12px; }
   .team-5 { right: -42px; }
   .space-2 { right: -46px; }
-  .stats { grid-template-columns: repeat(2,1fr); gap: 20px; }
-  .stats div:nth-child(2) { border: 0; }
+  .stats { padding: 20px 8px; }
   .section { padding: 60px 6%; }
   .section-heading { display: block; }
   .section-heading h2 { font-size: 29px; }

@@ -115,7 +115,6 @@ function HomePage() {
           <section className="stats">
             <div><strong>05</strong><span>Learning Topics</span></div>
             <div><strong>100</strong><span>Quiz Questions</span></div>
-            <div><strong>05</strong><span>Cyber Missions</span></div>
             <div><strong>06</strong><span>Achievement Badges</span></div>
           </section>
 
