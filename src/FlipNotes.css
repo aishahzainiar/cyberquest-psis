@@ -1,0 +1,41 @@
+.note-deck { max-width: 980px; scroll-margin-top: 16px; }
+.note-deck .student-progress { margin-bottom: 20px; }
+
+.note-slide { min-height: 340px; padding: 30px; border: 1px solid #eeeaf6; border-radius: 22px; background: white; }
+.note-slide h2 { margin: 0 0 22px; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.35; outline: none; }
+
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.flip-text { grid-column: 1 / -1; margin: 0; white-space: pre-wrap; line-height: 1.7; }
+
+.flip-card { padding: 0; border: 0; border-radius: 18px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 1200px; }
+.flip-card:focus-visible { outline: 3px solid #8057e8; outline-offset: 3px; }
+/* Both faces share one grid cell, so the card fits the longer side. */
+.flip-inner { display: grid; height: 100%; min-height: 150px; transform-style: preserve-3d; transition: transform .5s; }
+.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; backface-visibility: hidden; }
+.flip-front { align-items: center; justify-content: center; background: linear-gradient(135deg, #8057e8, #5f3bc4); color: white; text-align: center; }
+.flip-front strong { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+.flip-front small { font-size: 12px; font-weight: 700; }
+.flip-card:hover .flip-front { background: linear-gradient(135deg, #8d66ef, #6a45d0); }
+.flip-back { border: 2px solid #d9ccfa; background: #faf8ff; transform: rotateY(180deg); }
+.flip-back strong { color: #6a3fd6; font-size: 14px; }
+.flip-back span { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.6; }
+
+.pop-quiz { border: 2px solid #ffd66b; background: #fffdf5; }
+.pop-label { display: inline-block; margin-bottom: 14px; padding: 6px 13px; border-radius: 20px; background: #ffe9a8; color: #6b4e00; font-size: 12px; font-weight: 900; letter-spacing: 1px; }
+.pop-quiz .mission-options .right { border-color: #2f9e64; background: #e6f8ee; color: #146c3c; }
+.pop-right { margin: 16px 0 0; padding: 14px 18px; border-radius: 12px; background: #e6f8ee; color: #146c3c; line-height: 1.6; }
+
+.note-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; }
+.note-nav span { flex: 1; color: #66657a; font-size: 13px; font-weight: 700; text-align: center; }
+.note-nav button { cursor: pointer; }
+.note-nav button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+@media (max-width: 560px) {
+  .note-slide { padding: 20px 16px; }
+  .note-nav span { flex-basis: 100%; order: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; }
+}
