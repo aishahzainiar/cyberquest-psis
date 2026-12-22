@@ -20,6 +20,8 @@ import QuizArena from './QuizArena'
 import TopicQuiz from './TopicQuiz'
 import MissionHub from './MissionHub'
 import MissionPlay from './MissionPlay'
+import GameHub from './GameHub'
+import CyberGame from './CyberGame'
 import SignalSummit from './SignalSummit'
 import Leaderboard from './Leaderboard'
 import Achievements from './Achievements'
@@ -216,13 +218,13 @@ function HomePage() {
         </section>
 
         <section className="arena-section" id="game">
-          <div className="arena-icon">🏔️</div>
+          <div className="arena-icon">🎮</div>
           <div>
-            <span className="eyebrow">CYBER GAME</span>
-            <h2>Signal Summit. <span>Think, then share!</span></h2>
-            <p>Bounce the light off the mirrors and send each message to the right people.</p>
+            <span className="eyebrow">CYBER GAMES</span>
+            <h2>Six worlds. <span>Play and protect!</span></h2>
+            <p>Catch phishing, build password towers, solve cyber cases and more.</p>
           </div>
-          <Link className="arena-btn" to="/student/game">Play Now →</Link>
+          <Link className="arena-btn" to="/student/games">Play Now →</Link>
         </section>
       </main>
 
@@ -263,7 +265,9 @@ function App() {
         <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
         <Route path="missions" element={<MissionHub />} />
         <Route path="missions/:missionId" element={<MissionPlay />} />
-        <Route path="game" element={<SignalSummit />} />
+        <Route path="games" element={<GameHub />} />
+        <Route path="games/signal-summit" element={<SignalSummit />} />
+        <Route path="games/:gamePath" element={<CyberGame />} />
         <Route path="achievements" element={<Achievements />} />
         <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="profile" element={<Profile />} />
