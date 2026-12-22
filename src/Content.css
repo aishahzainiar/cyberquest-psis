@@ -9,7 +9,7 @@
 .content-card img { flex-shrink: 0; width: 42px; height: 42px; }
 .content-card span { flex: 1; min-width: 0; }
 .content-card strong, .content-card small { display: block; line-height: 1.4; }
-.content-card small { margin: 3px 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.content-card small { margin: 3px 0 8px; color: var(--muted); font-size: 0.8125rem; font-weight: 700; }
 .content-card i { display: block; height: 6px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
 .content-card b { display: block; height: 100%; border-radius: 6px; background: var(--glow); }
 
@@ -20,8 +20,8 @@
 .content-list > li.hidden-item { border-style: dashed; }
 .content-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; }
 .content-text { flex: 1 1 300px; min-width: 0; overflow-wrap: anywhere; }
-.content-text > small { display: block; color: var(--accent-text); font-size: 12px; font-weight: 800; }
-.content-text > strong { display: block; margin: 2px 0 8px; font-size: 15px; line-height: 1.45; }
+.content-text > small { display: block; color: var(--accent-text); font-size: 0.8125rem; font-weight: 800; }
+.content-text > strong { display: block; margin: 2px 0 8px; font-size: 1rem; line-height: 1.45; }
 .content-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .class-status.todo { background: var(--gold-soft); color: var(--gold-text); }
 .content-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -43,9 +43,9 @@
 .content-form textarea { line-height: 1.6; resize: vertical; }
 .content-form .class-message { margin-top: 14px; }
 .value-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 14px; }
-.value-help { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.value-help { margin: 0 0 14px; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
 .value-list { min-width: 0; margin: 0 0 16px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; }
-.value-list legend { padding: 0 6px; font-size: 13px; font-weight: 800; }
+.value-list legend { padding: 0 6px; font-size: 0.875rem; font-weight: 800; }
 .value-list legend small { color: var(--muted); }
 .value-line, .option-line { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .value-line > * { min-width: 0; }
@@ -62,7 +62,7 @@
 .value-ticks { display: flex; flex-wrap: wrap; gap: 2px 20px; }
 .value-entry { margin-bottom: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .value-entry-top { display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
-.value-entry-top > button:first-child { flex: 1; min-width: 0; padding: 6px; border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; font-weight: 700; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.value-entry-top > button:first-child { flex: 1; min-width: 0; padding: 6px; border: 0; background: none; color: var(--text); font: inherit; font-size: 0.875rem; font-weight: 700; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .value-entry-body { padding: 8px 14px 4px; border-top: 1px solid var(--border); }
 .value-world { margin-top: 14px; }
 .content-form > .class-actions { margin-top: 18px; }

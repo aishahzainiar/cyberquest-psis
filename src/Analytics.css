@@ -1,12 +1,12 @@
 .analytics-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 0 0 38px; }
 .analytics-stats > div, .analytics-panel { padding: 22px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
-.analytics-stats dt { color: var(--muted); font-size: 13px; font-weight: 800; }
-.analytics-stats dd { margin: 8px 0 6px; font-size: 34px; font-weight: 800; }
-.analytics-stats small, .analytics-panel small { color: var(--muted); font-size: 12px; }
+.analytics-stats dt { color: var(--muted); font-size: 0.875rem; font-weight: 800; }
+.analytics-stats dd { margin: 8px 0 6px; font-size: 2.125rem; font-weight: 800; }
+.analytics-stats small, .analytics-panel small { color: var(--muted); font-size: 0.8125rem; }
 
 .analytics-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 38px; }
-.analytics-panel h3 { margin: 0 0 18px; font-family: var(--display); font-size: 17px; }
+.analytics-panel h3 { margin: 0 0 18px; font-family: var(--display); font-size: 1.0625rem; }
 .analytics-panel ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
-.analytics-panel li > div:first-child { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.analytics-panel li > div:first-child { display: flex; justify-content: space-between; gap: 12px; font-size: 0.875rem; }
 .analytics-track { height: 10px; margin: 7px 0 5px; border-radius: 0 4px 4px 0; background: var(--accent-soft); }
 .analytics-track span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--glow); }

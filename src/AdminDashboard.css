@@ -7,7 +7,7 @@
 }
 
 .admin-sidebar {
-  width: 250px;
+  width: var(--sidebar);
   flex-shrink: 0;
   background: var(--surface);
   border-right: 1px solid var(--border);
@@ -22,21 +22,21 @@
   gap: 10px;
   font-family: var(--display);
   font-weight: 900;
-  font-size: 17px;
+  font-size: 1.0625rem;
   margin-bottom: 48px;
 }
 
-.admin-logo > span { font-size: 34px; }
+.admin-logo > span { font-size: 2.125rem; }
 .admin-logo div span { color: var(--accent-text); }
 .admin-logo small {
   display: block;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 0.75rem;
   letter-spacing: 2px;
 }
 
 .sidebar-label {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   color: var(--muted);
   letter-spacing: 1.5px;
@@ -50,7 +50,7 @@
   border-radius: 11px;
   color: var(--muted);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -72,11 +72,18 @@
   cursor: pointer;
 }
 
+/* The content is at most --page wide and stays in the middle of the window. */
 .admin-main {
+  --page: 78rem;
   flex: 1;
   min-width: 0;
-  padding: 42px 5%;
+  padding: 42px max(5%, calc((100vw - var(--sidebar) - var(--page)) / 2));
 }
+/* Pages with one narrow column. */
+.admin-main:has(> .note-deck) { --page: 61.25rem; }
+.admin-main:has(> .game:not(.maximized), > .maker, > .room-report) { --page: 56.25rem; }
+.admin-main:has(> .hero-says, > .student-note, > .next-step, > .board) { --page: 51.25rem; }
+.admin-main:has(> .profile-form) { --page: 42.5rem; }
 
 .admin-header {
   display: flex;
@@ -87,20 +94,20 @@
 
 .admin-eyebrow {
   color: var(--accent-text);
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 1.5px;
 }
 
 .admin-header h1 {
   font-family: var(--display);
-  font-size: clamp(23px, 3vw, 32px);
+  font-size: clamp(1.4375rem, 3vw, 2rem);
   margin: 9px 0;
 }
 
 .admin-header p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 
 .admin-avatar {
@@ -110,7 +117,7 @@
   place-items: center;
   border-radius: 17px;
   background: var(--accent-soft);
-  font-size: 27px;
+  font-size: 1.6875rem;
 }
 
 .admin-welcome {
@@ -125,27 +132,27 @@
 
 .admin-welcome span {
   color: var(--accent-text);
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
 .admin-welcome h2 {
   font-family: var(--display);
-  font-size: 25px;
+  font-size: 1.5625rem;
   margin: 12px 0;
 }
 
 .admin-welcome p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 
-.admin-welcome-bot { font-size: 85px; }
+.admin-welcome-bot { font-size: 5.3125rem; }
 
 .admin-section-title {
   font-family: var(--display);
-  font-size: 21px;
+  font-size: 1.3125rem;
   margin-bottom: 20px;
 }
 
@@ -175,7 +182,7 @@ a.admin-card:hover { border-color: var(--accent-text); }
   display: grid;
   place-items: center;
   border-radius: 15px;
-  font-size: 27px;
+  font-size: 1.6875rem;
 }
 
 .admin-card.lavender .admin-card-icon { background: var(--accent-soft); }
@@ -190,14 +197,14 @@ a.admin-card:hover { border-color: var(--accent-text); }
 
 .admin-card p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.875rem;
   min-height: 40px;
 }
 
 .admin-card > span {
   display: inline-block;
   color: var(--accent-text);
-  font-size: 12px;
+  font-size: 0.8125rem;
   font-weight: 900;
   margin-top: 12px;
 }
@@ -206,7 +213,7 @@ a.admin-card:hover { border-color: var(--accent-text); }
   padding-top: 35px;
   text-align: center;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.8125rem;
 }
 
 .admin-loading {
@@ -217,8 +224,12 @@ a.admin-card:hover { border-color: var(--accent-text); }
   font-family: 'Nunito', sans-serif;
 }
 
+/* A last card without a neighbour fills its row. */
+.admin-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.admin-footer { justify-content: center; text-align: center; }
+
 @media (max-width: 750px) {
-  .admin-sidebar { width: 190px; }
+  .admin-layout { --sidebar: 12.5rem; }
   .admin-main { padding: 28px 4%; }
 }
 
@@ -227,5 +238,5 @@ a.admin-card:hover { border-color: var(--accent-text); }
   .admin-sidebar { width: 100%; }
   .admin-grid { grid-template-columns: 1fr; }
   .admin-welcome { padding: 22px; }
-  .admin-welcome-bot { font-size: 55px; }
+  .admin-welcome-bot { font-size: 3.4375rem; }
 }

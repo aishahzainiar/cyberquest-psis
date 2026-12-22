@@ -4,7 +4,7 @@
   color: var(--muted);
   border-radius: 11px;
   padding: 9px 15px;
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 800;
   cursor: pointer;
 }
@@ -20,7 +20,7 @@
   padding: 13px 16px;
   border-radius: 11px;
   margin-bottom: 20px;
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -28,7 +28,7 @@
 .class-message.success { background: var(--green-soft); color: var(--green-text); }
 
 .class-form {
-  max-width: 560px;
+  max-width: 35rem;
   padding: 25px;
   margin-bottom: 28px;
   border: 1px solid var(--border);
@@ -38,13 +38,13 @@
 
 .class-form h2 {
   font-family: var(--display);
-  font-size: 19px;
+  font-size: 1.1875rem;
   margin: 0 0 18px;
 }
 
 .class-form label {
   display: block;
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 800;
   margin-bottom: 7px;
 }
@@ -68,7 +68,7 @@
   margin-bottom: 20px;
 }
 
-.class-hint { margin: -10px 0 18px; color: var(--muted); font-size: 12px; }
+.class-hint { margin: -10px 0 18px; color: var(--muted); font-size: 0.8125rem; }
 
 .class-options {
   display: flex;
@@ -79,7 +79,7 @@
   border: 0;
 }
 
-.class-options legend { font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+.class-options legend { font-size: 0.875rem; font-weight: 800; margin-bottom: 10px; }
 
 .class-toolbar {
   display: flex;
@@ -87,7 +87,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
-  font-size: 14px;
+  font-size: 0.9375rem;
 }
 
 .class-toolbar input,
@@ -99,7 +99,7 @@
   color: inherit;
 }
 
-.class-toolbar input { flex: 1; min-width: 180px; max-width: 320px; }
+.class-toolbar input { flex: 1; min-width: 180px; max-width: 20rem; }
 
 .class-table-wrap {
   overflow-x: auto;
@@ -111,14 +111,14 @@
 .class-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.9375rem;
   text-align: left;
 }
 
 .class-table th {
   padding: 15px 18px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
 }
 
 .class-table td {
@@ -133,12 +133,12 @@
   border-radius: 20px;
   background: var(--accent-soft);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
   font-weight: 800;
 }
 
 .class-status.active { background: var(--green-soft); color: var(--green-text); }
-.class-empty { color: var(--muted); font-size: 14px; }
+.class-empty { color: var(--muted); font-size: 0.9375rem; }
 
 @media (max-width: 560px) {
   .class-table th, .class-table td { padding: 12px; }

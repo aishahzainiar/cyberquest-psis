@@ -11,8 +11,8 @@
 .summit-brief { display: flex; align-items: center; gap: 18px; }
 .summit-message { display: flex; flex: 1; align-items: center; gap: 16px; padding: 14px 18px; border: 2px solid var(--gold); border-radius: 18px; background: var(--surface); }
 .summit-message img { width: 58px; height: 58px; flex-shrink: 0; }
-.summit-message small { color: var(--gold); font-size: 11px; font-weight: 900; letter-spacing: 1px; }
-.summit-message p { margin: 4px 0 0; font-size: 17px; font-weight: 700; line-height: 1.45; }
+.summit-message small { color: var(--gold); font-size: 0.8125rem; font-weight: 900; letter-spacing: 1px; }
+.summit-message p { margin: 4px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.45; }
 .summit-climb { width: 210px; flex-shrink: 0; overflow: visible; }
 .summit-climb image { transition: transform .8s; }
 
@@ -32,7 +32,7 @@
 
 .summit-person ellipse { fill: #00000050; }
 .summit-person rect { fill: #0c0920e6; }
-.summit-person text { fill: #f3efff; font-size: 18px; font-weight: 900; }
+.summit-person text { fill: #f3efff; font-size: 1.125rem; font-weight: 900; }
 .summit-person.hacker rect { fill: #7a1436; }
 .summit-person.lit ellipse { fill: #ffd16699; }
 .summit-person.lit rect { fill: var(--gold); }
@@ -48,7 +48,7 @@
 @media (max-width: 700px) {
   .summit-climb { display: none; }
   .summit-message { padding: 12px 14px; }
-  .summit-message p { font-size: 15px; }
+  .summit-message p { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .beam-core, .summit-person.lit image { animation: none; }

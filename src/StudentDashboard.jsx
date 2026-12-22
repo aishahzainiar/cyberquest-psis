@@ -82,7 +82,7 @@ export default function StudentDashboard() {
           <h2 className="admin-section-title">Learning Topics</h2>
           <p className="student-status">Read the notes 📖, finish the Cyber Mission 🚀, then take the quiz 🧠. Each step unlocks the next one.</p>
           {topics.length === 0 && <p>No topics are available yet.</p>}
-          <div className="topic-grid journey-grid">
+          <div className="topic-grid centered journey-grid">
             {topics.map((topic) => (
               <article className="topic-card" key={topic.id}>
                 <TopicArt number={topic.topic_number} />

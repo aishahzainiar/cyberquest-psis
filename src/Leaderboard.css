@@ -1,7 +1,7 @@
-.board { max-width: 760px; margin-bottom: 24px; }
+.board { margin-bottom: 24px; }
 .board ol, .board ul { margin: 0; padding: 0; list-style: none; }
 .board strong { max-width: 100%; overflow-wrap: anywhere; }
-.board em { margin-left: 8px; padding: 2px 9px; border-radius: 20px; background: var(--glow); color: #0c0920; font-size: 11px; font-style: normal; font-weight: 900; }
+.board em { margin-left: 8px; padding: 2px 9px; border-radius: 20px; background: var(--glow); color: #0c0920; font-size: 0.8125rem; font-style: normal; font-weight: 900; }
 .board-link { color: var(--green-text); font-weight: 800; text-decoration: underline; }
 
 /* First place stands in the middle, second on the left, third on the right. */
@@ -15,9 +15,9 @@
 .place-1 .podium-step { height: 170px; background: linear-gradient(#6b4a12, var(--surface)); }
 .place-2 .podium-step { height: 138px; }
 .place-3 .podium-step { height: 118px; }
-.podium-step span { font-size: 36px; }
-.podium-step b { font-family: var(--display); font-weight: 400; font-size: 19px; }
-.podium-step small, .board-list small { color: var(--muted); font-size: 12px; }
+.podium-step span { font-size: 2.25rem; }
+.podium-step b { font-family: var(--display); font-weight: 400; font-size: 1.1875rem; }
+.podium-step small, .board-list small { color: var(--muted); font-size: 0.8125rem; }
 .board-podium .podium-step small { color: var(--text); }
 .board-podium .me .podium-step { border-color: var(--glow); }
 
@@ -31,7 +31,7 @@
 
 @media (max-width: 560px) {
   .board-podium { gap: 7px; }
-  .board-podium strong { font-size: 13px; }
+  .board-podium strong { font-size: 0.875rem; }
   .board-podium em { display: block; width: fit-content; margin: 5px auto 0; }
   .board-list li { gap: 10px; padding: 10px 12px; }
   .board-list small { display: none; }

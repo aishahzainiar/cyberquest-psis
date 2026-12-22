@@ -6,9 +6,10 @@
 .home-sidebar .sidebar-bottom { display: grid; gap: 10px; padding-top: 20px; }
 .home-sidebar .sidebar-bottom a { text-align: center; }
 .home-topbar, .home-shade { display: none; }
+.home-layout .admin-logo small { letter-spacing: 1px; white-space: nowrap; }
 
 /* The hero picture gets smaller, so it stays clear of the text. */
-@media (min-width: 1051px) and (max-width: 1300px) {
+@media (min-width: 1051px) and (max-width: 1400px) {
   .home-layout .hero { padding-inline: 6%; }
   .home-layout .hero-content { padding-right: 36px; }
   .home-layout .hero-visual { zoom: .8; }

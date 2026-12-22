@@ -1,49 +1,49 @@
 /* Shared by every Cyber Game. */
 .game {
-  max-width: 900px;
+  max-width: 56.25rem;
   padding: 18px 22px 22px;
   border: 1px solid var(--border);
   border-radius: 24px;
   background: linear-gradient(#150f36, #33236b);
 }
 .game.maximized { position: fixed; inset: 0; z-index: 50; max-width: none; overflow-y: auto; border: 0; border-radius: 0; }
-.game.maximized > * { width: 100%; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.game.maximized > * { width: 100%; max-width: 62.5rem; margin-left: auto; margin-right: auto; }
 
 .game-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.game-top strong { font-family: var(--display); font-weight: 400; font-size: 17px; }
-.game-top span { margin-left: auto; color: var(--gold); font-size: 14px; font-weight: 800; }
+.game-top strong { font-family: var(--display); font-weight: 400; font-size: 1.0625rem; }
+.game-top span { margin-left: auto; color: var(--gold); font-size: 0.9375rem; font-weight: 800; }
 
 .game-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; }
-.game-actions > span { font-size: 14px; font-weight: 700; }
+.game-actions > span { font-size: 0.9375rem; font-weight: 700; }
 .game .primary-btn:disabled { opacity: .5; cursor: not-allowed; }
 .game-feedback { display: flex; flex: 1 1 380px; align-items: center; gap: 16px; padding: 12px 18px; border: 1px solid; border-radius: 16px; }
 .game-feedback p { margin: 0; line-height: 1.55; color: var(--text); }
 .game-feedback.right { background: var(--green-soft); border-color: var(--glow); }
 .game-feedback.wrong { flex-basis: 100%; background: var(--red-soft); border-color: var(--red-text); }
-.game-stars { flex-shrink: 0; color: var(--gold); font-size: 25px; }
+.game-stars { flex-shrink: 0; color: var(--gold); font-size: 1.5625rem; }
 .game-stars i { opacity: .3; color: white; }
 
 .game-screen { padding: 14px 10px 26px; text-align: center; }
 .game-screen > img { width: 150px; height: 150px; animation: person-hop 3.5s ease-in-out infinite; }
-.game-screen h2 { margin: 12px 0 18px; font-family: var(--display); font-size: clamp(23px, 4vw, 34px); }
-.game-screen ol { max-width: 470px; margin: 0 auto 26px; padding: 18px 20px 18px 42px; border-radius: 18px; background: var(--surface); text-align: left; line-height: 1.6; }
+.game-screen h2 { margin: 12px 0 18px; font-family: var(--display); font-size: clamp(1.4375rem, 4vw, 2.125rem); }
+.game-screen ol { max-width: 29.375rem; margin: 0 auto 26px; padding: 18px 20px 18px 42px; border-radius: 18px; background: var(--surface); text-align: left; line-height: 1.6; }
 .game-screen li + li { margin-top: 8px; }
 .game-screen li::marker { color: var(--gold); font-weight: 900; }
 .game-xp { color: var(--green-text); font-weight: 800; }
 .game-screen .reward-notice { justify-content: center; }
-.game-total { color: var(--gold); font-size: 22px; font-weight: 900; }
+.game-total { color: var(--gold); font-size: 1.375rem; font-weight: 900; }
 .game-screen .student-complete { justify-content: center; }
 
 @keyframes person-hop { 50% { transform: translateY(-6px); } }
 
-.game-tagline { min-height: 44px; margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.game-best { margin: 0 0 14px; color: var(--gold); font-size: 13px; font-weight: 800; }
+.game-tagline { min-height: 44px; margin: 0 0 12px; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.game-best { margin: 0 0 14px; color: var(--gold); font-size: 0.875rem; font-weight: 800; }
 .game-tagline ~ .topic-btn { display: block; }
 .topic-info h3:has(+ .game-tagline) { min-height: 0; margin-bottom: 8px; }
 
-.game-clue { margin: 0 0 16px; padding: 13px 18px; border: 2px solid var(--gold); border-radius: 16px; background: var(--surface); font-size: 16px; font-weight: 700; line-height: 1.5; }
-.game-clue strong { margin-right: 8px; color: var(--gold); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
-.game-label { margin: 0 0 10px; font-size: 13px; font-weight: 800; }
+.game-clue { margin: 0 0 16px; padding: 13px 18px; border: 2px solid var(--gold); border-radius: 16px; background: var(--surface); font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.game-clue strong { margin-right: 8px; color: var(--gold); font-size: 0.8125rem; letter-spacing: 1px; text-transform: uppercase; }
+.game-label { margin: 0 0 10px; font-size: 0.875rem; font-weight: 800; }
 .game-actions { margin-top: 18px; }
 .game-actions .primary-btn { margin-left: auto; }
 .game button:focus-visible, .person-labels input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -54,20 +54,20 @@
 .lagoon-byte { position: absolute; left: 6%; top: 4px; width: 50px; z-index: 1; }
 .lagoon-boat { position: absolute; left: 4%; top: 42px; width: 78px; height: 24px; border-radius: 4px 4px 40px 40px; background: #b45309; z-index: 1; animation: person-hop 3s ease-in-out infinite; }
 .lagoon-fish { position: absolute; width: 30px; animation: person-hop 2.4s ease-in-out infinite; }
-.mail { max-width: 640px; margin: 0 auto; border-radius: 18px; overflow: hidden; background: #f6f3ff; box-shadow: 0 14px 34px #00000070; }
-.mail-bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; background: #d9d0f3; color: #2a1f5c; font-size: 13px; font-weight: 900; }
+.mail { max-width: 40rem; margin: 0 auto; border-radius: 18px; overflow: hidden; background: #f6f3ff; box-shadow: 0 14px 34px #00000070; }
+.mail-bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; background: #d9d0f3; color: #2a1f5c; font-size: 0.875rem; font-weight: 900; }
 .mail-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f7a; }
 .mail-bar i:nth-child(2) { background: #f5b52e; }
 .mail-bar i:nth-child(3) { background: #2fbf7f; }
 .mail-bar span { margin-left: 8px; }
-.mail-part { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; padding: 13px 18px; border: 0; border-top: 1px solid #ddd5f2; background: transparent; color: #241a4d; font: inherit; font-size: 15px; line-height: 1.5; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
-.mail-part small { grid-column: 1 / -1; color: #62588a; font-size: 11px; font-weight: 800; }
+.mail-part { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; padding: 13px 18px; border: 0; border-top: 1px solid #ddd5f2; background: transparent; color: #241a4d; font: inherit; font-size: 1rem; line-height: 1.5; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.mail-part small { grid-column: 1 / -1; color: #62588a; font-size: 0.8125rem; font-weight: 800; }
 .mail-part.subject span { font-weight: 900; }
 .mail-part.link span { color: #1d4ed8; text-decoration: underline; }
 .mail-part:hover:enabled { background: #e9e2ff; }
 .mail-part.marked { background: #ffdbe2; box-shadow: inset 5px 0 #d6264f; }
 .mail-part:disabled { cursor: default; }
-.mail-part em { grid-column: 1 / -1; margin-top: 4px; color: #9f1239; font-size: 13px; font-style: normal; font-weight: 800; }
+.mail-part em { grid-column: 1 / -1; margin-top: 4px; color: #9f1239; font-size: 0.875rem; font-style: normal; font-weight: 800; }
 
 /* Password Tower */
 .scene-tower { background: radial-gradient(circle at 22% 18%, #ffd1662e, transparent 34%), linear-gradient(#1d1240, #4a2c4f); }
@@ -75,7 +75,7 @@
 .tower { position: relative; height: 400px; }
 .tower-treasure { position: absolute; left: 50%; top: 4px; width: 76px; margin-left: -38px; animation: person-hop 3s ease-in-out infinite; }
 .tower-blocks { position: absolute; left: 50px; right: 50px; bottom: 26px; }
-.tower-block { display: grid; place-items: center; width: 100%; height: 70px; margin-top: 4px; border: 3px solid #f0b94b; border-radius: 10px; background: linear-gradient(#9a5b1c, #7a4413); color: white; font: 900 18px 'Nunito', sans-serif; }
+.tower-block { display: grid; place-items: center; width: 100%; height: 70px; margin-top: 4px; border: 3px solid #f0b94b; border-radius: 10px; background: linear-gradient(#9a5b1c, #7a4413); color: white; font: 900 1.125rem 'Nunito', sans-serif; }
 button.tower-block { cursor: pointer; animation: block-drop .3s ease-out; }
 .tower-block.empty { border: 3px dashed #8d7bbd; background: #ffffff0f; color: var(--muted); }
 .tower.solved .tower-block { border-color: var(--glow); background: linear-gradient(#0f7a5a, #0a5441); box-shadow: 0 0 18px #45e6a866; }
@@ -85,35 +85,35 @@ button.tower-block { cursor: pointer; animation: block-drop .3s ease-out; }
 .tower-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; border-radius: 12px; background: #2f6b4f; }
 .owner { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding: 14px 18px; border: 2px solid var(--gold); border-radius: 18px; background: var(--surface); }
 .owner img { width: 74px; }
-.owner ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.owner ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.9375rem; line-height: 1.6; }
 .block-pile { display: flex; flex-wrap: wrap; gap: 10px; }
-.block-pile button { padding: 12px 18px; border: 2px solid #f0b94b; border-radius: 12px; background: #4a3016; color: white; font: 800 16px 'Nunito', sans-serif; cursor: pointer; }
+.block-pile button { padding: 12px 18px; border: 2px solid #f0b94b; border-radius: 12px; background: #4a3016; color: white; font: 800 1rem 'Nunito', sans-serif; cursor: pointer; }
 .block-pile button:hover:enabled { background: #6b4720; }
 .block-pile button.used { border-color: var(--glow); background: #14443c; }
 .block-pile button:disabled { cursor: not-allowed; }
 .block-pile button:disabled:not(.used) { opacity: .5; }
-.tower-password { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
-.tower-password code { color: var(--green-text); font-size: 16px; overflow-wrap: anywhere; }
+.tower-password { margin: 16px 0 0; color: var(--muted); font-size: 0.9375rem; }
+.tower-password code { color: var(--green-text); font-size: 1rem; overflow-wrap: anywhere; }
 
 /* Kind Village and Role Detective */
 .scene-kind { background: radial-gradient(circle at 80% 8%, #ff8fc73d, transparent 36%), linear-gradient(#2a1650, #5a2259); }
 .village { display: flex; justify-content: space-between; margin-bottom: 14px; padding: 8px 14px 0; border-bottom: 10px solid #2f6b4f; border-radius: 0 0 14px 14px; }
-.village img { width: 11%; max-width: 72px; filter: grayscale(1) brightness(.4); transition: filter .8s; }
+.village img { width: 11%; max-width: 4.5rem; filter: grayscale(1) brightness(.4); transition: filter .8s; }
 .village img.lit { filter: drop-shadow(0 0 12px #ffd166); }
 .scene-roles { background: radial-gradient(circle at 50% 0, #ffd16626, transparent 45%), linear-gradient(#17122f, #3a2238); }
 .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .person { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 10px 16px 18px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
 .person.suspect { border: 2px solid #8a6a3c; background: #241a35; }
-.person legend { padding: 4px 14px; border-radius: 20px; background: var(--accent); color: white; font-weight: 900; font-size: 14px; }
+.person legend { padding: 4px 14px; border-radius: 20px; background: var(--accent); color: white; font-weight: 900; font-size: 0.9375rem; }
 .person.suspect legend { background: #8a3b12; }
 .person-face { position: relative; align-self: center; }
 .person-face > img { width: 92px; height: 92px; }
 .person-face .person-stamp { position: absolute; right: -20px; bottom: -2px; width: 46px; height: 46px; animation: block-drop .25s ease-out; }
-.person blockquote { flex: 1; margin: 10px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); font-size: 15px; line-height: 1.5; }
+.person blockquote { flex: 1; margin: 10px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); font-size: 1rem; line-height: 1.5; }
 .person-labels { display: grid; gap: 7px; }
 .person-labels label { position: relative; cursor: pointer; }
 .person-labels input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.person-labels span { display: flex; align-items: center; gap: 9px; padding: 7px 11px; border: 2px solid var(--border); border-radius: 12px; font-size: 14px; font-weight: 800; }
+.person-labels span { display: flex; align-items: center; gap: 9px; padding: 7px 11px; border: 2px solid var(--border); border-radius: 12px; font-size: 0.9375rem; font-weight: 800; }
 .person-labels span img { width: 24px; height: 24px; }
 .person-labels input:enabled:hover + span { border-color: var(--accent-text); }
 .person-labels input:checked + span { border-color: var(--glow); background: var(--green-soft); }
@@ -122,11 +122,11 @@ button.tower-block { cursor: pointer; animation: block-drop .3s ease-out; }
 /* Fact River */
 .scene-river { background: linear-gradient(#12284f, #14443c); }
 .river { border-radius: 20px; overflow: hidden; background: repeating-linear-gradient(170deg, #1479a0 0 22px, #126d92 22px 44px); }
-.river-bank { display: flex; align-items: center; justify-content: center; min-height: 48px; background: #2f7a52; color: white; font-weight: 800; font-size: 14px; }
+.river-bank { display: flex; align-items: center; justify-content: center; min-height: 48px; background: #2f7a52; color: white; font-weight: 800; font-size: 0.9375rem; }
 .river-bank.near { min-height: 92px; }
 .river-bank img { width: 78px; animation: person-hop 2s ease-in-out infinite; }
 .stones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 44px 22px 34px; }
-.stone { position: relative; min-height: 118px; padding: 16px 14px; border: 0; border-radius: 48% 52% 46% 54% / 40% 42% 58% 60%; background: linear-gradient(#736d8f, #57516f); box-shadow: 0 9px 0 #413c5a, 0 16px 20px #00000055; color: white; font: 800 16px/1.4 'Nunito', sans-serif; text-shadow: 0 1px 3px #000000a0; overflow-wrap: anywhere; cursor: pointer; transition: transform .25s, opacity .5s; }
+.stone { position: relative; min-height: 118px; padding: 16px 14px; border: 0; border-radius: 48% 52% 46% 54% / 40% 42% 58% 60%; background: linear-gradient(#736d8f, #57516f); box-shadow: 0 9px 0 #413c5a, 0 16px 20px #00000055; color: white; font: 800 1rem/1.4 'Nunito', sans-serif; text-shadow: 0 1px 3px #000000a0; overflow-wrap: anywhere; cursor: pointer; transition: transform .25s, opacity .5s; }
 .stone:hover:enabled { transform: translateY(-4px); }
 .stone.chosen { background: linear-gradient(#7c5ad6, #5631ae); }
 .stone.sunk { transform: translateY(24px) scale(.9); opacity: .4; box-shadow: none; cursor: not-allowed; }

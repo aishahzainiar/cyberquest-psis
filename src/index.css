@@ -26,6 +26,8 @@
 
   --display: 'Russo One', 'Nunito', sans-serif;
 
+  --sidebar: 15.625rem;   /* width of the side menu */
+
   color-scheme: dark;
   font-family: 'Nunito', sans-serif;
   color: var(--text);
@@ -38,7 +40,10 @@
   box-sizing: border-box;
 }
 
+/* Every text size is in rem, so this one size sets them all. It grows with the
+   window: 16px up to a small laptop, 18px on a full HD screen, 21px at most. */
 html {
+  font-size: clamp(100%, 70% + .375vw, 131%);
   width: 100%;
   min-width: 320px;
   scroll-behavior: smooth;
