@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { fetchRewards } from './lib/rewards'
 import XpProgress from './XpProgress'
+import { dateLocale } from './lang'
 import './App.css'
 import './Student.css'
 
 const formatDate = (value) =>
-  new Date(value).toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' })
+  new Date(value).toLocaleDateString(dateLocale('en-MY'), { day: 'numeric', month: 'short', year: 'numeric' })
 
 export default function Achievements() {
   const { profile } = useOutletContext()

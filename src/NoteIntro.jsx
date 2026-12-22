@@ -18,7 +18,7 @@ export default function NoteIntro({ note, part, parts, color, topicNumber }) {
             <strong>What you will explore</strong>
             <ul>
               {cards.map((card, index) => (
-                <li key={index}><img src={pictureUrl(cardPicture(card.title))} alt="" />{card.title.replace(/^\d+\.\s*/, '')}</li>
+                <li key={index} translate="no"><img src={pictureUrl(cardPicture(card.title))} alt="" />{card.title.replace(/^\d+\.\s*/, '')}</li>
               ))}
             </ul>
           </>

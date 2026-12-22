@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import { supabase } from './lib/supabase'
+import LanguageSwitch from './LanguageSwitch'
 import './Login.css'
 
 export default function Login() {
@@ -62,6 +63,7 @@ export default function Login() {
 
   return (
     <div className="login-page">
+      <LanguageSwitch />
       <Link to="/" className="login-back">
         ← Back to Home
       </Link>

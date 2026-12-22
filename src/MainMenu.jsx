@@ -5,6 +5,7 @@ import Avatar from './Avatar'
 import JumpTo from './JumpTo'
 import SideMenu from './SideMenu'
 import { CHAPTERS, subtopicPath } from './syllabus'
+import { t } from './lang'
 import './AdminDashboard.css'
 import './Syllabus.css'
 
@@ -103,7 +104,7 @@ export default function MainMenu() {
       await logout()
       navigate('/login', { replace: true })
     } catch (error) {
-      alert(error.message)
+      alert(t(error.message))
     }
   }
 

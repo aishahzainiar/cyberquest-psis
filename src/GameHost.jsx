@@ -10,6 +10,7 @@ import './App.css'
 import './ManageClasses.css'
 import './Games.css'
 import './ClassGames.css'
+import { ask } from './lang'
 
 // The host's screen, made for the projector: lobby, live scores, then the results.
 export default function GameHost() {
@@ -87,7 +88,7 @@ function Host({ roomId }) {
             {players.length > 10 && <p className="room-more">and {players.length - 10} more players</p>}
             <div className="game-actions">
               <span>{players.length} student{players.length === 1 ? '' : 's'} {state.homework ? `started, ${state.waiting.length} not yet` : 'playing'}</span>
-              <button className="primary-btn" disabled={busy} onClick={() => { if (window.confirm(state.homework ? 'Close this homework for everybody now?' : 'End the game for everybody now?')) run('end') }}>{state.homework ? 'Close the Homework' : 'End the Game'} 🏁</button>
+              <button className="primary-btn" disabled={busy} onClick={() => { if (ask(state.homework ? 'Close this homework for everybody now?' : 'End the game for everybody now?')) run('end') }}>{state.homework ? 'Close the Homework' : 'End the Game'} 🏁</button>
             </div>
           </>
         )}

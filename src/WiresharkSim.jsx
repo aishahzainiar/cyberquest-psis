@@ -1,3 +1,5 @@
+/** @jsxImportSource react */
+// This tool stays in English, like the real one.
 import { useMemo, useState } from 'react'
 import { buildCapture, compileFilter, conversations, endpoints, protocolCounts } from './lib/capture'
 import { hexRows } from './lib/evidence'

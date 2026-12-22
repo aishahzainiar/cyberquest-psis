@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase'
 import { setClassLinks } from './lib/classLinks'
 import ClassCheckboxes from './ClassCheckboxes'
 import './ManageClasses.css'
+import { ask } from './lang'
 
 const EMPTY_FORM = { id: '', isNew: true, full_name: '', user_id_number: '', class_ids: [] }
 
@@ -140,7 +141,7 @@ export default function ManageLecturers() {
   }
 
   function handleRemove(item) {
-    if (!window.confirm(
+    if (!ask(
       `Remove lecturer access for "${item.full_name}"? Their classes will be unassigned and the account becomes a student account.`
     )) return
     run(async () => {

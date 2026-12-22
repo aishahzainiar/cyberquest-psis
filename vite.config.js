@@ -3,5 +3,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  // Every text on a page goes through src/lang, which has the Malay translation.
+  plugins: [react({ jsxImportSource: '/src/lang' })],
 })

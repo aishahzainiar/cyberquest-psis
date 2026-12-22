@@ -1,3 +1,5 @@
+/** @jsxImportSource react */
+// This tool stays in English, like the real one.
 import { useState } from 'react'
 import { fileBytes, formatSize, listFolder, mimeOf, nameOf, sizeOf, textOf } from './lib/evidence'
 import { HexView } from './WiresharkSim'

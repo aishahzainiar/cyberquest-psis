@@ -7,6 +7,7 @@ import { RULES, tidyAnswer } from './lib/gameRules'
 import { ALL_SUBTOPICS, chapterOf } from './syllabus'
 import { PEOPLE } from './summitPeople'
 import ValueEditor, { PicturePicker, TextField } from './ValueEditor'
+import { ask } from './lang'
 
 function Choose({ label, value, onChange, options }) {
   return (
@@ -392,7 +393,7 @@ export default function ContentForm({ kind, row, rows = [], parent, onSaved, onC
       {error && <div className="class-message error" role="alert">{error}</div>}
       <div className="class-actions">
         <button className="class-btn primary" disabled={saving}>{saving ? 'Saving...' : 'Save'}</button>
-        <button type="button" className="class-btn" disabled={saving} onClick={() => { if (!changed || window.confirm('Close without saving your changes?')) onCancel() }}>Cancel</button>
+        <button type="button" className="class-btn" disabled={saving} onClick={() => { if (!changed || ask('Close without saving your changes?')) onCancel() }}>Cancel</button>
       </div>
     </form>
   )

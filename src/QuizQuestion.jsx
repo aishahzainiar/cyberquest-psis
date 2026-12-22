@@ -1,4 +1,7 @@
+/** @jsxImportSource react */
+// Questions and answers must stay in the same language, so only t() translates here.
 import { useId } from 'react'
+import { t } from './lang'
 
 function Choices({ options, value, onChange }) {
   const name = useId()
@@ -22,7 +25,7 @@ function RowPicker({ rows, options, value, onChange }) {
         <label key={row.id}>
           <span>{row.text}</span>
           <select value={value[row.id] ?? ''} onChange={(e) => onChange({ ...value, [row.id]: e.target.value })}>
-            <option value="" disabled>Choose...</option>
+            <option value="" disabled>{t('Choose...')}</option>
             {options.map((option) => <option key={option.id} value={option.id}>{option.text}</option>)}
           </select>
         </label>
@@ -45,8 +48,8 @@ function Sorter({ items, order, onChange }) {
         return (
           <li key={id}>
             <span>{index + 1}. {text}</span>
-            <button type="button" aria-label={`Move up: ${text}`} disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
-            <button type="button" aria-label={`Move down: ${text}`} disabled={index === order.length - 1} onClick={() => move(index, 1)}>↓</button>
+            <button type="button" aria-label={t(`Move up: ${text}`)} disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
+            <button type="button" aria-label={t(`Move down: ${text}`)} disabled={index === order.length - 1} onClick={() => move(index, 1)}>↓</button>
           </li>
         )
       })}
@@ -68,7 +71,7 @@ export default function QuizQuestion({ question, answer, onAnswer }) {
     <>
       {data.scenario && <p className="quiz-scenario">{data.scenario}</p>}
       <h2>{question.question_text}</h2>
-      {HINTS[type] && <p className="student-status">{HINTS[type]}</p>}
+      {HINTS[type] && <p className="student-status">{t(HINTS[type])}</p>}
 
       {(type === 'mcq' || type === 'scenario_mcq') && (
         <Choices
@@ -79,7 +82,7 @@ export default function QuizQuestion({ question, answer, onAnswer }) {
       )}
       {type === 'true_false' && (
         <Choices
-          options={[{ value: true, text: 'True' }, { value: false, text: 'False' }]}
+          options={[{ value: true, text: t('True') }, { value: false, text: t('False') }]}
           value={answer?.value}
           onChange={(value) => onAnswer({ value })}
         />
@@ -87,7 +90,7 @@ export default function QuizQuestion({ question, answer, onAnswer }) {
       {type === 'fill_blank' && (
         <input
           className="quiz-blank"
-          aria-label="Your answer"
+          aria-label={t('Your answer')}
           autoComplete="off"
           maxLength={100}
           value={answer?.text ?? ''}

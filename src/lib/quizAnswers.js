@@ -1,3 +1,5 @@
+import { t } from '../lang'
+
 export function isAnswered({ question_type: type, question_data: data }, answer) {
   if (!answer) return false
   if (type === 'fill_blank') return answer.text.trim() !== ''
@@ -10,12 +12,12 @@ const textOf = (list, id) => list.find((item) => item.id === id)?.text ?? '–'
 
 // Turns a student's answer, or the correct answer, into lines of text.
 export function describeAnswer({ question_type: type, question_data: data }, answer) {
-  if (!answer) return ['No answer']
+  if (!answer) return [t('No answer')]
   switch (type) {
     case 'true_false':
-      return [answer.value ? 'True' : 'False']
+      return [t(answer.value ? 'True' : 'False')]
     case 'fill_blank':
-      return [answer.accepted ? answer.accepted[0] : answer.text.trim() || 'No answer']
+      return [answer.accepted ? answer.accepted[0] : answer.text.trim() || t('No answer')]
     case 'matching':
       return data.left.map((item) => `${item.text} → ${textOf(data.right, answer.pairs[item.id])}`)
     case 'drag_drop':

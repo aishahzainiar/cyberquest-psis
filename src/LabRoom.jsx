@@ -4,6 +4,7 @@ import { pictureUrl } from './noteArt'
 import './Student.css'
 import './FlipNotes.css'
 import './Labs.css'
+import { ask } from './lang'
 
 function CurrentTask({ task, workState, onCheck, onSolved, onError }) {
   const [text, setText] = useState('')
@@ -72,7 +73,7 @@ export default function LabRoom({ eyebrow, lab, tasks, solved, Workspace, onChec
   const doneCount = tasks.filter((task) => solved[task.task_number]).length
 
   function reset() {
-    if (!window.confirm(answers ? 'Start with a fresh workspace?' : 'Start with a fresh workspace? Your solved tasks are kept.')) return
+    if (!ask(answers ? 'Start with a fresh workspace?' : 'Start with a fresh workspace? Your solved tasks are kept.')) return
     setWorkState({})
     setRound(round + 1)
   }

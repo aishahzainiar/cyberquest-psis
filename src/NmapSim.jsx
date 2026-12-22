@@ -1,3 +1,5 @@
+/** @jsxImportSource react */
+// This tool stays in English, like the real one.
 import { Terminal } from './LabWorkspaces'
 import { createNmap } from './lib/nmap'
 

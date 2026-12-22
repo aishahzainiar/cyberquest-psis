@@ -65,7 +65,7 @@ export default function PracticeQuestion({ question, number = 0, isLast, onSend,
                 {result.answer && (
                   <details className="practice-reveal">
                     <summary>Show the answer</summary>
-                    <ul>{readAnswer(question, result.answer).map((text) => <li key={text}>{text}</li>)}</ul>
+                    <ul>{readAnswer(question, result.answer).map((text) => <li key={text} translate="no">{text}</li>)}</ul>
                   </details>
                 )}
               </div>

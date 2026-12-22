@@ -1,3 +1,5 @@
+/** @jsxImportSource react */
+// This tool stays in English, like the real one.
 import { useState } from 'react'
 import { formatSize, listFolder, nameOf, textOf } from './lib/evidence'
 import { useWork } from './lib/useWork'

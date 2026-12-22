@@ -10,6 +10,7 @@ import RewardNotice from './RewardNotice'
 import { StepGate } from './TopicSteps'
 import './App.css'
 import './Student.css'
+import { ask } from './lang'
 
 // Answers are kept on this device until the quiz is submitted, so a page
 // refresh does not lose them.
@@ -55,11 +56,11 @@ function Results({ topic, attemptId, answers, result, onRetry }) {
             {question.question_data.scenario && <p className="quiz-scenario">{question.question_data.scenario}</p>}
             <h3>{index + 1}. {question.question_text}</h3>
             <p>Your answer:</p>
-            <ul>{describeAnswer(question, answers[question.id]).map((line) => <li key={line}>{line}</li>)}</ul>
+            <ul>{describeAnswer(question, answers[question.id]).map((line) => <li key={line} translate="no">{line}</li>)}</ul>
             {!marked.is_correct && (
               <>
                 <p>Correct answer:</p>
-                <ul>{describeAnswer(question, marked.correct_answer).map((line) => <li key={line}>{line}</li>)}</ul>
+                <ul>{describeAnswer(question, marked.correct_answer).map((line) => <li key={line} translate="no">{line}</li>)}</ul>
               </>
             )}
             {marked.explanation && <p className="quiz-explanation">💡 {marked.explanation}</p>}
@@ -130,7 +131,7 @@ function Quiz({ topicNumber }) {
     const question = missing > 0
       ? `You have ${missing} unanswered question${missing === 1 ? '' : 's'}. Submit anyway?`
       : 'Submit your answers?'
-    if (!window.confirm(question)) return
+    if (!ask(question)) return
 
     setBusy(true)
     setError('')

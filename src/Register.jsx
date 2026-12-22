@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import LanguageSwitch from './LanguageSwitch'
 import './Login.css'
 
 const EMPTY_FORM = { fullName: '', idNumber: '', email: '', password: '', confirm: '' }
@@ -56,6 +57,7 @@ export default function Register() {
 
   return (
     <div className="login-page">
+      <LanguageSwitch />
       <Link to="/" className="login-back">← Back to Home</Link>
 
       <div className="login-card">

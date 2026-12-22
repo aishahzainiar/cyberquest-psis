@@ -4,6 +4,7 @@ import { supabase } from './lib/supabase'
 import { contentError, fetchItems, KINDS } from './lib/content'
 import ContentForm from './ContentForm'
 import ContentItem from './ContentItem'
+import { ask } from './lang'
 
 // All items of one kind, with a search, filters and a form for a new one.
 export default function ContentList({ kind, parent, find = '', onChanged }) {
@@ -82,7 +83,7 @@ export default function ContentList({ kind, parent, find = '', onChanged }) {
         {info.verify && (
           <button
             className="class-btn" disabled={busy || todo.length === 0}
-            onClick={() => window.confirm(`Mark ${todo.length} item${todo.length === 1 ? '' : 's'} as verified? Do this only after you have checked them.`) && run('content_verify', { p_ids: todo, p_verified: true }, `${todo.length} verified.`)}
+            onClick={() => ask(`Mark ${todo.length} item${todo.length === 1 ? '' : 's'} as verified? Do this only after you have checked them.`) && run('content_verify', { p_ids: todo, p_verified: true }, `${todo.length} verified.`)}
           >
             ✓ Verify All Shown ({todo.length})
           </button>

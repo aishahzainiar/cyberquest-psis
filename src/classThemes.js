@@ -1,3 +1,5 @@
+import { dateLocale } from './lang'
+
 // The themes of the Game Maker. The points and prizes are in supabase/class_games.sql.
 // picks: what a student chooses from after a right answer. A race has none: points come at once.
 export const THEMES = [
@@ -44,7 +46,7 @@ const CATCHES = {
 }
 
 // Such as "Tue 29 Dec, 23:59".
-export const dueText = (due) => new Date(due).toLocaleString('en-GB', {
+export const dueText = (due) => new Date(due).toLocaleString(dateLocale('en-GB'), {
   weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
 })
 

@@ -1,6 +1,7 @@
 
 import './App.css'
 import './Home.css'
+import { useLanguage } from './lang'
 import { useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
@@ -220,6 +221,7 @@ function HomePage() {
 
 function App() {
   const { pathname } = useLocation()
+  useLanguage() // shows every page again in the other language
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />

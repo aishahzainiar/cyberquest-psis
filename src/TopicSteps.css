@@ -28,3 +28,9 @@
 .step-gate h1 { margin: 0 0 12px; font-family: var(--display); font-size: 1.5rem; }
 .step-gate p { margin: 0 0 20px; line-height: 1.6; }
 .step-gate .primary-btn { display: inline-block; }
+
+/* Malay words are longer, so in the narrow cards the state goes under the text. */
+.journey-grid .topic-steps:lang(ms) { grid-template-columns: minmax(0, 1fr); }
+.journey-grid .topic-steps:lang(ms) li > * { flex-wrap: wrap; row-gap: 2px; }
+.journey-grid .topic-steps:lang(ms) .step-text { flex: 1 1 calc(100% - 40px); }
+.journey-grid .topic-steps:lang(ms) .step-state { margin-left: 33px; }

@@ -1,5 +1,8 @@
+/** @jsxImportSource react */
+// Questions and answers must stay in the same language, so only t() translates here.
 import { useState } from 'react'
 import { useDrag } from './lib/useDrag'
+import { t } from './lang'
 
 // The boards of the Quiz Games. onChange gets the answer as a list of texts, or null
 // while it is not complete. marks says which parts of the last answer were right.
@@ -8,7 +11,7 @@ const markClass = (mark) => (mark === undefined ? '' : mark ? 'right' : 'wrong')
 
 function ChoiceBoard({ question, onChange, marks, answer, disabled }) {
   const [tried, setTried] = useState([])
-  const options = question.style === 'truefalse' ? [['true', '👍 True'], ['false', '👎 False']] : question.chips.map((text) => [text, text])
+  const options = question.style === 'truefalse' ? [['true', t('👍 True')], ['false', t('👎 False')]] : question.chips.map((text) => [text, text])
   const last = marks && answer?.[0]
   const wrong = last && !marks[0] && !tried.includes(last) ? [...tried, last] : tried
   return (
@@ -34,7 +37,7 @@ function PickBoard({ question, onChange, marks, answer, disabled }) {
   }
   return (
     <>
-      <p className="practice-count">{picked.length} of {question.count} chosen</p>
+      <p className="practice-count">{t(`${picked.length} of ${question.count} chosen`)}</p>
       <div className="practice-options pick">
         {question.chips.map((text) => (
           <button
@@ -58,9 +61,9 @@ function ScrambleBoard({ question, onChange, marks, disabled }) {
   }
   return (
     <>
-      <div className={`practice-word ${marks ? markClass(marks[0]) : ''}`} aria-label="Your word">
+      <div className={`practice-word ${marks ? markClass(marks[0]) : ''}`} aria-label={t('Your word')}>
         {question.chips.map((_, i) => (
-          <button type="button" key={i} disabled={disabled || used[i] === undefined} aria-label={used[i] === undefined ? `Letter ${i + 1}: empty` : `Take back ${question.chips[used[i]]}`} onClick={() => change(used.filter((_, k) => k !== i))}>
+          <button type="button" key={i} disabled={disabled || used[i] === undefined} aria-label={used[i] === undefined ? t(`Letter ${i + 1}: empty`) : t(`Take back ${question.chips[used[i]]}`)} onClick={() => change(used.filter((_, k) => k !== i))}>
             {question.chips[used[i]] ?? ''}
           </button>
         ))}
@@ -126,7 +129,7 @@ function CardBoard({ question, onChange, marks, disabled }) {
 
   const slot = (place, name) => (cardIn(place) >= 0
     ? <span className="practice-slot full" data-drop={place}>{card(cardIn(place))}</span>
-    : <button type="button" className="practice-slot" data-drop={place} disabled={disabled} aria-label={`Put the card here: ${name}`} onClick={() => chosen !== null && put(chosen, place)} />)
+    : <button type="button" className="practice-slot" data-drop={place} disabled={disabled} aria-label={t(`Put the card here: ${name}`)} onClick={() => chosen !== null && put(chosen, place)} />)
 
   return (
     <div className={`practice-cards ${chosen !== null || dragging !== undefined ? 'carrying' : ''}`}>
@@ -149,7 +152,7 @@ function CardBoard({ question, onChange, marks, disabled }) {
         <div className="practice-boxes">
           {slots.map((name, i) => (
             <section key={name} data-drop={i}>
-              <button type="button" disabled={disabled} aria-label={`Put the card in ${name}`} onClick={() => chosen !== null && put(chosen, i)}>{name}</button>
+              <button type="button" disabled={disabled} aria-label={t(`Put the card in ${name}`)} onClick={() => chosen !== null && put(chosen, i)}>{name}</button>
               {chips.map((_, id) => (places[id] === i ? card(id) : null))}
             </section>
           ))}
@@ -157,7 +160,7 @@ function CardBoard({ question, onChange, marks, disabled }) {
       )}
       <div className="practice-tray" data-drop="tray">
         {chips.map((_, id) => (places[id] === null ? card(id) : null))}
-        {places.every((place) => place !== null) && <small>All cards are placed.</small>}
+        {places.every((place) => place !== null) && <small>{t('All cards are placed.')}</small>}
       </div>
     </div>
   )
@@ -219,7 +222,7 @@ function SearchBoard({ question, onChange, marks, disabled }) {
           return (
             <button
               type="button" key={`${r}-${c}`} data-drop={`${r}-${c}`} disabled={disabled} {...events}
-              aria-label={`${letter}, row ${r + 1}, column ${c + 1}`}
+              aria-label={t(`${letter}, row ${r + 1}, column ${c + 1}`)}
               className={`${first?.[0] === r && first?.[1] === c ? 'first' : ''} ${clue >= 0 ? `found ${marks ? markClass(marks[clue]) : ''}` : ''} ${style ? 'first' : ''}`}
             >
               {letter}

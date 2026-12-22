@@ -1,3 +1,5 @@
+import { t } from '../lang'
+
 // The nine question styles of the Quiz Games. See supabase/quiz_games.sql.
 export const STYLES = {
   choice: { name: 'Pick the Answer', icon: '🎯', help: 'Choose the right answer.' },
@@ -82,6 +84,6 @@ export function readAnswer(question, answer) {
   if (question.style === 'match' || question.style === 'search') return answer.map((part, i) => `${question.slots[i]} → ${part}`)
   if (question.style === 'sort') return question.slots.map((slot) => `${slot}: ${answer.filter((part) => part.startsWith(`${slot}>`)).map((part) => part.slice(slot.length + 1)).join(', ')}`)
   if (question.style === 'order') return answer.map((part, i) => `${i + 1}. ${part}`)
-  if (question.style === 'truefalse') return [answer[0] === 'true' ? 'True' : 'False']
+  if (question.style === 'truefalse') return [t(answer[0] === 'true' ? 'True' : 'False')]
   return [answer.join(', ')]
 }

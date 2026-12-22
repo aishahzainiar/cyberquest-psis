@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import LanguageSwitch from './LanguageSwitch'
 import './SideMenu.css'
 
 function Brand({ name }) {
@@ -32,6 +33,7 @@ export default function SideMenu({ name, bottom, children }) {
     <>
       <div className="side-topbar">
         <Brand name={name} />
+        <LanguageSwitch />
         <button type="button" aria-expanded={open} aria-controls="side-menu" onClick={() => setOpen(!open)}>{open ? '✕ Close' : '☰ Menu'}</button>
       </div>
       {open && <div className="side-shade" onClick={() => setOpen(false)}></div>}

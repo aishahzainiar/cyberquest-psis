@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import './ManageClasses.css'
+import { ask } from './lang'
 
 const EMPTY_FORM = { id: null, class_name: '', description: '', is_active: true }
 
@@ -124,7 +125,7 @@ export default function ManageClasses() {
           `"${item.class_name}" cannot be deleted because it still has ${linked.join(', ')}. Edit the class and set it to inactive instead.`
         )
       }
-      if (!window.confirm(`Delete class "${item.class_name}"? This cannot be undone.`)) return null
+      if (!ask(`Delete class "${item.class_name}"? This cannot be undone.`)) return null
 
       const { error: deleteError } = await supabase
         .from('classes')

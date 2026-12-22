@@ -8,6 +8,7 @@ import './App.css'
 import './Student.css'
 import './ManageClasses.css'
 import './ClassGames.css'
+import { ask } from './lang'
 
 // An admin may read the games of every lecturer, so this asks only for their own.
 async function fetchGames(ownerId) {
@@ -46,7 +47,7 @@ export default function GameMaker() {
   }
 
   async function removeGame(game) {
-    if (!window.confirm(`Delete "${game.title}"? Its past results stay.`)) return
+    if (!ask(`Delete "${game.title}"? Its past results stay.`)) return
     setBusy(true)
     setError('')
     const { error: deleteError } = await supabase.from('class_games').delete().eq('id', game.id)

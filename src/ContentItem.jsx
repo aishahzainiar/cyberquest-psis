@@ -4,12 +4,13 @@ import { supabase } from './lib/supabase'
 import { contentError, fetchItems, KINDS } from './lib/content'
 import ContentForm from './ContentForm'
 import ContentPreview from './ContentPreview'
+import { ask, t } from './lang'
 
 function askToDelete(name, title, used) {
-  if (!window.confirm(`Delete this ${name.toLowerCase()} for good?\n\n"${title}"`)) return false
+  if (!ask(`Delete this ${name.toLowerCase()} for good?\n\n"${title}"`)) return false
   if (used === 0) return true
   const students = `${used} student${used === 1 ? ' has' : 's have'}`
-  return window.prompt(`${students} already worked on this. Their answers and scores for it will be deleted too. XP that they earned stays.\n\nTo keep their work, press Cancel and use Hide.\n\nType DELETE to go on.`)?.trim().toUpperCase() === 'DELETE'
+  return window.prompt(t(`${students} already worked on this. Their answers and scores for it will be deleted too. XP that they earned stays.\n\nTo keep their work, press Cancel and use Hide.\n\nType DELETE to go on.`))?.trim().toUpperCase() === 'DELETE'
 }
 
 // One item with its buttons. alone: the page is about this item, so there is no Open button.

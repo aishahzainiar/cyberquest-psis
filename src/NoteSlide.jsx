@@ -9,11 +9,11 @@ function FlipCard({ title, body, flipped, onFlip }) {
       <span className="flip-inner">
         <span className="flip-face flip-front" aria-hidden={flipped}>
           <img src={picture} alt="" />
-          <strong>{title}</strong>
+          <strong translate="no">{title}</strong>
           <small>👆 Tap to flip</small>
         </span>
         <span className="flip-face flip-back" aria-hidden={!flipped}>
-          <strong><img src={picture} alt="" />{title}</strong>
+          <strong translate="no"><img src={picture} alt="" />{title}</strong>
           <span>{body}</span>
         </span>
       </span>
