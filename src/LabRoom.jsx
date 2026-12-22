@@ -115,7 +115,7 @@ export default function LabRoom({ eyebrow, lab, tasks, solved, Workspace, onChec
                   <p>{task.instruction}</p>
                   <details className="lab-key">
                     <summary>Show answer</summary>
-                    <p><strong>{key?.answer.text ? key.answer.text[0] : Object.entries(key?.answer.state ?? {}).map(([name, value]) => `${name === 'shown' ? 'Displayed packets' : name} = ${value.replaceAll(',', ', ')}`).join(' · ')}</strong></p>
+                    <p><strong translate={key?.answer.text ? 'no' : undefined}>{key?.answer.text ? key.answer.text[0] : Object.entries(key?.answer.state ?? {}).map(([name, value]) => `${name === 'shown' ? 'Displayed packets' : name} = ${value.replaceAll(',', ', ')}`).join(' · ')}</strong></p>
                     <p>{key?.why}</p>
                     <p>💡 {task.hint}</p>
                   </details>
@@ -127,7 +127,7 @@ export default function LabRoom({ eyebrow, lab, tasks, solved, Workspace, onChec
               return (
                 <li key={task.task_number} className={`lab-task ${answer ? 'solved' : 'later'}`}>
                   <h2><span>{answer ? '✓' : task.task_number}</span>{task.title}</h2>
-                  {answer && <p>{answer.given && <strong>{answer.given}. </strong>}{answer.feedback}</p>}
+                  {answer && <p>{answer.given && <strong translate="no">{answer.given}. </strong>}{answer.feedback}</p>}
                 </li>
               )
             })}

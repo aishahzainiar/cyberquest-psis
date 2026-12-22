@@ -65,6 +65,9 @@
 .value-entry-top > button:first-child { flex: 1; min-width: 0; padding: 6px; border: 0; background: none; color: var(--text); font: inherit; font-size: 0.875rem; font-weight: 700; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .value-entry-body { padding: 8px 14px 4px; border-top: 1px solid var(--border); }
 .value-world { margin-top: 14px; }
+.malay-form > p { margin-top: 0; }
+.malay-form label { margin-bottom: 14px; }
+.malay-form label > span { display: block; margin-bottom: 6px; line-height: 1.5; white-space: pre-line; }
 .content-form > .class-actions { margin-top: 18px; }
 .picture-picker { margin-bottom: 14px; }
 .picture-picker > button { display: inline-flex; align-items: center; gap: 9px; }

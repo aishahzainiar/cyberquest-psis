@@ -205,7 +205,7 @@ function TaskPreview({ row }) {
       <h3>{row.title}</h3>
       <p>{row.instruction}</p>
       <p>💡 {row.hint}</p>
-      <p><strong>✅ {answer.text ? answer.text.join(' / ') : Object.entries(answer.state).map(([key, value]) => `${key} = ${value}`).join(' · ')}</strong></p>
+      <p><strong translate={answer.text ? 'no' : undefined}>✅ {answer.text ? answer.text.join(' / ') : Object.entries(answer.state).map(([key, value]) => `${key} = ${value}`).join(' · ')}</strong></p>
       <p>{row.why}</p>
     </section>
   )

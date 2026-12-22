@@ -4,7 +4,7 @@ import { supabase } from './lib/supabase'
 import { contentError, fetchItems, KINDS } from './lib/content'
 import ContentForm from './ContentForm'
 import ContentItem from './ContentItem'
-import { ask } from './lang'
+import { ask, t } from './lang'
 
 // All items of one kind, with a search, filters and a form for a new one.
 export default function ContentList({ kind, parent, find = '', onChanged }) {
@@ -48,7 +48,7 @@ export default function ContentList({ kind, parent, find = '', onChanged }) {
   const rows = data.items
   const words = search.toLowerCase().split(/\s+/).filter(Boolean)
   const shown = rows.map((row, index) => ({ row, index })).filter(({ row, index }) => {
-    const text = `${info.title(row)} ${info.detail(row, index)}`.toLowerCase()
+    const text = `${info.title(row)} ${t(info.title(row))} ${info.detail(row, index)}`.toLowerCase()
     if (!words.every((word) => text.includes(word))) return false
     if (filter === 'todo') return !row._verified_at
     if (filter === 'done') return row._verified_at

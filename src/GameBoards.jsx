@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { pictureUrl } from './noteArt'
 import { ANSWERS, ROLES } from './gameLabels'
+import { t } from './lang'
 
 // One board for each Cyber Game. All of them get:
 // level (from the database), number (from 0), value and onChange (the player's answer),
@@ -60,7 +61,7 @@ export function TowerBoard({ level, value, onChange, result, solved, disabled })
           {Array.from({ length: TOWER_SIZE }, (_, i) => {
             const block = value[TOWER_SIZE - 1 - i]
             return block
-              ? <button type="button" key={i} className="tower-block" disabled={disabled} aria-label={`Take away ${block}`} onClick={() => onChange(value.filter((item) => item !== block))}>{block}</button>
+              ? <button type="button" key={i} className="tower-block" translate="no" disabled={disabled} aria-label={t(`Take away ${block}`)} onClick={() => onChange(value.filter((item) => item !== block))}>{block}</button>
               : <span key={i} className="tower-block empty">?</span>
           })}
         </div>
@@ -82,6 +83,7 @@ export function TowerBoard({ level, value, onChange, result, solved, disabled })
             <button
               type="button"
               key={block}
+              translate="no"
               className={value.includes(block) ? 'used' : ''}
               aria-pressed={value.includes(block)}
               disabled={disabled || (value.length === TOWER_SIZE && !value.includes(block))}
@@ -91,7 +93,7 @@ export function TowerBoard({ level, value, onChange, result, solved, disabled })
             </button>
           ))}
         </div>
-        {value.length > 0 && <p className="tower-password">Password: <code>{value.join('-')}</code></p>}
+        {value.length > 0 && <p className="tower-password">Password: <code translate="no">{value.join('-')}</code></p>}
       </div>
     </div>
   )

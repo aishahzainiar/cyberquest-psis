@@ -76,7 +76,7 @@ export default function PracticeQuestion({ question, number = 0, isLast, onSend,
         {!solved && onSkip && <button type="button" className="secondary-btn" disabled={sending} onClick={onSkip}>Skip for Now</button>}
         {solved
           ? <button type="button" className="primary-btn" onClick={() => onDone(tries === 1, result)}>{isLast ? 'Finish 🏁' : 'Next →'}</button>
-          : <button type="button" className="primary-btn" disabled={!answer || sending || Boolean(result)} onClick={check}>{sending ? 'Checking...' : 'Check'}</button>}
+          : <button type="button" className="primary-btn" disabled={!answer || sending || Boolean(result)} onClick={check}>{sending ? 'Checking...' : 'Check Answer'}</button>}
       </div>
     </section>
   )

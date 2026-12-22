@@ -1,7 +1,8 @@
 /** @jsxImportSource react */
-// Questions and answers must stay in the same language, so only t() translates here.
+// Only t() translates here: the answers and the words that students spell stay in English.
 import { useState } from 'react'
 import { useDrag } from './lib/useDrag'
+import { partText } from './lib/practice'
 import { t } from './lang'
 
 // The boards of the Quiz Games. onChange gets the answer as a list of texts, or null
@@ -11,7 +12,7 @@ const markClass = (mark) => (mark === undefined ? '' : mark ? 'right' : 'wrong')
 
 function ChoiceBoard({ question, onChange, marks, answer, disabled }) {
   const [tried, setTried] = useState([])
-  const options = question.style === 'truefalse' ? [['true', t('👍 True')], ['false', t('👎 False')]] : question.chips.map((text) => [text, text])
+  const options = question.style === 'truefalse' ? [['true', t('👍 True')], ['false', t('👎 False')]] : question.chips.map((text) => [text, t(text)])
   const last = marks && answer?.[0]
   const wrong = last && !marks[0] && !tried.includes(last) ? [...tried, last] : tried
   return (
@@ -45,7 +46,7 @@ function PickBoard({ question, onChange, marks, answer, disabled }) {
             className={marks && picked.includes(text) ? markClass(marks[picked.indexOf(text)]) : ''}
             onClick={() => toggle(text)}
           >
-            {text}
+            {t(text)}
           </button>
         ))}
       </div>
@@ -123,7 +124,7 @@ function CardBoard({ question, onChange, marks, disabled }) {
       type="button" key={id} disabled={disabled} aria-pressed={chosen === id} {...handlers(id, () => tapCard(id))}
       className={`practice-chip ${dragging === id ? 'dragging' : ''} ${marks && places[id] !== null ? markClass(marks[given.findIndex((part) => part.card === id)]) : ''}`}
     >
-      {chips[id]}
+      {t(chips[id])}
     </button>
   )
 
@@ -135,7 +136,7 @@ function CardBoard({ question, onChange, marks, disabled }) {
     <div className={`practice-cards ${chosen !== null || dragging !== undefined ? 'carrying' : ''}`}>
       {style === 'match' && (
         <ul className="practice-pairs">
-          {slots.map((text, i) => <li key={text}><span>{text}</span>{slot(i, text)}</li>)}
+          {slots.map((text, i) => <li key={text}><span>{t(text)}</span>{slot(i, text)}</li>)}
         </ul>
       )}
       {style === 'order' && (
@@ -145,14 +146,14 @@ function CardBoard({ question, onChange, marks, disabled }) {
       )}
       {style === 'blanks' && (
         <p className="practice-text">
-          {parts.map((text, i) => <span key={i}>{text}{i < count && slot(i, `blank ${i + 1}`)}</span>)}
+          {parts.map((text, i) => <span key={i}>{partText(text)}{i < count && slot(i, `blank ${i + 1}`)}</span>)}
         </p>
       )}
       {many && (
         <div className="practice-boxes">
           {slots.map((name, i) => (
             <section key={name} data-drop={i}>
-              <button type="button" disabled={disabled} aria-label={t(`Put the card in ${name}`)} onClick={() => chosen !== null && put(chosen, i)}>{name}</button>
+              <button type="button" disabled={disabled} aria-label={t(`Put the card in ${name}`)} onClick={() => chosen !== null && put(chosen, i)}>{t(name)}</button>
               {chips.map((_, id) => (places[id] === i ? card(id) : null))}
             </section>
           ))}
@@ -210,7 +211,7 @@ function SearchBoard({ question, onChange, marks, disabled }) {
         {slots.map((clue, i) => (
           <li key={clue}>
             <button type="button" disabled={disabled} aria-pressed={active === i} className={marks ? markClass(marks[i]) : ''} onClick={() => setActive(i)}>
-              {clue} <strong>{found[i] ? word(found[i]) : '?'}</strong>
+              {t(clue)} <strong>{found[i] ? word(found[i]) : '?'}</strong>
             </button>
           </li>
         ))}

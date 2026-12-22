@@ -4,6 +4,7 @@ import { supabase } from './lib/supabase'
 import { contentError, fetchItems, KINDS } from './lib/content'
 import ContentForm from './ContentForm'
 import ContentPreview from './ContentPreview'
+import MalayForm from './MalayForm'
 import { ask, t } from './lang'
 
 function askToDelete(name, title, used) {
@@ -17,7 +18,7 @@ function askToDelete(name, title, used) {
 export default function ContentItem({ kind, row, rows, index = 0, parent, alone, busy: listBusy, onChanged, onDeleted, onMove }) {
   const info = KINDS[kind]
   const title = info.title(row)
-  const [open, setOpen] = useState('') // 'view' or 'edit'
+  const [open, setOpen] = useState('') // 'view', 'edit' or 'malay'
   const [full, setFull] = useState(row)
   const [working, setWorking] = useState(false)
   const [error, setError] = useState('')
@@ -38,7 +39,7 @@ export default function ContentItem({ kind, row, rows, index = 0, parent, alone,
       return
     }
     setError('')
-    if (what === 'edit') {
+    if (what !== 'view') {
       // The newest version, with the workspace data of a lab.
       setWorking(true)
       const { items, error: loadError } = await fetchItems(kind, { id: row._id })
@@ -72,6 +73,7 @@ export default function ContentItem({ kind, row, rows, index = 0, parent, alone,
           {kind === 'class_game'
             ? <Link className="class-btn" to={`/admin/game-maker/${row._id}`} state={{ from: '/admin/content/class_game' }} aria-label={`Edit ${title}`}>✏️ Edit</Link>
             : <button className="class-btn" aria-expanded={open === 'edit'} aria-label={`Edit ${title}`} disabled={busy || open === 'edit'} onClick={() => toggle('edit')}>✏️ Edit</button>}
+          {kind !== 'class_game' && <button className="class-btn" aria-expanded={open === 'malay'} aria-label={`Malay of ${title}`} disabled={busy || open === 'malay'} onClick={() => toggle('malay')}>🌐 Malay</button>}
           {info.verify && (
             <button className="class-btn verify" aria-label={`${row._verified_at ? 'Unverify' : 'Verify'} ${title}`} disabled={busy} onClick={() => run('content_verify', { p_ids: [row._id], p_verified: !row._verified_at }, onChanged)}>
               {row._verified_at ? 'Unverify' : '✓ Verify'}
@@ -102,6 +104,7 @@ export default function ContentItem({ kind, row, rows, index = 0, parent, alone,
       </div>
       {error && <div className="class-message error" role="alert">{error}</div>}
       {open === 'view' && <ContentPreview kind={kind} row={row} />}
+      {open === 'malay' && <MalayForm kind={kind} row={full} onCancel={() => setOpen('')} onSaved={() => { setOpen(''); onChanged('Saved.') }} />}
       {open === 'edit' && (
         <ContentForm kind={kind} row={full} rows={rows} parent={parent ?? null} onCancel={() => setOpen('')} onSaved={() => { setOpen(''); onChanged('Saved.') }} />
       )}

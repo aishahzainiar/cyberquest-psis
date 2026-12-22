@@ -1,7 +1,7 @@
 import { ALL_GAMES } from '../games'
 import { MODES, toolOf, TOOLS } from '../simTools'
 import { PEOPLE } from '../summitPeople'
-import { STYLES } from './practice'
+import { blanksText, STYLES } from './practice'
 import { supabase } from './supabase'
 
 export const TYPE_NAMES = {
@@ -49,7 +49,7 @@ export const KINDS = {
   },
   practice: {
     name: 'Quiz Game Question', plural: 'Quiz Games', icon: '🧩', verify: true, hide: true, add: true, copy: true,
-    title: (row) => (row.style === 'blanks' ? row.data.text : row.question), detail: (row) => `${row.subtopic} · ${modeName(row.level)} · ${STYLES[row.style]?.name ?? row.style}`,
+    title: (row) => (row.style === 'blanks' ? blanksText(row.data.text) : row.question), detail: (row) => `${row.subtopic} · ${modeName(row.level)} · ${STYLES[row.style]?.name ?? row.style}`,
   },
   level: {
     name: 'Level', plural: 'Game Levels', icon: '🎮', verify: true, hide: true, add: true, copy: true,

@@ -221,9 +221,9 @@ export function WheelBoard({ level, value, onChange, solved, disabled }) {
         </svg>
         <div className="safe-side">
           <small>Secret message</small>
-          <p className="safe-secret">{level.secret}</p>
+          <p className="safe-secret" translate="no">{level.secret}</p>
           <small>Turned back by {shift}</small>
-          <output className="safe-plain">{caesar(level.secret, -shift)}</output>
+          <output className="safe-plain" translate="no">{caesar(level.secret, -shift)}</output>
           <div className="safe-turn">
             <button type="button" aria-label="Turn back one step" disabled={disabled} onClick={() => onChange(String((shift + 25) % 26))}>◀</button>
             <input type="range" min="0" max="25" aria-label="Turn the wheel" value={shift} disabled={disabled} onChange={(event) => onChange(event.target.value)} />

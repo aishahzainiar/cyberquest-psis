@@ -65,7 +65,7 @@
 }
 .quiz-blank { width: 100%; max-width: 22.5rem; }
 
-.quiz-rows { display: grid; gap: 12px; }
+.quiz-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .quiz-rows label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-weight: 700; }
 .quiz-rows span { flex: 1 1 200px; }
 .quiz-rows select { flex: 1 1 240px; min-width: 0; max-width: 100%; }

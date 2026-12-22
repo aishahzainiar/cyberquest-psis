@@ -1,7 +1,8 @@
 
 import './App.css'
 import './Home.css'
-import { useLanguage } from './lang'
+import { useContentRound, useLanguage } from './lang'
+import './lib/contentLanguage'
 import { useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
@@ -222,6 +223,7 @@ function HomePage() {
 function App() {
   const { pathname } = useLocation()
   useLanguage() // shows every page again in the other language
+  useContentRound() // and when the Malay of the content arrives
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />

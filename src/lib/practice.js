@@ -1,4 +1,4 @@
-import { t } from '../lang'
+import { getLanguage, t } from '../lang'
 
 // The nine question styles of the Quiz Games. See supabase/quiz_games.sql.
 export const STYLES = {
@@ -79,11 +79,20 @@ export function checkPractice({ style, data, why }, answer) {
   return { is_correct: solved, right, xp: 0, why: solved ? why : null, answer: solved ? null : want }
 }
 
-// The right answer as lines to read.
+// The words around the blanks of a sentence. Malay has no "a", "an" or "the", and a sentence can end at the blank.
+export function partText(part) {
+  if (getLanguage() !== 'ms') return part
+  return /^\s*(a|an|the)\s*$/i.test(part) ? '' : t(part).replace(/^\s+(?=[.,:;])/, '')
+}
+export const blanksText = (text) => text.split(/(\[[^\]]+\])/).map((part) => (part.startsWith('[') ? `[${t(part.slice(1, -1))}]` : partText(part))).join('')
+
+// The right answer as lines to read. Words that students spell stay in English.
 export function readAnswer(question, answer) {
-  if (question.style === 'match' || question.style === 'search') return answer.map((part, i) => `${question.slots[i]} → ${part}`)
-  if (question.style === 'sort') return question.slots.map((slot) => `${slot}: ${answer.filter((part) => part.startsWith(`${slot}>`)).map((part) => part.slice(slot.length + 1)).join(', ')}`)
-  if (question.style === 'order') return answer.map((part, i) => `${i + 1}. ${part}`)
+  if (question.style === 'match') return answer.map((part, i) => `${t(question.slots[i])} → ${t(part)}`)
+  if (question.style === 'search') return answer.map((part, i) => `${t(question.slots[i])} → ${part}`)
+  if (question.style === 'sort') return question.slots.map((slot) => `${t(slot)}: ${answer.filter((part) => part.startsWith(`${slot}>`)).map((part) => t(part.slice(slot.length + 1))).join(', ')}`)
+  if (question.style === 'order') return answer.map((part, i) => `${i + 1}. ${t(part)}`)
   if (question.style === 'truefalse') return [t(answer[0] === 'true' ? 'True' : 'False')]
-  return [answer.join(', ')]
+  if (question.style === 'scramble') return answer
+  return [answer.map((part) => t(part)).join(', ')]
 }

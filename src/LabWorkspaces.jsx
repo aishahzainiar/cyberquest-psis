@@ -112,7 +112,7 @@ export function CipherBench({ world }) {
       <h3>Messages</h3>
       <div className="bench-notes">
         {world.messages.map(([name, content]) => (
-          <button type="button" key={name} onClick={() => setText(content)}><strong>{name}</strong><code>{content}</code></button>
+          <button type="button" key={name} onClick={() => setText(content)}><strong>{name}</strong><code translate="no">{content}</code></button>
         ))}
       </div>
 
@@ -133,7 +133,7 @@ export function CipherBench({ world }) {
       )}
 
       <h3>Result</h3>
-      <output className="bench-result">{result ?? 'This is not Base64 text.'}</output>
+      <output className="bench-result" translate={result ? 'no' : undefined}>{result ?? 'This is not Base64 text.'}</output>
       <button type="button" className="secondary-btn" disabled={!result} onClick={() => setText(result)}>Use This Result ↑</button>
     </div>
   )
@@ -245,7 +245,7 @@ export function LogViewer({ world }) {
           <tbody>
             {shown.map((event, i) => (
               <tr key={i} className={event.result}>
-                <td>{event.time}</td><td>{event.ip}</td><td>{event.user}</td><td>{event.action}</td><td>{event.result}</td>
+                <td>{event.time}</td><td>{event.ip}</td><td translate="no">{event.user}</td><td translate="no">{event.action}</td><td>{event.result}</td>
               </tr>
             ))}
           </tbody>

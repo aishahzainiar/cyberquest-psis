@@ -1493,7 +1493,7 @@ Grey hat hacker => Penggodam topi kelabu
 Security threats & hazards => Ancaman & bahaya keselamatan
 Determine security threats and hazards. => Tentukan ancaman dan bahaya keselamatan.
 Identify types of security threats and hazards => Kenal pasti jenis ancaman dan bahaya keselamatan
-Malicious code => Kod berniat jahat
+Malicious code => Kod hasad
 Hacking => Penggodaman
 Natural disaster => Bencana alam
 Theft => Kecurian
@@ -1512,7 +1512,7 @@ Distribution attacks => Serangan pengedaran
 Identify types of security attacks => Kenal pasti jenis serangan keselamatan
 Reconnaissance attack => Serangan tinjauan
 Access attack => Serangan capaian
-Malicious code attack => Serangan kod berniat jahat
+Malicious code attack => Serangan kod hasad
 Social engineering => Kejuruteraan sosial
 Determine common types of social engineering. => Tentukan jenis kejuruteraan sosial yang biasa.
 Describe impersonation-based social engineering => Huraikan kejuruteraan sosial berasaskan penyamaran
@@ -1554,8 +1554,8 @@ Intrusion Detection System (IDS) => Sistem Pengesanan Pencerobohan (IDS)
 Demilitarized Zone (DMZ) => Zon Bebas Tentera (DMZ)
 Network monitoring / diagnostic => Pemantauan / diagnostik rangkaian
 Malware protection => Perlindungan malware
-Discover protection against malicious code (malware). => Terokai perlindungan daripada kod berniat jahat (malware).
-Identify malicious software protection programs => Kenal pasti program perlindungan perisian berniat jahat
+Discover protection against malicious code (malware). => Terokai perlindungan daripada kod hasad (malware).
+Identify malicious software protection programs => Kenal pasti program perlindungan perisian hasad
 Physical protection => Perlindungan fizikal
 Determine protection of physical equipment. => Tentukan perlindungan peralatan fizikal.
 Identify physical computer and network equipment protection methods => Kenal pasti kaedah perlindungan fizikal komputer dan peralatan rangkaian
@@ -1652,3 +1652,22 @@ Security is never finished. Four simple steps help an organization to keep impro
 Cybercrime can lead to a courtroom. See which laws protect data, ideas and computer systems. => Jenayah siber boleh berakhir di mahkamah. Lihat undang-undang yang melindungi data, idea dan sistem komputer.
 The best firewall can be a well-trained person. See how training turns staff into defenders. => Firewall terbaik boleh jadi seorang yang terlatih. Lihat bagaimana latihan menjadikan staf pembela.
 Ready to learn something new? Let's begin! => Sedia untuk belajar sesuatu yang baharu? Jom mula!
+
+# The Malay form of the Content Manager
+Malay => Melayu
+Malay of {} => Teks Melayu untuk {}
+The Malay content is not in the database yet. Run the Malay SQL file first. => Kandungan Melayu belum ada dalam pangkalan data. Jalankan fail SQL Melayu dahulu.
+Every text has Malay. => Setiap teks sudah ada versi Melayu.
+{#} of {#} texts have no Malay yet. Students see them in English. => {} daripada {} teks belum ada versi Melayu. Pelajar melihatnya dalam bahasa Inggeris.
+Already in the website: {} => Sudah ada dalam laman web: {}
+Write the Malay text => Tulis teks Melayu
+Save Malay => Simpan Teks Melayu
+Check Answer => Semak Jawapan
+Verify {} => Sahkan {}
+Unverify {} => Batalkan pengesahan {}
+Hide {} => Sembunyikan {}
+
+# Labels above the boards of the Cyber Games
+Connect => Sambung
+Route => Laluan
+Room => Bilik
