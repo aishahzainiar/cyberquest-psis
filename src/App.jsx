@@ -4,7 +4,9 @@ import { useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
 import { Link, Routes, Route } from 'react-router-dom'
+import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
+import ManageClasses from './ManageClasses'
 
 const topics = [
   { number: '01', title: 'Introduction to Cybersecurity', icon: '🛡️', color: 'purple', progress: 0 },
@@ -178,7 +180,10 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="classes" element={<ManageClasses />} />
+      </Route>
       <Route path="*" element={<HomePage />} />
     </Routes>
   )

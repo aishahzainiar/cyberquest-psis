@@ -163,6 +163,13 @@
   background: white;
 }
 
+a.admin-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.admin-card:hover { border-color: #8057e8; }
+
 .admin-card-icon {
   width: 53px;
   height: 53px;

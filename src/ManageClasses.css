@@ -1,0 +1,111 @@
+.class-btn {
+  border: 1px solid #e4def2;
+  background: white;
+  color: #5d5c74;
+  border-radius: 11px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.class-btn:hover:not(:disabled) { border-color: #8057e8; }
+.class-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.class-btn.primary { background: #8057e8; border-color: #8057e8; color: white; }
+.class-btn.danger { background: #fff0f2; border-color: #fff0f2; color: #b83f55; }
+
+.class-actions { display: flex; gap: 8px; }
+
+.class-message {
+  padding: 13px 16px;
+  border-radius: 11px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.class-message.error { background: #fff0f2; color: #b83f55; }
+.class-message.success { background: #ddf7e8; color: #1f6b45; }
+
+.class-form {
+  max-width: 560px;
+  padding: 25px;
+  margin-bottom: 28px;
+  border: 1px solid #eeeaf6;
+  border-radius: 18px;
+  background: white;
+}
+
+.class-form h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  margin: 0 0 18px;
+}
+
+.class-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.class-form input:not([type='checkbox']),
+.class-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  margin-bottom: 18px;
+  border: 1px solid #e4def2;
+  border-radius: 11px;
+  background: #faf9ff;
+  color: inherit;
+}
+
+.class-form .class-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.class-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #eeeaf6;
+  border-radius: 18px;
+  background: white;
+}
+
+.class-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.class-table th {
+  padding: 15px 18px;
+  color: #77788c;
+  font-size: 12px;
+}
+
+.class-table td {
+  padding: 15px 18px;
+  border-top: 1px solid #eeeaf6;
+}
+
+.class-table small { display: block; color: #77788c; margin-top: 3px; }
+
+.class-status {
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #eeedf2;
+  color: #66657a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.class-status.active { background: #ddf7e8; color: #1f6b45; }
+.class-empty { color: #77788c; font-size: 14px; }
+
+@media (max-width: 560px) {
+  .class-table th, .class-table td { padding: 12px; }
+}
