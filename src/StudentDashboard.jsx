@@ -93,7 +93,7 @@ export default function StudentDashboard() {
                   <TopicSteps topic={topic} />
                   {topic.next && <Link className="topic-btn" to={topic.next.path}>{topic.next.action}</Link>}
                   {!topic.next && topic.steps.length > 0 && (
-                    <Link className="topic-btn done" to={topic.steps.at(-1).path}>✓ Chapter Completed</Link>
+                    <Link className="topic-btn done" to={topic.steps.findLast((step) => step.kind !== 'survey').path}>✓ Chapter Completed</Link>
                   )}
                 </div>
               </article>

@@ -24,6 +24,7 @@ const MANAGE = {
     ['/admin/students', '🎓 Manage Students'],
     ['/admin/content', '🗂️ Content Manager'],
     ['/admin/analytics', '📊 Analytics'],
+    ['/admin/surveys', '📋 Research Surveys'],
     ['/admin/game-maker', '🕹️ Game Maker'],
   ],
 }

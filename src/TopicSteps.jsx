@@ -4,6 +4,7 @@ import HomeLink from './HomeLink'
 import { fetchJourney } from './lib/journey'
 import { SCENES } from './scenes/list'
 import { chapterOf } from './syllabus'
+import './Survey.css'
 import './TopicSteps.css'
 
 // The steps of one topic. Finished steps can be opened again, later steps are locked.
@@ -72,6 +73,13 @@ export function NextStep({ topicNumber, children }) {
   )
 }
 
+// After the quiz: the survey that comes next, if there is one.
+export function NextSurvey({ topicNumber }) {
+  const next = useTopicJourney(topicNumber).topic?.next
+  if (next?.kind !== 'survey') return null
+  return <div className="survey-banner"><p>📋 One last thing: a short survey about this chapter.</p><Link className="primary-btn" to={next.path}>{next.action}</Link></div>
+}
+
 // Shows its children only when the student has reached this step.
 export function StepGate({ topicNumber, kind, id, children }) {
   const { loading, error, topic } = useTopicJourney(topicNumber)
@@ -83,7 +91,9 @@ export function StepGate({ topicNumber, kind, id, children }) {
   return (
     <section className="student-note step-gate">
       <h1>🔒 {step.name} is locked</h1>
-      <p>Finish the steps of <strong>{topic.title}</strong> in order: all the subtopics first, then the Case Study, and the quiz last.</p>
+      {topic.next.kind === 'survey'
+        ? <p>Please answer the short survey first. It takes only a few minutes, and you may say no.</p>
+        : <p>Finish the steps of <strong>{topic.title}</strong> in order: all the subtopics first, then the Case Study, and the quiz last.</p>}
       <TopicSteps topic={topic} />
       <Link className="primary-btn" to={topic.next.path}>{topic.next.icon} {topic.next.action}</Link>
     </section>

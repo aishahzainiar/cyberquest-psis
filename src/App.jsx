@@ -37,7 +37,9 @@ import SimManager from './SimManager'
 import SimPreview from './SimPreview'
 import SceneHub from './SceneHub'
 import { SCENES } from './scenes/list'
+import ManageSurveys from './ManageSurveys'
 import Sky from './Sky'
+import SurveyPage from './SurveyPage'
 import { ALL_GAMES } from './games'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
@@ -246,6 +248,7 @@ function App() {
           <Route path="classes" element={<ManageClasses />} />
           <Route path="students" element={<ManageStudents />} />
           <Route path="analytics" element={<Analytics />} />
+        <Route path="surveys" element={<ManageSurveys />} />
           <Route path="content" element={<ContentHub />} />
           <Route path="content/:kind" element={<ContentPage />} />
           <Route path="content/:kind/:id" element={<ContentPage />} />
@@ -277,6 +280,7 @@ function App() {
           <Route path="topics/:topicNumber/:code" element={<SubtopicPage />} />
           <Route path="quiz" element={<Navigate to="/student" replace />} />
           <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
+          <Route path="survey/:topicNumber/:phase" element={<SurveyPage key={pathname} />} />
           <Route path="missions" element={<Navigate to="/student" replace />} />
           <Route path="missions/:missionId" element={<MissionPlay />} />
           <Route path="quiz-games" element={<PracticeHub />} />

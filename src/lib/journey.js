@@ -1,13 +1,15 @@
 import { supabase } from './supabase'
 import { bySubtopic, subtopicOf, subtopicPath } from '../syllabus'
 import { bestByTopic, percentOf } from './quizAttempts'
+import { fetchSurveys, PHASES } from './survey'
 
 // Every chapter is a journey: read its subtopics, solve the case study (a mission in the database), then take the quiz.
 // The notes are always open. The case study and the quiz open when all the steps before them are
 // done. Steps without content are left out.
+// A research survey can come before the notes and after the quiz. Without the first one, the notes stay closed too.
 // Lecturers and admins may open every step.
 export async function fetchJourney({ id: studentId, role }) {
-  const [topics, progress, parts, missions, answers, attempts] = await Promise.all([
+  const [topics, progress, parts, missions, answers, attempts, surveys] = await Promise.all([
     supabase
       .from('topics')
       .select('id, topic_number, title, learning_notes(subtopic), quiz_questions(id)')
@@ -19,6 +21,7 @@ export async function fetchJourney({ id: studentId, role }) {
     supabase.from('missions').select('id, topic_id, title, mission_steps(id)').eq('is_active', true).order('title'),
     supabase.from('mission_answers').select('step_id').eq('student_id', studentId),
     supabase.from('quiz_attempts').select('topic_id, status, score, max_score').eq('student_id', studentId),
+    fetchSurveys(role),
   ])
   const error = [topics, progress, parts, missions, answers, attempts].find((result) => result.error)?.error
   if (error) return { error: syllabusError(error) }
@@ -29,14 +32,17 @@ export async function fetchJourney({ id: studentId, role }) {
 
   return {
     topics: topics.data.map((topic) => {
-      const steps = [
+      const lessons = [
         ...notesSteps(topic, read.has(topic.id), parts.data.filter((row) => row.topic_id === topic.id)),
         ...missionSteps(topic, missions.data.filter((mission) => mission.topic_id === topic.id), solved),
         ...quizStep(topic, best[topic.id], attempts.data),
       ]
+      const survey = (phase) => surveyStep(topic, phase, lessons.length > 0 && surveys)
+      const steps = [...survey('pre'), ...lessons, ...survey('post')]
+      const waiting = steps[0]?.id === 'pre' && !steps[0].done
       let open = true
       for (const step of steps) {
-        step.open = open || step.kind === 'notes' || role !== 'student'
+        step.open = open || (step.kind === 'notes' && !waiting) || role !== 'student'
         open &&= step.done
       }
       return { ...topic, steps, next: steps.find((step) => !step.done) }
@@ -65,6 +71,21 @@ function notesSteps(topic, allDone, finished) {
       done: allDone || finished.some((row) => row.subtopic === subtopic),
     }
   })
+}
+
+function surveyStep({ topic_number: number }, phase, surveys) {
+  const survey = surveys && surveys.find((item) => item.topic_number === number && item.phase === phase)
+  if (!survey) return []
+  return [{
+    kind: 'survey',
+    id: phase,
+    icon: '📋',
+    name: PHASES[phase],
+    detail: `${survey.questions} question${survey.questions === 1 ? '' : 's'}`,
+    path: `/student/survey/${number}/${phase}`,
+    action: `Start ${PHASES[phase]} →`,
+    done: survey.done,
+  }]
 }
 
 function missionSteps(topic, missions, solved) {

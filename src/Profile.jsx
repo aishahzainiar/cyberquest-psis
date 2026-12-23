@@ -4,6 +4,7 @@ import { useAuth } from './context/AuthContext'
 import { topicCards } from './topicCards'
 import Avatar from './Avatar'
 import ProfileTabs from './ProfileTabs'
+import SurveyChoice from './SurveyChoice'
 import './ManageClasses.css'
 
 const ICONS = [
@@ -16,6 +17,7 @@ const COLORS = ['purple', 'pink', 'cyan', 'mint', 'yellow']
 const NO_PASSWORDS = { current: '', next: '', confirm: '' }
 
 export default function Profile() {
+  const { profile } = useAuth()
   return (
     <>
       <header className="admin-header">
@@ -28,6 +30,7 @@ export default function Profile() {
       <ProfileTabs />
       <ProfileForm />
       <PasswordForm />
+      {profile.role === 'student' && <SurveyChoice />}
     </>
   )
 }

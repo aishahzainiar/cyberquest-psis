@@ -1,0 +1,68 @@
+/* The survey of a student */
+.survey { display: grid; gap: 18px; margin-top: 18px; }
+.survey > .progress-row, .survey > .progress-track { margin-bottom: -6px; }
+.survey-section { margin: 14px 0 12px; color: var(--gold-text); }
+.survey-question { min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--border); border-radius: 17px; background: var(--surface-2); }
+.survey-question.missing { border-color: var(--red-text); }
+.survey-question legend { float: left; width: 100%; margin-bottom: 14px; padding: 0; font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.survey-question legend + * { clear: both; }
+.survey-question textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); resize: vertical; }
+.survey-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.survey-choices { display: grid; gap: 8px; }
+.survey-scale label, .survey-choices label { position: relative; padding: 11px 13px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; }
+.survey-scale label { display: grid; justify-items: center; align-content: start; gap: 4px; padding-inline: 6px; font-size: 0.8125rem; text-align: center; }
+.survey-scale b { font-family: var(--display); font-size: 1.25rem; color: var(--accent-text); }
+.survey label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.survey label:hover { border-color: var(--accent-text); }
+.survey label:has(:checked) { border-color: var(--glow); background: var(--green-soft); }
+.survey label:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.survey > .primary-btn { justify-self: start; }
+.survey-consent { margin: 0 0 18px; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+ul.survey-consent { padding-left: 22px; }
+.survey-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; padding: 18px 22px; border: 1px solid var(--accent-text); border-radius: 18px; background: var(--accent-soft); }
+.survey-banner p { margin: 0; font-weight: 700; }
+@media (max-width: 600px) {
+  .survey-scale { grid-template-columns: 1fr; }
+  .survey-scale label { grid-template-columns: 26px 1fr; justify-items: start; align-items: center; padding: 9px 13px; font-size: 0.9375rem; text-align: left; }
+}
+
+/* The page of the admin */
+.survey-study { margin-bottom: 22px; }
+.survey-study > summary, .survey-texts > summary { padding: 13px 17px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); font-weight: 800; cursor: pointer; overflow-wrap: anywhere; }
+.survey-study summary small { margin-left: 8px; color: var(--muted); }
+.survey-study[open] > summary { margin-bottom: 12px; }
+.class-form.survey-edit { max-width: 48rem; }
+.survey-edit label input, .survey-edit label textarea, .survey-edit label select { display: block; margin-top: 7px; }
+.survey-edit textarea { resize: vertical; }
+.survey-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 14px; }
+.survey-tabs { flex-wrap: wrap; margin-bottom: 18px; }
+.survey-tabs [aria-pressed=true], .class-actions[aria-label=Survey] [aria-pressed=true] { border-color: var(--glow); background: var(--green-soft); color: var(--green-text); }
+.survey-open { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; padding: 18px 22px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.survey-open h2 { margin: 0 0 4px; font-family: var(--display); font-size: 1.1875rem; }
+.survey-open p { margin: 0; color: var(--muted); }
+.survey-list { display: grid; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+.survey-list .class-form { margin: 0; }
+.survey-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); }
+.survey-item > div:first-child { flex: 1 1 18rem; min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.survey-item > div:first-child > small { display: block; color: var(--gold-text); }
+.survey-item p { margin: 5px 0 0; color: var(--muted); font-size: 0.875rem; }
+.survey-item .survey-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.survey-tags span { padding: 2px 10px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-size: 0.75rem; font-weight: 800; }
+.hidden-question { opacity: .65; }
+.survey-add { flex-wrap: wrap; margin-bottom: 24px; }
+.survey-add select { padding: 9px 13px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text); }
+.survey-counts { display: flex; flex-wrap: wrap; gap: 10px; }
+.survey-counts span { padding: 10px 16px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+.survey-fresh { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
+.survey-files { flex-wrap: wrap; margin-bottom: 16px; }
+.survey-table td:first-child { min-width: 15rem; overflow-wrap: anywhere; }
+.survey-up { color: var(--green-text); }
+.survey-down { color: var(--red-text); }
+.survey-shares { margin-top: 6px; color: var(--muted); font-size: 0.8125rem; }
+.survey-shares summary { cursor: pointer; }
+.survey-shares th, .survey-shares td { padding: 5px 10px 5px 0; border: 0; background: none; text-align: left; }
+.survey-texts { margin-top: 12px; }
+.survey-texts li { margin-bottom: 9px; overflow-wrap: anywhere; line-height: 1.5; }
+.survey-texts li small { display: block; color: var(--muted); }
+.survey-shares th:not(:first-child), .survey-shares td:not(:first-child) { white-space: nowrap; }
+.class-hint.survey-note { margin: 14px 0 0; }

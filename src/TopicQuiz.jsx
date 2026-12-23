@@ -8,7 +8,7 @@ import HeroSays from './HeroSays'
 import HomeLink from './HomeLink'
 import QuizQuestion from './QuizQuestion'
 import RewardNotice from './RewardNotice'
-import { StepGate } from './TopicSteps'
+import { NextSurvey, StepGate } from './TopicSteps'
 import './App.css'
 import './Student.css'
 import { ask } from './lang'
@@ -41,6 +41,7 @@ function Results({ topic, attemptId, answers, result, onRetry }) {
         {percent >= 80 ? undefined : percent >= 50 ? 'Good effort! Check your mistakes, then beat your score.' : 'Heroes never give up. Read the notes again, then try once more!'}
       </HeroSays>
       <RewardNotice studentId={profile.id} eventKey={`quiz:${profile.id}:${topic.id}:${attemptId}`} />
+      <NextSurvey topicNumber={topic.topic_number} />
       <div className="student-complete">
         <button className="primary-btn" onClick={onRetry}>Try Again</button>
         <Link className="secondary-btn" to={`/student/topics/${topic.topic_number}`}>Review Notes</Link>

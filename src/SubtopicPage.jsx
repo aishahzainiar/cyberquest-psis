@@ -8,7 +8,7 @@ import { ALL_SUBTOPICS, subtopicOf, subtopicPath } from './syllabus'
 import HeroSays from './HeroSays'
 import NoteDeck from './NoteDeck'
 import RewardNotice from './RewardNotice'
-import { NextStep } from './TopicSteps'
+import { NextStep, StepGate } from './TopicSteps'
 import './App.css'
 import './Student.css'
 import './FlipNotes.css'
@@ -157,7 +157,7 @@ export default function SubtopicPage() {
     <>
       <Link className="student-back" to={`/student/topics/${topicNumber}`}>← Back to Chapter {topicNumber}</Link>
       {/^\d{1,4}$/.test(topicNumber) && new RegExp(`^${topicNumber}\\.\\d{1,3}$`).test(code)
-        ? <SubtopicContent key={code} topicNumber={topicNumber} code={code} />
+        ? <StepGate key={code} topicNumber={topicNumber} kind="notes" id={code}><SubtopicContent topicNumber={topicNumber} code={code} /></StepGate>
         : <p>This subtopic was not found.</p>}
     </>
   )

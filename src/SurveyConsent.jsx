@@ -1,0 +1,43 @@
+import { useState } from 'react'
+import { supabase } from './lib/supabase'
+import { surveyError } from './lib/survey'
+import './Survey.css'
+
+// What a student reads before the first survey. text: the words of the admin, or empty for these.
+export function ConsentText({ text }) {
+  if (text) return <p className="survey-consent" translate="no">{text}</p>
+  return (
+    <ul className="survey-consent">
+      <li>This study looks at how students learn cybersecurity with CYBERQUEST.</li>
+      <li>There is a short survey before and after each chapter. It is not a test, and it does not change your marks or XP.</li>
+      <li>The researcher sees your answers with a participant code and your class, not with your name.</li>
+      <li>You choose freely. You can say no, and you can stop at any time in My Profile. Your answers are then deleted.</li>
+    </ul>
+  )
+}
+
+export default function SurveyConsent({ title, consent, onChoice }) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function choose(agree) {
+    setBusy(true)
+    setError('')
+    const { error: saveError } = await supabase.rpc('join_survey', { p_agree: agree })
+    setBusy(false)
+    if (saveError) setError(surveyError(saveError))
+    else onChoice(agree)
+  }
+
+  return (
+    <section className="student-note">
+      <h2 translate={title ? 'no' : undefined}>{title || 'Would you like to help our research?'}</h2>
+      <ConsentText text={consent} />
+      {error && <div className="student-error" role="alert">{error}</div>}
+      <div className="student-complete">
+        <button type="button" className="primary-btn" disabled={busy} onClick={() => choose(true)}>Yes, I agree to take part</button>
+        <button type="button" className="secondary-btn" disabled={busy} onClick={() => choose(false)}>No, thank you</button>
+      </div>
+    </section>
+  )
+}
