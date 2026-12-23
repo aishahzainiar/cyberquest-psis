@@ -1,6 +1,7 @@
 -- Research surveys: one before (pre) and one after (post) every chapter. The admin writes the questions.
 -- Run syllabus.sql and xp_badges.sql first. Safe to run more than once: questions and answers are kept.
--- Taking part is a free choice. A student who says no sees no surveys, and "no" later on deletes the answers.
+-- An open survey is a step of the chapter, for every student. Taking part in the study is a free choice:
+-- of a student who says no, only "done" is saved. "No" later on deletes the answers.
 -- The admin sees a participant code (P001), never a name. The functions below are the only way in.
 begin;
 
@@ -50,6 +51,7 @@ create table if not exists public.survey_participants (
 );
 
 -- answers: { question id: 1 to 5, the number of a choice, or a text }
+-- Empty answers: the student does not take part in the study, and has only finished this step.
 -- late: a pre-survey of a student who had already started the chapter.
 create table if not exists public.survey_responses (
   student_id uuid not null references public.survey_participants (student_id) on delete cascade,
@@ -124,7 +126,7 @@ as $$
     and exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'student');
 $$;
 
--- Yes or no to the study. No deletes every answer that the student gave.
+-- Yes or no to the study. No deletes every answer that the student gave, but the steps stay done.
 create or replace function public.join_survey(p_agree boolean)
 returns void
 language plpgsql
@@ -139,7 +141,7 @@ begin
   on conflict (student_id) do update set agreed = excluded.agreed, decided_at = now()
     where s.agreed <> excluded.agreed;
   if not p_agree then
-    delete from public.survey_responses r where r.student_id = auth.uid();
+    update public.survey_responses r set answers = '{}', class_name = null, late = false where r.student_id = auth.uid();
   end if;
 end;
 $$;
@@ -153,6 +155,7 @@ set search_path = ''
 as $$
 declare
   v_student uuid := auth.uid();
+  v_agreed boolean;
   v_topic uuid;
   v_question public.survey_questions;
   v_answer jsonb;
@@ -160,9 +163,9 @@ declare
   v_clean jsonb := '{}';
 begin
   -- The lock makes a withdrawal and a submit at the same moment wait for each other.
-  perform 1 from public.survey_participants p where p.student_id = v_student and p.agreed for update;
+  select p.agreed into v_agreed from public.survey_participants p where p.student_id = v_student for update;
   if not found then
-    raise exception 'Please agree to take part first.';
+    raise exception 'Please say first if you take part in the research.';
   end if;
   select t.id into v_topic from public.topics t join public.survey_chapters c on c.topic_id = t.id
   where t.topic_number = p_topic_number and c.is_open;
@@ -188,6 +191,12 @@ begin
       v_clean := v_clean || jsonb_build_object(v_question.id, v_answer);
     end if;
   end loop;
+
+  if not v_agreed then
+    insert into public.survey_responses (student_id, topic_id, phase, answers) values (v_student, v_topic, p_phase, '{}')
+    on conflict do nothing;
+    return;
+  end if;
 
   insert into public.survey_responses (student_id, topic_id, phase, class_name, late, answers)
   values (v_student, v_topic, p_phase,
@@ -249,7 +258,8 @@ begin
         'class_name', r.class_name, 'late', r.late, 'answers', r.answers, 'submitted_at', r.submitted_at) order by p.number), '[]')
       from public.survey_responses r
       join public.survey_participants p on p.student_id = r.student_id
-      join public.topics t on t.id = r.topic_id where t.topic_number = p_topic_number));
+      join public.topics t on t.id = r.topic_id
+      where t.topic_number = p_topic_number and p.agreed and r.answers <> '{}'));
 end;
 $$;
 
@@ -409,4 +419,4 @@ grant execute on function public.my_surveys(), public.get_survey(integer, text),
 commit;
 
 select 'Surveys are ready' as result, (select count(*) from public.survey_questions) as questions,
-  (select count(*) from public.survey_responses) as answers;
+  (select count(*) from public.survey_responses where answers <> '{}') as answers;

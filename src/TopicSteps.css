@@ -10,8 +10,8 @@
 .topic-steps .now > * { border: 2px solid var(--glow); }
 .topic-steps .now .step-state { color: var(--gold); }
 .topic-steps .done .step-state { color: var(--green-text); }
-.topic-steps .locked > * { border-style: dashed; background: transparent; }
-.topic-steps .locked .step-text strong, .topic-steps .locked .step-state { color: var(--muted); }
+.topic-steps .locked > *, .topic-steps .soon > * { border-style: dashed; background: transparent; }
+.topic-steps .locked .step-text strong, .topic-steps .soon .step-text strong, .topic-steps .locked .step-state { color: var(--muted); }
 
 /* All cards in a row keep their button at the bottom. */
 @media (max-width: 1150px) { .topic-grid.journey-grid { --columns: 2; } }

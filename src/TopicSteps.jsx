@@ -12,13 +12,13 @@ export function TopicSteps({ topic }) {
   return (
     <ol className="topic-steps">
       {topic.steps.map((step) => {
-        const state = !step.open ? 'locked' : step.done ? 'done' : 'now'
+        const state = step.optional ? 'soon' : !step.open ? 'locked' : step.done ? 'done' : 'now'
         const content = (
           <>
             <span className="step-icon" aria-hidden="true">{state === 'locked' ? '🔒' : step.icon}</span>
             <span className="step-text"><strong>{step.name}</strong><small>{step.detail}</small></span>
             <span className="step-state">
-              {state === 'locked' ? 'Locked' : step.done ? '✓ Done' : step === topic.next ? 'Next' : 'Open'}
+              {state === 'soon' ? '' : state === 'locked' ? 'Locked' : step.done ? '✓ Done' : step === topic.next ? 'Next' : 'Open'}
             </span>
           </>
         )
@@ -92,8 +92,8 @@ export function StepGate({ topicNumber, kind, id, children }) {
     <section className="student-note step-gate">
       <h1>🔒 {step.name} is locked</h1>
       {topic.next.kind === 'survey'
-        ? <p>Please answer the short survey first. It takes only a few minutes, and you may say no.</p>
-        : <p>Finish the steps of <strong>{topic.title}</strong> in order: all the subtopics first, then the Case Study, and the quiz last.</p>}
+        ? <p>Please answer the short survey first. It takes only a few minutes.</p>
+        : <p>Finish the steps of <strong>{topic.title}</strong> in order: all the subtopics first, then the Case Study, the quiz, and the Post-Survey last.</p>}
       <TopicSteps topic={topic} />
       <Link className="primary-btn" to={topic.next.path}>{topic.next.icon} {topic.next.action}</Link>
     </section>

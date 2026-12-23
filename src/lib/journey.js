@@ -6,7 +6,8 @@ import { fetchSurveys, PHASES } from './survey'
 // Every chapter is a journey: read its subtopics, solve the case study (a mission in the database), then take the quiz.
 // The notes are always open. The case study and the quiz open when all the steps before them are
 // done. Steps without content are left out.
-// A research survey can come before the notes and after the quiz. Without the first one, the notes stay closed too.
+// A research survey comes before the notes and after the quiz. When the admin has opened it, a chapter is not
+// completed without it, and the notes wait for the first one. A survey that is not open yet is optional.
 // Lecturers and admins may open every step.
 export async function fetchJourney({ id: studentId, role }) {
   const [topics, progress, parts, missions, answers, attempts, surveys] = await Promise.all([
@@ -37,15 +38,15 @@ export async function fetchJourney({ id: studentId, role }) {
         ...missionSteps(topic, missions.data.filter((mission) => mission.topic_id === topic.id), solved),
         ...quizStep(topic, best[topic.id], attempts.data),
       ]
-      const survey = (phase) => surveyStep(topic, phase, lessons.length > 0 && surveys)
-      const steps = [...survey('pre'), ...lessons, ...survey('post')]
-      const waiting = steps[0]?.id === 'pre' && !steps[0].done
+      const survey = (phase) => surveyStep(topic, phase, surveys, role)
+      const steps = lessons.length > 0 ? [survey('pre'), ...lessons, survey('post')] : []
+      const waiting = steps.length > 0 && !steps[0].done && !steps[0].optional
       let open = true
       for (const step of steps) {
-        step.open = open || (step.kind === 'notes' && !waiting) || role !== 'student'
-        open &&= step.done
+        step.open = open || step.done || step.optional || (step.kind === 'notes' && !waiting) || role !== 'student'
+        open &&= step.done || step.optional
       }
-      return { ...topic, steps, next: steps.find((step) => !step.done) }
+      return { ...topic, steps, next: steps.find((step) => !step.done && !step.optional) }
     }),
   }
 }
@@ -73,19 +74,19 @@ function notesSteps(topic, allDone, finished) {
   })
 }
 
-function surveyStep({ topic_number: number }, phase, surveys) {
-  const survey = surveys && surveys.find((item) => item.topic_number === number && item.phase === phase)
-  if (!survey) return []
-  return [{
+function surveyStep({ topic_number: number }, phase, surveys, role) {
+  const survey = surveys.find((item) => item.topic_number === number && item.phase === phase)
+  return {
     kind: 'survey',
     id: phase,
     icon: '📋',
     name: PHASES[phase],
-    detail: `${survey.questions} question${survey.questions === 1 ? '' : 's'}`,
+    detail: survey ? `${survey.questions} question${survey.questions === 1 ? '' : 's'}` : role === 'student' ? 'Not open yet' : 'For students',
     path: `/student/survey/${number}/${phase}`,
     action: `Start ${PHASES[phase]} →`,
-    done: survey.done,
-  }]
+    done: Boolean(survey?.done),
+    optional: !survey,
+  }
 }
 
 function missionSteps(topic, missions, solved) {

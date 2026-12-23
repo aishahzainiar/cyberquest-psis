@@ -17,7 +17,7 @@ export const surveyError = (error) => (['PGRST202', 'PGRST205', '42883'].include
 export async function fetchSurveys(role) {
   if (role !== 'student') return []
   const { data } = await supabase.rpc('my_surveys')
-  return data && data.agreed !== false ? data.surveys : []
+  return data?.surveys ?? []
 }
 
 export const inPhase = (question, phase) => question.phase === 'both' || question.phase === phase

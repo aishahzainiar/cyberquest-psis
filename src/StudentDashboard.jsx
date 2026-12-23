@@ -41,7 +41,7 @@ export default function StudentDashboard() {
 
   const isStudent = profile.role === 'student'
   const topics = data?.topics ?? []
-  const steps = topics.flatMap((topic) => topic.steps)
+  const steps = topics.flatMap((topic) => topic.steps).filter((step) => !step.optional)
   const doneCount = steps.filter((step) => step.done).length
   const percent = steps.length ? Math.round((doneCount / steps.length) * 100) : 0
 
@@ -81,7 +81,7 @@ export default function StudentDashboard() {
           <HomeworkList />
 
           {isStudent && <h2 className="admin-section-title">Learning Path</h2>}
-          <p className="student-status">Read every subtopic 📖, solve the Case Study 📂, then take the quiz 🧠. {isStudent ? 'The case study opens after all the notes, and the quiz opens after the case study.' : 'You can open everything. Students open the case study after all the notes, and the quiz after the case study.'}</p>
+          <p className="student-status">Answer the Pre-Survey 📋, read every subtopic 📖, solve the Case Study 📂, take the quiz 🧠, then answer the Post-Survey 📋. {isStudent ? 'A chapter is completed after all its steps.' : 'You can open everything. Students open the steps in this order.'}</p>
           {topics.length === 0 && <p>No chapters are available yet.</p>}
           <div className="topic-grid centered journey-grid">
             {topics.map((topic) => (

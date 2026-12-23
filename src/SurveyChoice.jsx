@@ -16,7 +16,7 @@ export default function SurveyChoice() {
   }, [])
 
   async function change() {
-    if (agreed && !ask('Stop taking part? All your survey answers will be deleted.')) return
+    if (agreed && !ask('Stop taking part? All your survey answers will be deleted. Your chapters stay completed.')) return
     setBusy(true)
     setError('')
     const { error: saveError } = await supabase.rpc('join_survey', { p_agree: !agreed })
@@ -29,7 +29,7 @@ export default function SurveyChoice() {
   return (
     <section className="class-form profile-form">
       <h2>Research Survey</h2>
-      <p role="status">{agreed ? 'You take part in the research. Thank you!' : 'You do not take part in the research.'}</p>
+      <p role="status">{agreed ? 'You take part in the research. Thank you!' : 'You do not take part in the research. Your survey answers are not saved.'}</p>
       {error && <div className="class-message error" role="alert">{error}</div>}
       <button type="button" className="class-btn" disabled={busy} onClick={change}>{agreed ? 'Stop Taking Part' : 'Take Part'}</button>
     </section>

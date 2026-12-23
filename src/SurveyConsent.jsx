@@ -11,7 +11,8 @@ export function ConsentText({ text }) {
       <li>This study looks at how students learn cybersecurity with CYBERQUEST.</li>
       <li>There is a short survey before and after each chapter. It is not a test, and it does not change your marks or XP.</li>
       <li>The researcher sees your answers with a participant code and your class, not with your name.</li>
-      <li>You choose freely. You can say no, and you can stop at any time in My Profile. Your answers are then deleted.</li>
+      <li>You choose freely if your answers are used. If you say no, you still answer the surveys to complete a chapter, but we do not save your answers.</li>
+      <li>You can stop at any time in My Profile. Your answers are then deleted.</li>
     </ul>
   )
 }
@@ -36,7 +37,7 @@ export default function SurveyConsent({ title, consent, onChoice }) {
       {error && <div className="student-error" role="alert">{error}</div>}
       <div className="student-complete">
         <button type="button" className="primary-btn" disabled={busy} onClick={() => choose(true)}>Yes, I agree to take part</button>
-        <button type="button" className="secondary-btn" disabled={busy} onClick={() => choose(false)}>No, thank you</button>
+        <button type="button" className="secondary-btn" disabled={busy} onClick={() => choose(false)}>No, do not save my answers</button>
       </div>
     </section>
   )

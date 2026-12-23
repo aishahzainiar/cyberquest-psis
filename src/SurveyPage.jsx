@@ -65,19 +65,20 @@ function Survey({ topicNumber, phase }) {
       </header>
 
       {data.agreed === null && <SurveyConsent title={data.title} consent={data.consent} onChoice={choose} />}
-      {data.agreed && !data.done && (
+      {data.agreed !== null && !data.done && (
         <section className="student-note">
           <p>{phase === 'pre' ? 'Answer before you start this chapter. There are no marks, so be honest!' : 'You finished this chapter! Tell us how it is now. There are no marks, so be honest!'}</p>
+          {!data.agreed && <p className="class-hint">You do not take part in the research, so your answers are not saved. We only note that you are done.</p>}
           <SurveyForm questions={data.questions} draftKey={`cyberquest-survey-${profile.id}-${topicNumber}-${phase}`} onSubmit={submit} />
         </section>
       )}
-      {(data.agreed === false || (data.agreed && data.done)) && (
+      {data.agreed !== null && data.done && (
         <>
           <section className="quiz-score" role="status">
             <span>{data.agreed ? '💜' : '👍'}</span>
             <div>
-              <h2>{data.agreed ? 'Thank you! Your answers were sent.' : 'That is fine. You will not see the surveys.'}</h2>
-              <p>{data.agreed ? 'You help us to make learning better.' : 'You can change your mind in My Profile.'}</p>
+              <h2>{data.agreed ? 'Thank you! Your answers were sent.' : 'Thank you! This survey is done.'}</h2>
+              <p>{data.agreed ? 'You help us to make learning better.' : 'Your answers were not saved. You can change your mind in My Profile.'}</p>
             </div>
           </section>
           <NextStep topicNumber={topicNumber} />
