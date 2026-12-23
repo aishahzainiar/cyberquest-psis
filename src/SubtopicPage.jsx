@@ -4,7 +4,6 @@ import { supabase } from './lib/supabase'
 import { syllabusError } from './lib/journey'
 import { makeSlides } from './lib/slides'
 import { ALL_SUBTOPICS, subtopicOf, subtopicPath } from './syllabus'
-import Activities from './Activities'
 import HeroSays from './HeroSays'
 import NoteDeck from './NoteDeck'
 import RewardNotice from './RewardNotice'
@@ -140,7 +139,6 @@ function SubtopicContent({ topicNumber, code }) {
         </>
       )}
 
-      <Activities chapter={topic.topic_number} code={code} />
 
       <nav className="subtopic-nav" aria-label="Subtopics">
         {before && <Link className="secondary-btn" to={subtopicPath(before.code)}>← {before.code} {before.name}</Link>}
