@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { inPhase, KINDS, PHASES, surveyError, TIMES } from './lib/survey'
 import { ask } from './lang'
@@ -120,7 +121,8 @@ function Preview({ questions }) {
 
 // The admin writes the research surveys here and sees the answers.
 export default function ManageSurveys() {
-  const [chapter, setChapter] = useState(1)
+  const [params] = useSearchParams()
+  const [chapter, setChapter] = useState(Number(params.get('chapter')) || 1)
   const [view, setView] = useState('questions')
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
@@ -151,7 +153,7 @@ export default function ManageSurveys() {
     return ''
   }
 
-  const now = data?.chapters.find((item) => item.topic_number === chapter)
+  const now = data?.chapters.find((item) => item.topic_number === chapter) ?? data?.chapters[0]
   return (
     <>
       <header className="admin-header">

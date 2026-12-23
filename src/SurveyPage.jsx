@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useOutletContext, useParams } from 'react-router-dom'
+import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { playSound } from './lib/sound'
 import { PHASES, surveyError } from './lib/survey'
@@ -9,6 +9,17 @@ import SurveyForm from './SurveyForm'
 import { NextStep, StepGate } from './TopicSteps'
 import './App.css'
 import './Student.css'
+
+// A closed survey, or somebody who is not a student.
+function NoSurvey({ role, topicNumber, phase }) {
+  return (
+    <section className="student-note">
+      <h1 className="survey-title">📋 {PHASES[phase]}</h1>
+      <p>{role === 'student' ? 'This survey is not open yet.' : 'Only students answer this survey, after an admin opens it.'}</p>
+      {role === 'admin' && <Link className="primary-btn" to={`/admin/surveys?chapter=${topicNumber}`}>Write the Questions →</Link>}
+    </section>
+  )
+}
 
 function Survey({ topicNumber, phase }) {
   const { profile } = useOutletContext()
@@ -27,7 +38,7 @@ function Survey({ topicNumber, phase }) {
 
   if (error) return <div className="student-error" role="alert">{error}</div>
   if (!data) return <p>Loading the survey...</p>
-  if (data.closed || !data.questions) return <p>This survey is not open.</p>
+  if (data.closed || !data.questions) return <NoSurvey role={profile.role} topicNumber={topicNumber} phase={phase} />
 
   async function submit(answers) {
     const { error: sendError } = await supabase.rpc('submit_survey', { p_topic_number: Number(topicNumber), p_phase: phase, p_answers: answers })
