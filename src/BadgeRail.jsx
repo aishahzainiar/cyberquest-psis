@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import { fetchRewards, REWARDS_CHANGED } from './lib/rewards'
-import LanguageSwitch from './LanguageSwitch'
 import './BadgeRail.css'
 
 function Badges({ studentId }) {
@@ -51,7 +50,6 @@ export default function BadgeRail({ children }) {
 
   return (
     <div className={`page-area ${student ? 'with-badges' : ''}`}>
-      <LanguageSwitch />
       {student && <Badges key={user.id} studentId={user.id} />}
       {children}
     </div>

@@ -1,16 +1,19 @@
-.page-area { position: relative; }
 .language-switch { position: absolute; top: 7px; left: 16px; z-index: 5; display: flex; gap: 3px; padding: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
 .language-switch button { padding: 5px 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 0.75rem; font-weight: 800; line-height: 1.2; cursor: pointer; }
 .language-switch button:hover { color: var(--text); }
 .language-switch button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent-text); }
 .language-switch b { display: none; }
+/* In the menu, above the profile */
+.admin-sidebar > .language-switch { position: static; margin: -10px 0 14px; }
+.admin-sidebar > .language-switch button { flex: 1; padding: 8px 10px; font-size: 0.8125rem; }
+
 .login-page > .language-switch { right: 20px; left: auto; top: 18px; }
 
 /* On small screens the buttons are in the bar with the menu button. */
 .side-topbar .language-switch { position: static; margin-left: auto; }
 .side-topbar .language-switch button { padding: 9px 8px; border: 0; border-radius: 999px; }
 @media (max-width: 1050px) {
-  .page-area > .language-switch { display: none; }
+  .admin-sidebar > .language-switch { display: none; }
   .side-topbar .language-switch span { display: none; }
   .side-topbar .language-switch b { display: inline; }
 }

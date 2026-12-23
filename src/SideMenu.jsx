@@ -44,6 +44,7 @@ export default function SideMenu({ name, bottom, children }) {
         onClick={(event) => { if (event.target.closest('a')) setOpen(false) }}
       >
         <Brand name={name} />
+        <LanguageSwitch />
         {children}
         <div className="sidebar-bottom">{bottom}</div>
       </aside>

@@ -3,7 +3,7 @@ import './LanguageSwitch.css'
 
 const LANGUAGES = [['en', 'English', 'EN'], ['ms', 'Melayu', 'BM']]
 
-// The English and Malay buttons in the corner of every page.
+// The English and Malay buttons in the side menu, above the profile, and in the corner of the login pages.
 export default function LanguageSwitch() {
   const language = useLanguage()
   return (
