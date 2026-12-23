@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { MODELS } from '../scenes/models'
 import { COLORS, forget, glow, mesh } from './space'
+import { playSound } from '../lib/sound'
 
 const WIDE = 2.7 // of one lane
 const FAR = 46
@@ -75,6 +76,7 @@ export default function run(space, level, { onEvent, hero = 'aina', city = 0x3b2
         if (away <= 0 && lane >= 0 && !sent) {
           sent = true
           space.burst(new T.Vector3(xOf(lane), 1.5, 0), COLORS[lane % 4], 24, 5)
+          playSound('pop')
           onEvent('pass')
         }
       }

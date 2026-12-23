@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
-import { useRoom } from './lib/useRoom'
+import { useRoom, useRoomSounds } from './lib/useRoom'
 import { useMaximize } from './lib/useMaximize'
+import { playSound } from './lib/sound'
 import { dragonText, dueText, playerName, prizeText, themeOf } from './classThemes'
 import Avatar from './Avatar'
 import RewardNotice from './RewardNotice'
@@ -20,6 +21,7 @@ export default function ClassGame() {
 function Room({ roomId }) {
   const { profile } = useOutletContext()
   const { state, deadline, offline, act } = useRoom('play_game_room', roomId, 3000)
+  useRoomSounds(state)
   const [answered, setAnswered] = useState(null) // { question, choice, is_correct, answer, points }
   const [prize, setPrize] = useState(null)
   const [sending, setSending] = useState(null) // the number of the button that was pressed
@@ -44,12 +46,16 @@ function Room({ roomId }) {
   async function answer(choice) {
     const { question, turn } = state
     const data = await send(choice, 'answer_game_room', { p_turn: turn, p_choice: choice })
-    if (data?.result) setAnswered({ question, choice, ...data.result })
+    if (!data?.result) return
+    playSound(data.result.is_correct ? 'right' : 'wrong')
+    setAnswered({ question, choice, ...data.result })
   }
 
   async function openPrize(pick) {
     const data = await send(pick, 'open_game_prize')
-    if (data?.prize) setPrize(data.prize)
+    if (!data?.prize) return
+    playSound(data.prize.amount < 0 ? 'wrong' : 'coin')
+    setPrize(data.prize)
   }
 
   if (!state) return <p>{offline ? 'No connection. Trying again...' : 'Loading the game...'}</p>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { splitNote } from './lib/noteBlocks'
 import { loadPlace, savePlace } from './lib/slides'
 import { useMaximize } from './lib/useMaximize'
+import { playSound } from './lib/sound'
 import { topicCard } from './topicCards'
 import NoteIntro from './NoteIntro'
 import NoteSim from './notes/NoteSim'
@@ -32,12 +33,19 @@ export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter',
   function go(index) {
     const next = { index, furthest: Math.max(index, place.furthest) }
     moved.current = true
+    playSound('page')
     setPlace(next)
     savePlace(placeKey, next)
   }
 
   function see(card) {
+    if (!opened[slide.id]?.[card]) playSound('open')
     setOpened((old) => ({ ...old, [slide.id]: { ...old[slide.id], [card]: true } }))
+  }
+
+  function pick(option) {
+    playSound(option === slide.quiz.correct_option ? 'right' : 'wrong')
+    setPicked({ ...picked, [slide.id]: [...tried, option] })
   }
 
   const cardCount = slide.note ? splitNote(slide.note.content).filter((block) => block.title).length : 0
@@ -73,7 +81,7 @@ export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter',
       {slide.note && <NoteSlide key={slide.id} note={slide.note} topicNumber={topicNumber} seen={opened[slide.id] ?? {}} onSee={see} />}
       {slide.sim && <NoteSim key={slide.id} sceneId={slide.sim} />}
       {slide.quiz && (
-        <PopQuiz key={slide.id} quiz={slide.quiz} picked={tried} onPick={(option) => setPicked({ ...picked, [slide.id]: [...tried, option] })} />
+        <PopQuiz key={slide.id} quiz={slide.quiz} picked={tried} onPick={pick} />
       )}
 
       <div className="note-nav">

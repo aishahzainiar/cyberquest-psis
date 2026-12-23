@@ -2136,3 +2136,6 @@ Tick everything that the mission asks for. => Tandakan semua yang diminta oleh m
 
 # Moving background
 Moving background => Latar bergerak
+
+# Sound
+Sound => Bunyi

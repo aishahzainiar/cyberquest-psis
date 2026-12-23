@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { playSound } from './lib/sound'
 import './App.css'
 import './Student.css'
 
@@ -21,6 +22,7 @@ export default function MissionStep({ step, onAnswer, onSolved }) {
     } else {
       setWrong({ ...wrong, [option]: true })
       setLatest(data.feedback)
+      playSound('wrong')
     }
   }
 

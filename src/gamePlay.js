@@ -20,7 +20,7 @@ const missed = (what) => ({ found, total, extra }) => [
 const aimAt = (Board, button) => ({ Board, empty: [], answer: setAnswer, ready: (value) => value.length > 0, button, wrong: missed('targets') })
 const choose = (Board, button) => ({ Board, empty: {}, answer: mapAnswer, ready: complete('items'), button: () => button, wrong: rightOf('answers are') })
 const protect = (Board, button) => ({ Board, empty: {}, answer: mapAnswer, ready: complete('places'), button: () => button, wrong: rightOf('places are') })
-const shoot = (Board) => ({ Board, empty: '', answer: choiceAnswer, ready: Boolean, button: () => 'Fire! 🔥', wrong: () => ['The shot bounced off!'] })
+const shoot = (Board) => ({ Board, empty: '', answer: choiceAnswer, ready: Boolean, button: () => 'Fire! 🔥', wrong: () => ['The shot bounced off!'], flight: 0.8 })
 const build = (Board, button) => ({ Board, empty: {}, answer: mapAnswer, ready: complete('items'), button: () => button, wrong: rightOf('parts are') })
 const labelled = (value, level) => Object.keys(value).length === level.people.length
 

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { ITEMS } from '../scenes/models'
 import { COLORS, forget, glow, mesh } from './space'
+import { playSound } from '../lib/sound'
 
 // A cannon and floating islands with answers. state: { choice, shot: number of shots, hit }
 export default function cannon(space, level, { ball = 'patch', onEvent }) {
@@ -72,6 +73,7 @@ export default function cannon(space, level, { ball = 'patch', onEvent }) {
     } else {
       space.burst(at, 0xff3b5c, 16, 4)
       bounce = { island, life: 1 }
+      playSound('thud')
     }
     onEvent('landed')
   }
@@ -80,7 +82,7 @@ export default function cannon(space, level, { ball = 'patch', onEvent }) {
     update(next) {
       const fired = next.shot > state.shot
       state = next
-      if (fired) { flying = 0; if (calm) land() }
+      if (fired) { playSound('cannon'); flying = 0; if (calm) land() }
     },
     command() {},
     fit(aspect) {

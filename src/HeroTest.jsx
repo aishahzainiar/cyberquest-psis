@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { pictureUrl } from './noteArt'
+import { playSound } from './lib/sound'
 import './HeroTest.css'
 
 // The mini game on the main page. Visitors play it without an account.
@@ -37,10 +38,12 @@ export default function HeroTest() {
   function answer(trick) {
     const good = trick === round.trick
     setRight(good)
+    playSound(good ? 'right' : 'wrong')
     if (good) setHits(hits + 1)
   }
 
   function next() {
+    if (index === rounds.length - 1 && hits > 0) playSound('win')
     setRight(null)
     setIndex(index + 1)
   }

@@ -17,3 +17,12 @@
   .side-shade { position: fixed; inset: 0; z-index: 18; display: block; background: #05030fb3; }
 }
 @media (prefers-reduced-motion: reduce) { .admin-sidebar { transition: none; } }
+
+/* The switches for the sound and the moving background */
+.side-switches { display: grid; gap: 2px; }
+.admin-sidebar .sidebar-bottom .side-switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 3px 6px; border: 0; background: none; color: var(--muted); font-size: 0.8125rem; font-weight: 800; text-align: left; cursor: pointer; }
+.admin-sidebar .sidebar-bottom .side-switch:hover { color: var(--text); }
+.side-switch i { position: relative; flex-shrink: 0; width: 34px; height: 19px; border-radius: 12px; background: var(--border); }
+.side-switch i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: white; transition: transform .2s; }
+.side-switch[aria-checked=true] i { background: #14875f; }
+.side-switch[aria-checked=true] i::after { transform: translateX(15px); }

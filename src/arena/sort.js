@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { MODELS } from '../scenes/models'
 import { COLORS, floor, forget, glow, mesh } from './space'
+import { playSound } from '../lib/sound'
 
 // A robot arm takes one box after another from the belt. state: { index, choice, finished, solved, counts: { bin: n } }
 // onEvent('pass') is called when the box is in the chosen bin.
@@ -117,6 +118,7 @@ export default function sort(space, level, { onEvent }) {
             sent = true
             space.burst(new T.Vector3(places[bin].x, 1.4, places[bin].z), COLORS[bin % 4], 22, 4)
             load.visible = false
+            playSound('drop')
             onEvent('pass')
           }
         }

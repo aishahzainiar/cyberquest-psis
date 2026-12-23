@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useMaximize } from './lib/useMaximize'
+import { playSound } from './lib/sound'
 import { pictureUrl } from './noteArt'
 import './Student.css'
 import './FlipNotes.css'
@@ -28,7 +29,10 @@ function CurrentTask({ task, workState, onCheck, onSolved, onError }) {
     setBusy(false)
     if (checkError) setError(onError(checkError))
     else if (data.is_correct) onSolved({ task_number: task.task_number, given: typed ? text.trim() : null, feedback: data.feedback })
-    else setWrongTry(attempt)
+    else {
+      playSound('wrong')
+      setWrongTry(attempt)
+    }
   }
 
   return (
@@ -72,6 +76,11 @@ export default function LabRoom({ eyebrow, lab, tasks, solved, Workspace, onChec
   const current = answers ? null : tasks.find((task) => !solved[task.task_number])
   const doneCount = tasks.filter((task) => solved[task.task_number]).length
 
+  function solve(row) {
+    playSound(doneCount + 1 === tasks.length ? 'win' : 'right')
+    onSolved(row)
+  }
+
   function reset() {
     if (!ask(answers ? 'Start with a fresh workspace?' : 'Start with a fresh workspace? Your solved tasks are kept.')) return
     setWorkState({})
@@ -103,7 +112,7 @@ export default function LabRoom({ eyebrow, lab, tasks, solved, Workspace, onChec
           {!answers && !current && tasks.length > 0 && <div className="lab-finished" role="status">{children}</div>}
 
           {current && (
-            <CurrentTask key={current.task_number} task={current} workState={workState} onCheck={onCheck} onSolved={onSolved} onError={onError} />
+            <CurrentTask key={current.task_number} task={current} workState={workState} onCheck={onCheck} onSolved={solve} onError={onError} />
           )}
 
           <ol className="lab-list">

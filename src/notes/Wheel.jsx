@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Panel, Picture } from './parts'
 import { colorOf, isCalm } from './formats'
+import { playSound } from '../lib/sound'
 
 const SPIN = 2200 // milliseconds, the same as in NoteFormats.css
 
@@ -19,6 +20,7 @@ export default function Wheel({ cards, seen, onSee }) {
     setTurn((old) => old - 1080 - ((((old + index * part) % 360) + 360) % 360))
     if (isCalm()) { stop(); return }
     setSpinning(true)
+    playSound('spin')
     timer.current = setTimeout(stop, SPIN)
   }
   const spin = () => stopAt(cards.find(({ index }) => !seen[index])?.index ?? (at + 1) % cards.length)

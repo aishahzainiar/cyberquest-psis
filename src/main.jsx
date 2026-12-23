@@ -4,7 +4,10 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import App from './App'
+import { startSounds } from './lib/sound'
 import './index.css'
+
+startSounds()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import { playSound } from './lib/sound'
 import { describeAnswer, isAnswered } from './lib/quizAnswers'
 import { percentOf } from './lib/quizAttempts'
 import HeroSays from './HeroSays'
@@ -144,6 +145,7 @@ function Quiz({ topicNumber }) {
     } else {
       localStorage.removeItem(storageKey(attemptId))
       setResult(data)
+      playSound(data.score >= data.max_score / 2 ? 'win' : 'open')
       window.scrollTo(0, 0)
     }
     setBusy(false)

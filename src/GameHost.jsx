@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
-import { useRoom } from './lib/useRoom'
+import { useRoom, useRoomSounds } from './lib/useRoom'
 import { useMaximize } from './lib/useMaximize'
 import { dragonText, dueText, playerName, themeOf } from './classThemes'
 import Avatar from './Avatar'
@@ -21,6 +21,7 @@ export default function GameHost() {
 function Host({ roomId }) {
   const { profile } = useOutletContext()
   const { state, deadline, offline, act } = useRoom('host_game_room', roomId, 2000)
+  useRoomSounds(state)
   const [minutes, setMinutes] = useState(5)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -46,7 +47,7 @@ function Host({ roomId }) {
       <div className={`game room room-${state.theme} ${maximized ? 'maximized' : ''}`}>
         <div className="game-top">
           <strong>{state.title}</strong>
-          <span>{state.status === 'playing' && (state.homework ? `Due ${dueText(state.due)}` : <>Code {state.code} <RoomClock deadline={deadline} /></>)}</span>
+          <span>{state.status === 'playing' && (state.homework ? `Due ${dueText(state.due)}` : <>Code {state.code} <RoomClock deadline={deadline} loud /></>)}</span>
           <button type="button" className="note-maximize" onClick={() => setMaximized(!maximized)}>{maximized ? 'Minimize' : 'Maximize'}</button>
         </div>
         {error && <div className="class-message error" role="alert">{error}</div>}

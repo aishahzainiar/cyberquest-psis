@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import { playSound } from './lib/sound'
 import HeroSays from './HeroSays'
 import HomeLink from './HomeLink'
 import MissionStep from './MissionStep'
@@ -90,7 +91,10 @@ function Mission({ missionId }) {
           key={current.id}
           step={current}
           onAnswer={(option) => supabase.rpc('answer_mission_step', { p_step_id: current.id, p_option: option })}
-          onSolved={(stepId, answer) => setData({ mission, solved: { ...solved, [stepId]: answer } })}
+          onSolved={(stepId, answer) => {
+            playSound(done.length + 1 === steps.length ? 'win' : 'right')
+            setData({ mission, solved: { ...solved, [stepId]: answer } })
+          }}
         />
       )}
 

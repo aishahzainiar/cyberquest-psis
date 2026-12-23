@@ -3,12 +3,14 @@ import { Link, useParams } from 'react-router-dom'
 import SceneView from './SceneView'
 import { SCENES } from './scenes/list'
 import { loadScene } from './scenes/load'
+import { playSound } from './lib/sound'
 import { subtopicOf, subtopicPath } from './syllabus'
 import './App.css'
 import './Student.css'
 import './Scenes.css'
 
 const LEVELS = { info: '👀 Look closely', warn: '⚠️ Warning', bad: '🚨 Danger', ok: '🛡️ Protected' }
+const STEP_SOUNDS = { info: 'page', warn: 'warn', bad: 'alarm', ok: 'shield' }
 // Time to read a step before Play goes on.
 const readingTime = (step) => 2500 + step.text.length * 45
 
@@ -19,6 +21,7 @@ function Player({ scene }) {
   const [playing, setPlaying] = useState(false)
   const [big, setBig] = useState(false)
   const log = useRef(null)
+  const heard = useRef(0) // the step that made the last sound
   const step = steps[index]
   const last = index === steps.length - 1
   const next = SCENES[SCENES.findIndex(({ id }) => id === scene.id) + 1]
@@ -53,6 +56,12 @@ function Player({ scene }) {
     }
     window.addEventListener('keydown', press)
     return () => window.removeEventListener('keydown', press)
+  }, [index, steps])
+
+  useEffect(() => {
+    if (heard.current === index) return
+    heard.current = index
+    playSound(STEP_SOUNDS[steps[index].level])
   }, [index, steps])
 
   useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight }, [index, settled])

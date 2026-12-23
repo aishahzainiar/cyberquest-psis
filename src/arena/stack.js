@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { COLORS, floor, forget, glow, mesh } from './space'
+import { playSound } from '../lib/sound'
 
 const HIGH = 1.25 // of one part
 
@@ -92,12 +93,16 @@ export default function stack(space, level, { style }) {
         const goal = i * HIGH + (rocket ? 0.42 : 0.02)
         const before = part.position.y
         part.position.y = calm ? goal : before > goal ? Math.max(goal, before - Math.max(gap * 13, (before - goal) * 0.06)) : before + (goal - before) * ease
-        if (before > goal + 0.2 && part.position.y <= goal + 0.01) space.burst(new T.Vector3(0, goal, 1), 0xd9ccff, 10, 2.5)
+        if (before > goal + 0.2 && part.position.y <= goal + 0.01) {
+          space.burst(new T.Vector3(0, goal, 1), 0xd9ccff, 10, 2.5)
+          playSound('thud')
+        }
       })
       const full = state.order.length === count
       top.visible = full
       top.position.y = count * HIGH + (rocket ? 0.42 : 0.02)
       if (state.solved && rocket) {
+        if (lift === 0) playSound('rocket')
         lift += gap
         fire.visible = true
         fire.scale.y = calm ? 1 : 0.8 + Math.sin(time * 30) * 0.25

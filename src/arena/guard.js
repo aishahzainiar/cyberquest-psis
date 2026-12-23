@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { MODELS } from '../scenes/models'
 import { floor, forget, glow, mesh } from './space'
+import { playSound } from '../lib/sound'
 
 // A small city in danger. Every place gets one protection. state: { placed: { place: card }, chosen, solved, wrong }
 export default function guard(space, level, { night = 0x1d1545 }) {
@@ -48,6 +49,7 @@ export default function guard(space, level, { night = 0x1d1545 }) {
           place.gift.userData.model = model
           place.holder.add(place.gift)
           space.burst(place.holder.position.clone().setY(2.5), 0x45e6a8, 16, 3)
+          playSound('shield')
         }
       }
       if (next.wrong && !state.wrong) shake = 1

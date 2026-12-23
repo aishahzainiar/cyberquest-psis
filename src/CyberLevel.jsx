@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { PLAY } from './gamePlay'
+import { playSound } from './lib/sound'
 import Stars from './Stars'
 import './Games.css'
 import './Arcade.css'
@@ -35,6 +36,7 @@ export default function CyberLevel({ game, level, number, isLast, onSend, onDone
       return
     }
     setResult(data)
+    playSound(data.is_correct ? 'right' : 'wrong', play.flight)
     if (!data.is_correct) setMistakes(mistakes + 1)
   }
 

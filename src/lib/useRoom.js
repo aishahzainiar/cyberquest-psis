@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from './supabase'
+import { playSound } from './sound'
 
 // Keeps a live room up to date by asking the database every few seconds.
 // name is the function that gives the state of the room. act() runs any function of
@@ -41,4 +42,19 @@ export function useRoom(name, roomId, every) {
   }, [roomId, show])
 
   return { state, deadline, offline, act }
+}
+
+// What the host and the students hear when a room changes. Not when the page opens.
+export function useRoomSounds(state) {
+  const old = useRef(null)
+  useEffect(() => {
+    const before = old.current
+    old.current = state
+    if (!before || !state || before === state) return
+    if (before.status !== state.status) {
+      if (state.status === 'playing') playSound('start')
+      if (state.status === 'ended') playSound('win')
+    } else if (state.status === 'lobby' && state.players?.length > before.players?.length) playSound('pop')
+    else if (state.news && state.news.id !== before.news?.id) playSound('alarm')
+  }, [state])
 }

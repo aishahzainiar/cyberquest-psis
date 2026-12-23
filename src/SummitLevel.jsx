@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { pictureUrl } from './noteArt'
 import { LEVEL_COUNT, traceBeam } from './lib/beam'
 import { PEOPLE } from './summitPeople'
+import { playSound } from './lib/sound'
 import Stars from './Stars'
 import SummitBoard from './SummitBoard'
 import './Games.css'
@@ -50,6 +51,7 @@ export default function SummitLevel({ level, number, isLast, onSend, onDone }) {
       return
     }
     setResult(data)
+    playSound(data.is_correct ? 'right' : 'wrong')
     if (!data.is_correct) setMistakes(mistakes + 1)
   }
 

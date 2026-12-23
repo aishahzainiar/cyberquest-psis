@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { readAnswer, STYLES } from './lib/practice'
+import { playSound } from './lib/sound'
 import { subtopicOf } from './syllabus'
 import PracticeBoard from './PracticeBoards'
 
@@ -32,6 +33,7 @@ export default function PracticeQuestion({ question, number = 0, isLast, onSend,
     }
     setTries(tries + 1)
     setResult(data)
+    playSound(data.is_correct ? 'right' : 'wrong')
   }
 
   function advice() {

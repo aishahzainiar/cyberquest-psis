@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import { playSound } from './lib/sound'
 import { syllabusError } from './lib/journey'
 import { makeSlides } from './lib/slides'
 import { ALL_SUBTOPICS, subtopicOf, subtopicPath } from './syllabus'
@@ -87,6 +88,7 @@ function SubtopicContent({ topicNumber, code }) {
     if (error) {
       setSaveError(`Could not save your progress: ${syllabusError(error).message}`)
     } else {
+      playSound('win')
       setReward(finished && !chapterDone)
       setData({ ...data, done: true, chapterDone: finished })
       setReading(false)

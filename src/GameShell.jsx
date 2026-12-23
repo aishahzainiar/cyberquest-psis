@@ -3,6 +3,7 @@ import { Link, useOutletContext } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
 import { useMaximize } from './lib/useMaximize'
 import { fetchBestStars } from './lib/gameScores'
+import { playSound } from './lib/sound'
 import RewardNotice from './RewardNotice'
 import './Student.css'
 import './FlipNotes.css'
@@ -39,6 +40,7 @@ export default function GameShell({ game, onStart, Level }) {
         : `Could not start the game: ${result.error.message}`)
       return
     }
+    playSound('start')
     setPlay(result)
     setIndex(0)
     setTotal(0)
@@ -48,7 +50,10 @@ export default function GameShell({ game, onStart, Level }) {
   function finishLevel(stars) {
     setTotal(stars)
     setIndex(index + 1)
-    if (index + 1 === play.levels.length) setBest(Math.max(best, stars))
+    if (index + 1 === play.levels.length) {
+      setBest(Math.max(best, stars))
+      playSound('win')
+    }
   }
 
   return (

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { supabase } from './supabase'
+import { playSound } from './sound'
 
 // The inbox is in supabase/notifications.sql. Sent to the window when notifications were read or deleted.
 const INBOX_CHANGED = 'cyberquest:inbox'
 const EVERY = 60000 // looks again every minute
+let last = {} // the last count, to hear when something new arrives
 
 export const inboxError = (error) => (['PGRST202', '42883'].includes(error.code)
   ? 'The inbox is not in the database yet. Run supabase/notifications.sql in Supabase first.'
@@ -28,7 +30,13 @@ export function useUnread(userId) {
     let mounted = true
     const look = () => {
       if (document.hidden) return
-      supabase.rpc('unread_notifications').then(({ data }) => { if (mounted) setUnread({ userId, count: data ?? 0 }) })
+      supabase.rpc('unread_notifications').then(({ data, error }) => {
+        if (!mounted || error) return
+        const now = { userId, count: data ?? 0 }
+        if (last.userId === userId && now.count > last.count) playSound('inbox', 0.4)
+        last = now
+        setUnread(now)
+      })
     }
     look()
     const timer = setInterval(look, EVERY)

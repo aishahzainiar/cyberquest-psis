@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { MODELS } from '../scenes/models'
 import { floor, forget, glow, mesh } from './space'
+import { playSound } from '../lib/sound'
 
 const STEP = T.MathUtils.degToRad(42) // between two things
 const REACH = T.MathUtils.degToRad(13) // how far from the middle a thing can be and still be aimed at
@@ -67,6 +68,7 @@ export default function aim(space, level, { style, onEvent }) {
   // The laser
   const beams = []
   function shoot(thing) {
+    playSound('laser')
     const from = new T.Vector3(0.7, -1.1, -1).applyQuaternion(camera.quaternion)
     const to = thing.holder.position
     if (!calm) {
@@ -112,6 +114,7 @@ export default function aim(space, level, { style, onEvent }) {
       for (const thing of things) {
         const now = next.done.includes(thing.id)
         if (now && !thing.gone && started && blast) shoot(thing)
+        else if (now && !thing.gone && started) playSound('pop')
         thing.gone = now
       }
       if (next.solved && !state.solved) space.celebrate(camera.getWorldDirection(new T.Vector3()).multiplyScalar(8))

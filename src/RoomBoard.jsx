@@ -1,18 +1,26 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { pictureUrl } from './noteArt'
 import { playerName } from './classThemes'
+import { playSound } from './lib/sound'
 import Avatar from './Avatar'
 import './Leaderboard.css'
 
 // Parts of a live class game that the host and the students both see.
 
-export function RoomClock({ deadline }) {
+// loud: the last ten seconds tick. Only the host's screen does that.
+export function RoomClock({ deadline, loud = false }) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 500)
     return () => clearInterval(timer)
   }, [])
   const left = Math.max(0, Math.ceil((deadline - now) / 1000))
+  const ticked = useRef(11) // every second ticks once, also when the clock is corrected
+  useEffect(() => {
+    if (!loud || left <= 0 || left >= ticked.current) return
+    ticked.current = left
+    playSound('tick')
+  }, [loud, left])
   return <b className={`room-clock ${left <= 30 ? 'hurry' : ''}`} role="timer">⏱ {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</b>
 }
 

@@ -3,6 +3,7 @@ import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { practiceError } from './lib/practice'
 import { REWARDS_CHANGED } from './lib/rewards'
+import { playSound } from './lib/sound'
 import { useMaximize } from './lib/useMaximize'
 import { MODES } from './simTools'
 import { pictureUrl } from './noteArt'
@@ -62,6 +63,7 @@ function Round({ topic, mode }) {
       setXp(result.xp)
       window.dispatchEvent(new Event(REWARDS_CHANGED))
     }
+    if (queue.length === 1) playSound('win')
     setQueue(queue.slice(1))
     setSeen(seen + 1)
   }
