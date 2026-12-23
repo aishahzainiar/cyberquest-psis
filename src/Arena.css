@@ -1,0 +1,96 @@
+/* The 3D games. The labels are real buttons on top of the picture. */
+.arena { position: relative; isolation: isolate; height: clamp(340px, 54vh, 560px); overflow: hidden; border: 1px solid #7c5cff80; border-radius: 20px; background: radial-gradient(circle at 50% 115%, #5b2a9c, #1a1147 48%, #0a0720); cursor: grab; }
+.arena:active { cursor: grabbing; }
+.arena canvas, .arena video { position: absolute; inset: 0; display: block; }
+.arena video { z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.arena video[hidden] { display: none; }
+.game.maximized .arena { height: max(340px, calc(100vh - 370px)); }
+
+.arena-tag { position: absolute; left: 0; top: 0; z-index: 1; width: max-content; max-width: 190px; padding: 6px 11px; border: 2px solid #8b6cff; border-radius: 12px; background: #0c0920eb; color: white; font: inherit; font-size: 0.875rem; font-weight: 800; line-height: 1.3; text-align: center; }
+button.arena-tag { cursor: pointer; }
+button.arena-tag:disabled { cursor: default; }
+span.arena-tag { pointer-events: none; }
+.arena-tag.is-away { opacity: 0; pointer-events: none; }
+.arena-tag.is-locked { border-color: #67f5ff; box-shadow: 0 0 16px #67f5ff90; }
+.arena-tag.is-hit { border-color: #ff5f7a; color: var(--red-text); }
+.arena-tag.is-danger { border-color: #ff5f7a; }
+.arena-tag.is-safe { border-color: var(--glow); }
+.arena-tag.is-on { box-shadow: 0 0 0 3px #ffd166; }
+.arena-tag.is-part { max-width: min(250px, 78%); padding: 4px 10px; }
+.arena-tag.is-missing { visibility: hidden; }
+
+.color-0 { --tone: #8b5cf6; } .color-1 { --tone: #22b8f0; } .color-2 { --tone: #f0479b; } .color-3 { --tone: #f5b52e; }
+.arena-tag[class*='color-'] { border-color: var(--tone); }
+
+.arena-cross { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border: 2px solid #67f5ffb0; border-radius: 50%; pointer-events: none; background: linear-gradient(#67f5ff, #67f5ff) center / 2px 10px no-repeat, linear-gradient(#67f5ff, #67f5ff) center / 10px 2px no-repeat; }
+.arena-radar { position: absolute; left: 12px; bottom: 12px; width: 62px; height: 62px; border: 2px solid var(--glow); border-radius: 50%; background: conic-gradient(from -29deg, #45e6a850 58deg, #0c0920cc 0); pointer-events: none; }
+.arena-radar div { position: absolute; left: 50%; top: 50%; }
+.arena-radar i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #ffd166; }
+.arena-radar i.is-hit { background: #ff5f7a; }
+.arena-turn { position: absolute; top: 50%; z-index: 2; width: 44px; height: 54px; margin-top: -27px; border: 1px solid #8b6cff; border-radius: 14px; background: #0c0920c0; color: white; font-size: 1.125rem; }
+.arena-turn.is-left { left: 8px; }
+.arena-turn.is-right { right: 8px; }
+.arena-ar { position: absolute; right: 10px; top: 10px; z-index: 2; padding: 9px 14px; border: 1px solid var(--glow); border-radius: 14px; background: #0c2b22e6; color: var(--green-text); font: inherit; font-size: 0.875rem; font-weight: 900; }
+.arena-fire { position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); padding: 12px 24px; border: 0; border-radius: 30px; background: linear-gradient(#ff7a4d, #d92b5b); color: white; font: inherit; font-weight: 900; box-shadow: 0 5px 18px #d92b5b80; }
+.arena-fire:disabled { background: #37305c; color: #c9c2e8; box-shadow: none; }
+.arena-hint { margin: 9px 2px 0; color: var(--muted); font-size: 0.875rem; font-weight: 700; }
+.arena-hint[role='alert'] { color: var(--red-text); }
+.arena-now { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 2; margin: 0 auto; max-width: 600px; padding: 11px 16px; border: 2px solid var(--gold); border-radius: 16px; background: #0c0920f0; font-weight: 800; line-height: 1.45; text-align: center; pointer-events: none; }
+.arena-now b { margin-right: 6px; color: var(--gold); }
+
+.arena-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.arena-choices button { min-height: 54px; padding: 9px 12px; border: 2px solid var(--tone); border-radius: 16px; background: color-mix(in srgb, var(--tone) 24%, #0c0920); color: white; font: inherit; font-weight: 900; line-height: 1.3; }
+.arena-choices button[aria-pressed='true'] { box-shadow: 0 0 0 3px #ffffffc0; }
+.arena-choices button:disabled { opacity: .55; cursor: default; }
+
+.arena-list { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 13px 0 0; padding: 0; list-style: none; }
+.arena-list > strong { align-self: center; color: var(--gold); }
+.arena-list button { display: flex; align-items: center; gap: 10px; padding: 8px 13px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.875rem; font-weight: 700; line-height: 1.35; text-align: left; }
+.arena-list button:disabled { cursor: default; }
+.arena-list button > * { min-width: 0; }
+.arena-list button.is-now { border-color: var(--gold); }
+.arena-list em { padding: 3px 9px; border-radius: 10px; background: #0c0920; font-style: normal; font-weight: 800; color: var(--green-text); }
+.arena-list em[class] { border: 1px solid var(--tone); color: white; }
+.arena-list b { color: var(--red-text); }
+
+.arena-place { margin: 12px 0; padding: 12px 17px; border: 2px solid var(--gold); border-radius: 16px; background: var(--surface); }
+.arena-place h3 { margin: 0 0 5px; font-size: 1.0625rem; }
+.arena-place p { margin: 0; line-height: 1.5; }
+.arena-place p + p { margin-top: 5px; color: var(--green-text); }
+.arena-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.arena-cards button { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 11px 9px; border: 2px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.9375rem; font-weight: 800; line-height: 1.3; }
+.arena-cards img { width: 44px; height: 44px; }
+.arena-cards small { padding: 2px 8px; border-radius: 9px; background: var(--green-soft); color: var(--green-text); font-size: 0.75rem; }
+.arena-cards .is-used { border-color: var(--glow); }
+.arena-cards button[aria-pressed='true'] { border-color: var(--gold); }
+
+.arena-stack { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; }
+.arena-parts { display: grid; gap: 9px; }
+.arena-parts button { padding: 11px 14px; border: 2px dashed #8b6cff; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-weight: 800; line-height: 1.35; text-align: left; }
+.arena-parts button:hover:not(:disabled) { border-style: solid; border-color: var(--gold); }
+
+/* Without 3D, the labels are a normal list. */
+.arena.is-flat { height: auto; padding: 14px; cursor: default; }
+.arena.is-flat .arena-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+.arena.is-flat .arena-tag, .arena.is-flat .arena-now, .arena.is-flat .arena-fire { position: static; transform: none; }
+.arena.is-flat .arena-now { margin-bottom: 10px; }
+.arena.is-flat .is-missing { display: none; }
+.arena-failed { margin: 0 0 11px; }
+
+.scene-comet, .scene-justice { background: radial-gradient(circle at 80% 10%, #ff7a3c33, transparent 40%), linear-gradient(#100b2c, #2b1a5e); }
+.scene-hats, .scene-dash { background: linear-gradient(#1a1147, #45225f); }
+.scene-crystal, .scene-lockdown { background: linear-gradient(#131238, #14505a); }
+.scene-tricks, .scene-radar { background: linear-gradient(#1a1140, #2b3580); }
+.scene-antidote, .scene-keyshot { background: linear-gradient(#152057, #1a5d7c); }
+.scene-robot, .scene-vault { background: linear-gradient(#1c1444, #3d2b6e); }
+.scene-skybase, .scene-rocket { background: linear-gradient(#141033, #5a2d6b); }
+
+@media (max-width: 700px) {
+  .arena { height: 430px; }
+  .arena-tag { max-width: 145px; padding: 5px 8px; font-size: 0.8125rem; }
+  .arena-tag.is-part { max-width: 84%; font-size: 0.75rem; }
+  .arena-now { font-size: 0.9375rem; padding: 9px 12px; }
+  .arena-stack { grid-template-columns: minmax(0, 1fr); }
+  .arena-choices { grid-template-columns: 1fr 1fr; }
+  .arena-cards { grid-template-columns: 1fr 1fr; }
+}

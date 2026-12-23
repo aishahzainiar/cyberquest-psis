@@ -105,7 +105,7 @@ export function newId(used, style = used[0] ?? 'a') {
   return letters.find((letter) => !used.includes(letter)) ?? `x${used.length + 1}`
 }
 
-const KEEP = ['id', 'kind', 'picture', 'cost', 'budget', 'channel']
+const KEEP = ['id', 'kind', 'picture', 'model', 'cost', 'budget', 'channel']
 
 // The same shape as value, with empty texts, for a new item.
 export function blankLike(value, name = '') {

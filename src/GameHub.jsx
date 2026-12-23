@@ -33,6 +33,7 @@ export default function GameHub() {
           <article className="topic-card" key={game.id}>
             <div className={`topic-art ${game.color}`}>
               <span className="topic-number">{game.subtopic}</span>
+              {game.is3d && <span className="game-3d">{['comet', 'justice', 'tricks', 'radar'].includes(game.id) ? '3D + AR' : '3D'}</span>}
               <img className="topic-hero" src={pictureUrl(game.picture)} alt="" />
             </div>
             <div className="topic-info">

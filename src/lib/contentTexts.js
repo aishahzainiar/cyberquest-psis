@@ -5,7 +5,7 @@ import { splitNote } from './noteBlocks'
 // ids, pictures, the words of a password, a secret message and the letters of a word game.
 const SKIP = new Set([
   'id', 'kind', 'picture', 'color', 'level', 'mode', 'style', 'subtopic', 'question_type', 'bloom_level', 'correct_option',
-  'correct_person', 'blocks', 'secret', 'word', 'channel', 'world', 'tool', 'check_keys', 'accepted', 'marks', 'map', 'choice',
+  'correct_person', 'blocks', 'secret', 'word', 'channel', 'world', 'tool', 'check_keys', 'accepted', 'marks', 'map', 'choice', 'model',
 ])
 const isAddress = (text) => !/\s/.test(text) && /[@./\\]/.test(text)
 

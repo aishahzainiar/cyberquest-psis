@@ -2,6 +2,9 @@ import { PhishBoard, TowerBoard, KindBoard, RiverBoard, RolesBoard } from './Gam
 import {
   ZooBoard, TrainBoard, TempleBoard, CableBoard, OfficeBoard, PatrolBoard, WheelBoard, ChatBoard, GateBoard, ShopBoard,
 } from './ArcadeBoards'
+import {
+  PatchBoard, BaseBoard, CityBoard, CometBoard, DashBoard, HatBoard, KeyBoard, LawBoard, LockdownBoard, RiskBoard, RobotBoard, RocketBoard, TrickBoard,
+} from './ArenaBoards'
 import { shopCost } from './lib/shopCost'
 
 const setAnswer = (value) => ({ set: value })
@@ -9,6 +12,16 @@ const mapAnswer = (value) => ({ map: value })
 const choiceAnswer = (value) => ({ choice: value })
 const complete = (list) => (value, level) => Object.keys(value).length === level[list].length
 const rightOf = (what) => ({ found, total }) => [`${found} of ${total} ${what} right.`]
+// The 3D games: shoot, mark, choose, protect, build
+const missed = (what) => ({ found, total, extra }) => [
+  found < total && `You found ${found} of ${total} ${what}.`,
+  extra > 0 && `${extra} of your choices ${extra === 1 ? 'is' : 'are'} not a target.`,
+]
+const aimAt = (Board, button) => ({ Board, empty: [], answer: setAnswer, ready: (value) => value.length > 0, button, wrong: missed('targets') })
+const choose = (Board, button) => ({ Board, empty: {}, answer: mapAnswer, ready: complete('items'), button: () => button, wrong: rightOf('answers are') })
+const protect = (Board, button) => ({ Board, empty: {}, answer: mapAnswer, ready: complete('places'), button: () => button, wrong: rightOf('places are') })
+const shoot = (Board) => ({ Board, empty: '', answer: choiceAnswer, ready: Boolean, button: () => 'Fire! 🔥', wrong: () => ['The shot bounced off!'] })
+const build = (Board, button) => ({ Board, empty: {}, answer: mapAnswer, ready: complete('items'), button: () => button, wrong: rightOf('parts are') })
 const labelled = (value, level) => Object.keys(value).length === level.people.length
 
 // How each game plays: its board, an empty answer, when the answer can be sent,
@@ -114,4 +127,18 @@ export const PLAY = {
     button: () => 'Pay 🪙',
     wrong: () => ['A threat is still open, or you paid too much for one.'],
   },
+  comet: aimAt(CometBoard, () => 'Report to Base 📡'),
+  justice: aimAt(LawBoard, () => 'Close the Case ⚖️'),
+  tricks: aimAt(TrickBoard, (value) => `Report ${value.length} trick${value.length === 1 ? '' : 's'} 🚨`),
+  radar: aimAt(RiskBoard, () => 'Send the Report 📋'),
+  hats: choose(HatBoard, 'Check My Run 🏁'),
+  dash: choose(DashBoard, 'Check My Run 🏁'),
+  robot: choose(RobotBoard, 'Check My Work ✅'),
+  vault: choose(RobotBoard, 'Check My Work ✅'),
+  crystal: protect(CityBoard, 'Switch On the Shields 🛡️'),
+  lockdown: protect(LockdownBoard, 'Start the Lockdown 🔒'),
+  antidote: shoot(PatchBoard),
+  keyshot: shoot(KeyBoard),
+  skybase: build(BaseBoard, 'Test the Building 🏗️'),
+  rocket: build(RocketBoard, 'Launch! 🚀'),
 }

@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { bestByTopic, percentOf } from './lib/quizAttempts'
 import { ALL_GAMES } from './games'
+import { chapterOf } from './syllabus'
 import './App.css'
 import './ManageClasses.css'
 import './Student.css'
@@ -195,30 +196,56 @@ function XpAndBadges({ students }) {
   )
 }
 
-function GameScores({ students }) {
+function ChapterButtons({ chapters, chapter, onChange }) {
   return (
-    <div className="class-table-wrap">
-      <table className="class-table">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Student ID</th>
-            {ALL_GAMES.map((game) => <th key={game.id}>{game.title} (of {game.levels * 3})</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {students.map((student) => (
-            <tr key={student.id}>
-              <td><strong>{student.full_name}</strong></td>
-              <td>{student.user_id_number || '–'}</td>
-              {ALL_GAMES.map((game) => (
-                <td key={game.id}>{student.games[game.id] ? `⭐ ${student.games[game.id]}` : '–'}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="class-actions lab-chapters" role="group" aria-label="Chapter">
+      <button type="button" className="class-btn" aria-pressed={!chapter} onClick={() => onChange(0)}>All chapters</button>
+      {chapters.map((number) => (
+        <button type="button" className="class-btn" key={number} aria-pressed={chapter === number} onClick={() => onChange(number)}>Chapter {number}</button>
+      ))}
     </div>
+  )
+}
+
+// All chapters: the stars of each chapter. One chapter: the stars of its games.
+function GameScores({ students }) {
+  const [chapter, setChapter] = useState(0)
+  const chapters = [...new Set(ALL_GAMES.map((game) => chapterOf(game.subtopic)))]
+  const inChapter = (number) => ALL_GAMES.filter((game) => chapterOf(game.subtopic) === number)
+  const shown = chapter ? inChapter(chapter) : ALL_GAMES
+  const most = (games) => games.reduce((sum, game) => sum + game.levels * 3, 0)
+  const starsOf = (student, games) => games.reduce((sum, game) => sum + (student.games[game.id] ?? 0), 0)
+
+  return (
+    <>
+      <ChapterButtons chapters={chapters} chapter={chapter} onChange={setChapter} />
+      <div className="class-table-wrap">
+        <table className="class-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Student ID</th>
+              {chapter
+                ? shown.map((game) => <th key={game.id}>{game.title} (of {game.levels * 3})</th>)
+                : chapters.map((number) => <th key={number}>Chapter {number} (of {most(inChapter(number))})</th>)}
+              <th>Total (of {most(shown)})</th>
+            </tr>
+          </thead>
+          <tbody>
+            {students.map((student) => (
+              <tr key={student.id}>
+                <td><strong>{student.full_name}</strong></td>
+                <td>{student.user_id_number || '–'}</td>
+                {chapter
+                  ? shown.map((game) => <td key={game.id}>{student.games[game.id] ? `⭐ ${student.games[game.id]}` : '–'}</td>)
+                  : chapters.map((number) => <td key={number}>⭐ {starsOf(student, inChapter(number))}</td>)}
+                <td><strong>⭐ {starsOf(student, shown)}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   )
 }
 
@@ -233,12 +260,7 @@ function LabProgress({ students, labs }) {
 
   return (
     <>
-      <div className="class-actions lab-chapters" role="group" aria-label="Chapter">
-        <button type="button" className="class-btn" aria-pressed={!chapter} onClick={() => setChapter(0)}>All chapters</button>
-        {chapters.map((number) => (
-          <button type="button" className="class-btn" key={number} aria-pressed={chapter === number} onClick={() => setChapter(number)}>Chapter {number}</button>
-        ))}
-      </div>
+      <ChapterButtons chapters={chapters} chapter={chapter} onChange={setChapter} />
       <div className="class-table-wrap">
         <table className="class-table">
           <thead>

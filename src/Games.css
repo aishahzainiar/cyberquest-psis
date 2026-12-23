@@ -153,3 +153,6 @@ button.tower-block { cursor: pointer; animation: block-drop .3s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .game *, .game { animation: none !important; }
 }
+
+/* The mark of a 3D game on its card */
+.game-3d { position: absolute; right: 12px; top: 12px; padding: 4px 10px; border-radius: 12px; background: #0c0920d9; color: #67f5ff; font-size: 0.75rem; font-weight: 900; }

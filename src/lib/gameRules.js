@@ -1,11 +1,19 @@
 import { ANSWERS, CREATURES, PERMISSIONS, ROLES, TEMPLES } from '../gameLabels'
 import { caesar } from './labTools'
 import { shopCost } from './shopCost'
+import { MODEL_NAMES } from '../arena/modelNames'
 import { hasEmptyText } from './content'
 
 const people = (data) => data.people
 const items = (data) => data.items
 const named = (list) => list.map(({ id, name }) => ({ id, text: name }))
+
+const model = MODEL_NAMES
+const aimAt = (help) => ({ type: 'set', notes: true, parts: items, help, picks: { model } })
+const chooseOne = (list) => ({ type: 'map', parts: items, labels: (data) => named(data[list]), picks: { model } })
+const protect = { type: 'map', parts: (data) => data.places.map((place) => ({ id: place.id, text: `${place.name}: ${place.text}` })), labels: (data) => named(data.cards), unique: true, picks: { model } }
+const oneTarget = { type: 'choice', parts: (data) => data.options }
+const inOrder = { type: 'map', parts: items, labels: (data) => data.items.map((_, i) => ({ id: String(i + 1), text: `Place ${i + 1}` })), unique: true }
 
 // How the answer of each Cyber Game is written.
 //   type     choice: one part, set: some parts (each with a note), map: a label for each part
@@ -33,6 +41,20 @@ export const RULES = {
   chat: { type: 'map', parts: (data) => data.rounds, labels: (data, part) => part.options, help: 'Choose the safe reply for each message.' },
   gate: { type: 'set', notes: true, parts: () => PERMISSIONS.map(([id, text]) => ({ id, text })), help: 'Tick only what the app really needs.' },
   shop: { type: 'set', notes: true, parts: (data) => data.items.map((item) => ({ id: item.id, text: `${item.name} (${item.cost} coins)` })), help: 'Tick the items that stop every threat within the budget.' },
+  comet: aimAt('Tick every comet that must be destroyed.'),
+  justice: aimAt('Tick every comet that must be destroyed.'),
+  tricks: aimAt('Tick every trick.'),
+  radar: aimAt('Tick everything that the mission asks for.'),
+  hats: chooseOne('lanes'),
+  dash: chooseOne('lanes'),
+  robot: chooseOne('bins'),
+  vault: chooseOne('bins'),
+  crystal: protect,
+  lockdown: protect,
+  antidote: oneTarget,
+  keyshot: oneTarget,
+  skybase: inOrder,
+  rocket: inOrder,
 }
 
 // Leaves out parts of the answer that are no longer in the level.
@@ -52,6 +74,11 @@ export function checkLevelForm(gameId, data, answer) {
   if (new Set(all.map((part) => part.id)).size < all.length) throw new Error('Two choices are the same.')
   if (gameId === 'cable' && (data.left.length > 4 || data.left.length !== data.right.length)) throw new Error('Use the same number of items on both sides, 4 at most.')
   if (gameId === 'chat' && data.rounds.some((round) => round.options.length < 2)) throw new Error('Every message needs at least 2 replies.')
+  if (['hats', 'dash', 'robot', 'vault'].includes(gameId)) {
+    const { length } = data.lanes ?? data.bins
+    if (length < 2 || length > 4) throw new Error('Use 2 to 4 lanes or boxes.')
+  }
+  if (data.places && data.cards.length < data.places.length) throw new Error('Every place needs its own protection.')
   if (type === 'choice' && !all.some((part) => part.id === answer.choice)) throw new Error('Please choose the right answer.')
   if (type === 'map') {
     const chosen = all.map((part) => answer.map[part.id])
@@ -61,7 +88,7 @@ export function checkLevelForm(gameId, data, answer) {
   if (type === 'set') {
     const chosen = Object.keys(answer.set)
     if (gameId === 'tower' && chosen.length !== 4) throw new Error('Tick exactly 4 strong blocks.')
-    if (['office', 'shop'].includes(gameId) && !chosen.length) throw new Error('Tick at least one right answer.')
+    if (['office', 'shop', 'comet', 'justice', 'tricks', 'radar'].includes(gameId) && !chosen.length) throw new Error('Tick at least one right answer.')
     if (gameId === 'shop' && shopCost(chosen, data) > data.budget) throw new Error('The right items cost more than the budget.')
     if (notes && Object.values(answer.set).some((note) => !note.trim())) throw new Error('Write a short note for every item that you ticked.')
   }
