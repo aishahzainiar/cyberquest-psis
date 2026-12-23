@@ -10,7 +10,7 @@ export function ConsentText({ text }) {
     <ul className="survey-consent">
       <li>This study looks at how students learn cybersecurity with CYBERQUEST.</li>
       <li>There is a short survey before and after each chapter. It is not a test, and it does not change your marks or XP.</li>
-      <li>The researcher sees your answers with a participant code and your class, not with your name.</li>
+      <li>The administrator sees your answers with a participant code and your class, not with your name.</li>
       <li>You choose freely if your answers are used. If you say no, you still answer the surveys to complete a chapter, but we do not save your answers.</li>
       <li>You can stop at any time in My Profile. Your answers are then deleted.</li>
     </ul>
