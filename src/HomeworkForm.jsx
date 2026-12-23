@@ -1,14 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
-import { boxTime, fetchMyClasses } from './lib/classes'
+import { fetchMyClasses, nextWeek } from './lib/classes'
 import ClassCheckboxes from './ClassCheckboxes'
-
-function nextWeek() {
-  const date = new Date()
-  date.setDate(date.getDate() + 7)
-  date.setHours(23, 59, 0, 0)
-  return boxTime(date)
-}
 
 export default function HomeworkForm({ profile, game, onDone, onCancel }) {
   const [classes, setClasses] = useState(null)

@@ -4,8 +4,10 @@ import { useAuth } from './context/AuthContext'
 import Avatar from './Avatar'
 import JumpTo from './JumpTo'
 import SideMenu from './SideMenu'
+import UnreadCount from './UnreadCount'
 import { CHAPTERS, subtopicPath } from './syllabus'
 import { t } from './lang'
+import { useUnread } from './lib/inbox'
 import './AdminDashboard.css'
 import './Syllabus.css'
 
@@ -82,6 +84,7 @@ export default function MainMenu() {
   const navigate = useNavigate()
   // Just after switching accounts, the previous user's profile is still here.
   const mine = user && profile?.id === user.id && MANAGE[profile.role] ? profile : null
+  const unread = useUnread(mine?.id)
   const home = `/${mine?.role ?? 'student'}`
   const manage = MANAGE[mine?.role] ?? []
   const groups = [
@@ -119,16 +122,20 @@ export default function MainMenu() {
   return (
     <SideMenu
       name={mine ? `${mine.role.toUpperCase()} PORTAL` : 'LEARN. PLAY. DEFEND.'}
+      unread={unread}
       bottom={user ? <button onClick={handleLogout}>↪ Log Out</button> : visitor}
     >
       {mine && (
-        <NavLink className="profile-link" to={`${home}/profile`}>
-          <Avatar picture={mine.avatar} color={mine.avatar_color} />
-          <div>
-            <strong>{mine.username || mine.full_name}</strong>
-            <small>Edit Profile</small>
-          </div>
-        </NavLink>
+        <>
+          <NavLink className="profile-link" to={`${home}/profile`}>
+            <Avatar picture={mine.avatar} color={mine.avatar_color} />
+            <div>
+              <strong>{mine.username || mine.full_name}</strong>
+              <small>Edit Profile</small>
+            </div>
+          </NavLink>
+          <NavLink className="inbox-link" to={`${home}/inbox`}><span>🔔 Inbox</span>{unread > 0 && <UnreadCount count={unread} />}</NavLink>
+        </>
       )}
 
       <JumpTo groups={groups} />

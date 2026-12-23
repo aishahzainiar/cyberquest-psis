@@ -44,6 +44,7 @@ import SignalSummit from './SignalSummit'
 import GameMaker from './GameMaker'
 import GameEditor from './GameEditor'
 import GameHost from './GameHost'
+import Inbox from './Inbox'
 import JoinGame from './JoinGame'
 import ClassGame from './ClassGame'
 import Leaderboard from './Leaderboard'
@@ -252,6 +253,7 @@ function App() {
         <Route path="game-maker/:gameId" element={<GameEditor />} />
         <Route path="game-maker/room/:roomId" element={<GameHost />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="inbox" element={<Inbox key={pathname} />} />
       </Route>
       <Route path="/lecturer" element={<RequireRole role="lecturer"><PortalLayout /></RequireRole>}>
         <Route index element={<LecturerDashboard />} />
@@ -262,6 +264,7 @@ function App() {
         <Route path="game-maker/:gameId" element={<GameEditor />} />
         <Route path="game-maker/room/:roomId" element={<GameHost />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="inbox" element={<Inbox key={pathname} />} />
       </Route>
       {/* Everybody can learn and play. Lecturers and admins open the simulators in their own portal. */}
       <Route path="/student" element={<RequireRole><PortalLayout /></RequireRole>}>
@@ -289,6 +292,7 @@ function App() {
         <Route path="achievements" element={<Achievements />} />
         <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="inbox" element={<Inbox key={pathname} />} />
       </Route>
       <Route path="*" element={<HomePage />} />
     </Routes>

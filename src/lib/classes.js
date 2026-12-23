@@ -15,3 +15,11 @@ export function boxTime(date) {
   const two = (n) => String(n).padStart(2, '0')
   return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}T${two(date.getHours())}:${two(date.getMinutes())}`
 }
+
+// The end of the day, one week from now.
+export function nextWeek() {
+  const date = new Date()
+  date.setDate(date.getDate() + 7)
+  date.setHours(23, 59, 0, 0)
+  return boxTime(date)
+}

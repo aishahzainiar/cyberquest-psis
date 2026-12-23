@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import LanguageSwitch from './LanguageSwitch'
+import UnreadCount from './UnreadCount'
 import './SideMenu.css'
 
 function Brand({ name }) {
@@ -13,7 +14,7 @@ function Brand({ name }) {
 }
 
 // The menu beside every page. On small screens it opens with the menu button.
-export default function SideMenu({ name, bottom, children }) {
+export default function SideMenu({ name, bottom, unread, children }) {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [shownAt, setShownAt] = useState(pathname)
@@ -34,7 +35,7 @@ export default function SideMenu({ name, bottom, children }) {
       <div className="side-topbar">
         <Brand name={name} />
         <LanguageSwitch />
-        <button type="button" aria-expanded={open} aria-controls="side-menu" onClick={() => setOpen(!open)}>{open ? '✕ Close' : '☰ Menu'}</button>
+        <button type="button" aria-expanded={open} aria-controls="side-menu" onClick={() => setOpen(!open)}>{open ? '✕ Close' : '☰ Menu'}{!open && unread > 0 && <UnreadCount count={unread} />}</button>
       </div>
       {open && <div className="side-shade" onClick={() => setOpen(false)}></div>}
 

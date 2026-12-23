@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase'
 import { useAuth } from './context/AuthContext'
 import { topicCards } from './topicCards'
 import Avatar from './Avatar'
+import ProfileTabs from './ProfileTabs'
 import './ManageClasses.css'
 
 const ICONS = [
@@ -24,6 +25,7 @@ export default function Profile() {
           <p>Choose your username, your hero icon and your colour.</p>
         </div>
       </header>
+      <ProfileTabs />
       <ProfileForm />
       <PasswordForm />
     </>

@@ -23,3 +23,16 @@
 .profile-choices input:checked + .avatar { border-color: var(--glow); box-shadow: 0 0 16px #45e6a880; }
 .profile-choices input:focus-visible + .avatar { outline: 3px solid var(--gold); outline-offset: 2px; }
 .profile-note { margin: 0 0 18px; color: var(--muted); font-size: 0.8125rem; }
+
+/* Inbox: a button below the profile, and the number of new notifications */
+.profile-link:has(+ .inbox-link) { margin-bottom: 0; border-bottom: 0; border-radius: 16px 16px 0 0; }
+.inbox-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 26px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 0 0 16px 16px; background: var(--surface-2); font-size: 0.9375rem; font-weight: 800; }
+.inbox-link:hover, .inbox-link.active { border-color: var(--glow); }
+.inbox-link.active { background: var(--accent-soft); color: var(--accent-text); }
+.unread-count { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: #d6295a; color: white; font-size: 0.8125rem; font-weight: 900; line-height: 1; }
+.side-topbar > button { position: relative; }
+.side-topbar .unread-count { position: absolute; top: -7px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; font-size: 0.75rem; }
+
+.profile-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+.profile-tabs a { display: inline-block; }
+.profile-tabs .active { border-color: var(--accent-text); background: var(--accent); color: white; }
