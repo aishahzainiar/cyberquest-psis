@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Avatar from './Avatar'
-import JumpTo from './JumpTo'
 import SideMenu from './SideMenu'
 import UnreadCount from './UnreadCount'
 import { CHAPTERS, subtopicPath } from './syllabus'
@@ -138,7 +137,6 @@ export default function MainMenu() {
         </>
       )}
 
-      <JumpTo groups={groups} />
       <p className="sidebar-label">START</p>
       <MenuLink to={home} end>🏠 My Dashboard</MenuLink>
       <MenuLink to="/" end>🌐 Main Page</MenuLink>

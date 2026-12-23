@@ -1,6 +1,4 @@
 /* The chapters in the side menu */
-.jump-to { width: 100%; margin: 0 0 14px; padding: 11px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); color: var(--text); font-size: 0.8125rem; font-weight: 700; text-overflow: ellipsis; cursor: pointer; }
-.jump-to optgroup, .jump-to option { background: var(--surface); color: var(--text); }
 .menu-hub { display: flex; justify-content: space-between; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
 .menu-hub[aria-expanded=true] { color: var(--accent-text); }
 .menu-hub span, .menu-chapter > button span { flex-shrink: 0; transition: transform .2s; }
