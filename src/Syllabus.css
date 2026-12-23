@@ -34,10 +34,9 @@
 .subtopic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 34px; }
 .subtopic-nav a:last-child { margin-left: auto; text-align: right; }
 
-/* The subtopics on the topic cards of the main page */
-.card-subtopics { display: grid; gap: 4px; margin: 0 0 18px; padding: 0; list-style: none; }
-.card-subtopics a { display: block; padding: 6px 0; color: var(--muted); font-size: 0.875rem; font-weight: 700; line-height: 1.4; text-decoration: none; }
-.card-subtopics a:hover { color: var(--accent-text); }
-.topic-card:has(.card-subtopics), .topic-card:has(.card-subtopics) .topic-info { display: flex; flex-direction: column; }
-.topic-card:has(.card-subtopics) .topic-info { flex: 1; }
-.topic-card:has(.card-subtopics) .topic-btn { margin-top: auto; }
+/* What a chapter is about, on the topic cards of the main page */
+.topic-card.with-about, .with-about .topic-info { display: flex; flex-direction: column; }
+.with-about .topic-info { flex: 1; }
+.with-about .topic-info h3 { margin-bottom: 8px; }
+.with-about .topic-info p { margin: 0 0 20px; color: var(--muted); font-size: 0.9375rem; line-height: 1.6; }
+.with-about .topic-btn { margin-top: auto; }

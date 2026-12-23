@@ -23,3 +23,14 @@
   .login-page > .language-switch b { display: inline; }
 }
 :lang(ms) .admin-logo small { letter-spacing: 0; }
+
+/* Small phones: the logo, the language and the menu button share one line. */
+@media (max-width: 380px) {
+  .side-topbar { gap: 6px; padding-inline: 8px; }
+  .side-topbar .admin-logo { gap: 5px; font-size: 0.875rem; }
+  .side-topbar .admin-logo > span { font-size: 1.5rem; }
+  .side-topbar > button { padding-inline: 8px; }
+}
+@media (max-width: 340px) {
+  .side-topbar .admin-logo > span { display: none; }
+}

@@ -1,0 +1,70 @@
+.hero-test {
+  margin: 0 max(8%, calc((100% - 78rem) / 2)); padding: 32px 30px 34px; border: 2px solid #7c3aed; border-radius: 26px; text-align: center;
+  background: radial-gradient(circle at 12% 60%, #1b6fae66, transparent 38%), radial-gradient(circle at 88% 60%, #c026736b, transparent 38%), var(--surface);
+  box-shadow: 0 0 44px #7c3aed59;
+}
+.hero-test h2 { margin: 8px 0 6px; font-family: var(--display); font-size: clamp(1.625rem, 3.4vw, 2.5rem); line-height: 1.15; }
+.hero-test h2 span { color: var(--gold); }
+.hero-test header p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+.fight { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 520px) minmax(120px, 1fr); align-items: center; gap: 22px; margin-top: 24px; }
+.fighter { position: relative; display: grid; justify-items: center; gap: 8px; }
+.fighter img { width: 100%; max-width: 160px; aspect-ratio: 1; object-fit: contain; animation: fighter-float 3.2s ease-in-out infinite; }
+.byte img { filter: drop-shadow(0 0 20px #38bdf8b3); }
+.phantom img { animation-delay: -1.6s; filter: drop-shadow(0 0 20px #f43f8eb3); }
+.fighter strong { font-family: var(--display); font-weight: 400; font-size: 0.9375rem; letter-spacing: 1px; }
+.byte strong { color: #8bdcff; }
+.phantom strong { color: #ff9dca; }
+.fighter.hurt img { animation: fighter-hurt .5s; }
+.phantom.down img { animation: none; filter: grayscale(1); opacity: .55; transform: rotate(80deg); transition: .5s; }
+.fight-power { display: flex; gap: 5px; }
+.fight-power i { width: 28px; height: 9px; border-radius: 6px; background: #3b3850; transition: background .3s; }
+.fight-power i.on { background: linear-gradient(90deg, #f43f8e, #ff9d5c); }
+
+/* The comic book star behind POW! */
+.burst {
+  position: absolute; top: -12%; display: grid; place-items: center; width: 130px; height: 104px; background: var(--gold); color: #a3123f;
+  font-family: var(--display); font-weight: 400; font-size: 1.5rem; rotate: -10deg; animation: burst-in .35s cubic-bezier(.2, 1.7, .4, 1);
+  clip-path: polygon(50% 0, 60% 20%, 80% 6%, 78% 28%, 100% 30%, 86% 48%, 100% 68%, 78% 70%, 80% 94%, 60% 80%, 50% 100%, 40% 80%, 20% 94%, 22% 70%, 0 68%, 14% 48%, 0 30%, 22% 28%, 20% 6%, 40% 20%);
+}
+
+.fight-card { min-height: 306px; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 22px; border: 1px solid var(--border); border-radius: 20px; background: #0c0920d9; animation: card-in .3s ease-out; }
+.fight-card.right { border-color: var(--glow); }
+.fight-card.wrong { border-color: #f43f8e; }
+.fight-card small { color: var(--gold); font-size: 0.8125rem; font-weight: 900; }
+.fight-card h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.625rem; color: var(--gold); }
+.fight-card > p { margin: 0; line-height: 1.55; }
+.fight-message { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); text-align: left; }
+.fight-message img { width: 46px; height: 46px; flex-shrink: 0; }
+.fight-message strong { color: var(--accent-text); font-size: 0.875rem; }
+.fight-message p { margin: 3px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.45; }
+.fight-why strong { color: var(--gold); }
+.fight-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.fight-actions .trick, .fight-actions .safe { flex: 1 1 170px; padding: 14px; border: 0; border-radius: 13px; color: white; font-weight: 900; transition: transform .15s, filter .15s; }
+.fight-actions .trick { background: linear-gradient(120deg, #be185d, #a21caf); }
+.fight-actions .safe { background: linear-gradient(120deg, #047857, #0f766e); }
+.fight-actions .trick:hover, .fight-actions .safe:hover { filter: brightness(1.15); transform: translateY(-2px); }
+.fight-stars { display: flex; justify-content: center; gap: 10px; font-size: 2rem; }
+.fight-stars span { filter: grayscale(1); opacity: .35; }
+.fight-stars .on { filter: none; opacity: 1; }
+
+@keyframes fighter-float { 50% { transform: translateY(-9px); } }
+@keyframes fighter-hurt { 20%, 60% { transform: translateX(-11px) rotate(-7deg); } 40%, 80% { transform: translateX(11px) rotate(7deg); } }
+@keyframes burst-in { from { scale: 0; } }
+@keyframes card-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* BYTE and Phantom stand face to face above the message. */
+@media (max-width: 850px) {
+  .fight { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fight-card { grid-column: 1 / -1; grid-row: 2; }
+  .fighter { align-self: start; }
+  .fighter img { max-width: 104px; }
+  .burst { top: -26px; }
+}
+@media (max-width: 550px) {
+  .hero-test { margin-inline: 6%; padding: 26px 16px; }
+  .fight-card { padding: 18px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fighter img, .fighter.hurt img, .burst, .fight-card { animation: none; }
+}

@@ -10,8 +10,9 @@ import Register from './Register'
 import { Link, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
 import { topicCards } from './topicCards'
-import { CHAPTERS, subtopicPath } from './syllabus'
+import { CHAPTERS } from './syllabus'
 import TopicArt from './TopicArt'
+import HeroTest from './HeroTest'
 import RequireRole from './RequireRole'
 import PortalLayout from './PortalLayout'
 import LecturerDashboard from './LecturerDashboard'
@@ -121,11 +122,7 @@ function HomePage() {
             </div>
           </section>
 
-          <section className="stats">
-            <div><strong>05</strong><span>Chapters</span></div>
-            <div><strong>100</strong><span>Quiz Questions</span></div>
-            <div><strong>06</strong><span>Achievement Badges</span></div>
-          </section>
+          <HeroTest />
 
           <section className="section" id="topics">
             <div className="section-heading">
@@ -138,16 +135,12 @@ function HomePage() {
 
             <div className="topic-grid centered">
               {topicCards.map((topic) => (
-                <article className="topic-card" key={topic.number}>
+                <article className="topic-card with-about" key={topic.number}>
                   <TopicArt number={topic.number} />
                   <div className="topic-info">
                     <span className="topic-label">CHAPTER {topic.number}</span>
                     <h3>{topic.title}</h3>
-                    <ul className="card-subtopics">
-                      {CHAPTERS.find((chapter) => chapter.number === topic.number).subtopics.map(({ code, name }) => (
-                        <li key={code}><Link to={subtopicPath(code)}>{code} {name}</Link></li>
-                      ))}
-                    </ul>
+                    <p>{topic.about}</p>
                     <Link className="topic-btn" to={`/student/topics/${topic.number}`}>Start Learning →</Link>
                   </div>
                 </article>
