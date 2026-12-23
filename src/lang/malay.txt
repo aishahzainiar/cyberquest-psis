@@ -2248,3 +2248,7 @@ Students have answered this question. You can still correct its words, but not i
 Save Question => Simpan Soalan
 Edit Question => Edit Soalan
 Difference => Perbezaan
+Before you start => Sebelum anda mula
+Start the Survey => Mula Tinjauan
+You agreed to take part. You can change this in My Profile. => Anda bersetuju untuk mengambil bahagian. Anda boleh menukarnya dalam Profil Saya.
+You chose not to save your answers. You can change this in My Profile. => Anda memilih untuk tidak menyimpan jawapan anda. Anda boleh menukarnya dalam Profil Saya.

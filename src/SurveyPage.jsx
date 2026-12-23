@@ -24,6 +24,7 @@ function NoSurvey({ role, topicNumber, phase }) {
 function Survey({ topicNumber, phase }) {
   const { profile } = useOutletContext()
   const [data, setData] = useState(null)
+  const [started, setStarted] = useState(false) // the instructions come first
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -51,6 +52,7 @@ function Survey({ topicNumber, phase }) {
 
   function choose(agreed) {
     setData({ ...data, agreed })
+    setStarted(true)
     window.scrollTo(0, 0)
   }
 
@@ -64,15 +66,15 @@ function Survey({ topicNumber, phase }) {
         </div>
       </header>
 
-      {data.agreed === null && <SurveyConsent title={data.title} consent={data.consent} onChoice={choose} />}
-      {data.agreed !== null && !data.done && (
+      {!started && !data.done && <SurveyConsent title={data.title} consent={data.consent} agreed={data.agreed} onChoice={choose} />}
+      {started && !data.done && (
         <section className="student-note">
           <p>{phase === 'pre' ? 'Answer before you start this chapter. There are no marks, so be honest!' : 'You finished this chapter! Tell us how it is now. There are no marks, so be honest!'}</p>
           {!data.agreed && <p className="class-hint">You do not take part in the research, so your answers are not saved. We only note that you are done.</p>}
           <SurveyForm questions={data.questions} draftKey={`cyberquest-survey-${profile.id}-${topicNumber}-${phase}`} onSubmit={submit} />
         </section>
       )}
-      {data.agreed !== null && data.done && (
+      {data.done && (
         <>
           <section className="quiz-score" role="status">
             <span>{data.agreed ? '💜' : '👍'}</span>

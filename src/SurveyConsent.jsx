@@ -3,7 +3,7 @@ import { supabase } from './lib/supabase'
 import { surveyError } from './lib/survey'
 import './Survey.css'
 
-// What a student reads before the first survey. text: the words of the admin, or empty for these.
+// What a student reads before every survey. text: the words of the admin, or empty for these.
 export function ConsentText({ text }) {
   if (text) return <p className="survey-consent" translate="no">{text}</p>
   return (
@@ -17,7 +17,9 @@ export function ConsentText({ text }) {
   )
 }
 
-export default function SurveyConsent({ title, consent, onChoice }) {
+// Before every survey. The choice is made once: a "no" deletes all the answers, so it is changed in My Profile only.
+// agreed: the choice that the student made before, or null.
+export default function SurveyConsent({ title, consent, agreed, onChoice }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -32,13 +34,18 @@ export default function SurveyConsent({ title, consent, onChoice }) {
 
   return (
     <section className="student-note">
-      <h2 translate={title ? 'no' : undefined}>{title || 'Would you like to help our research?'}</h2>
+      <h2 translate={title ? 'no' : undefined}>{title || (agreed === null ? 'Would you like to help our research?' : 'Before you start')}</h2>
       <ConsentText text={consent} />
       {error && <div className="student-error" role="alert">{error}</div>}
       <div className="student-complete">
-        <button type="button" className="primary-btn" disabled={busy} onClick={() => choose(true)}>Yes, I agree to take part</button>
-        <button type="button" className="secondary-btn" disabled={busy} onClick={() => choose(false)}>No, do not save my answers</button>
+        {agreed === null ? (
+          <>
+            <button type="button" className="primary-btn" disabled={busy} onClick={() => choose(true)}>Yes, I agree to take part</button>
+            <button type="button" className="secondary-btn" disabled={busy} onClick={() => choose(false)}>No, do not save my answers</button>
+          </>
+        ) : <button type="button" className="primary-btn" onClick={() => onChoice(agreed)}>Start the Survey →</button>}
       </div>
+      {agreed !== null && <p className="class-hint survey-note">{agreed ? 'You agreed to take part. You can change this in My Profile.' : 'You chose not to save your answers. You can change this in My Profile.'}</p>}
     </section>
   )
 }
