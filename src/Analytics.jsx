@@ -121,9 +121,9 @@ function Report({ data, classId }) {
           <small>{notes.done} of {students.length * topics.length} topic notes</small>
         </div>
         <div>
-          <dt>Missions completed</dt>
+          <dt>Case studies completed</dt>
           <dd>{show(missions.percent)}</dd>
-          <small>{missions.done} of {students.length * topics.length} missions</small>
+          <small>{missions.done} of {students.length * topics.length} case studies</small>
         </div>
         <div>
           <dt>Average quiz score</dt>
@@ -136,7 +136,7 @@ function Report({ data, classId }) {
       <div className="analytics-panels">
         <TopicBars title="Average best quiz score" rows={quizRows} />
         <TopicBars title="Notes completed" rows={completionRows('notes')} />
-        <TopicBars title="Missions completed" rows={completionRows('missions')} />
+        <TopicBars title="Case studies completed" rows={completionRows('missions')} />
       </div>
 
       {!classId && (
@@ -146,7 +146,7 @@ function Report({ data, classId }) {
             <table className="class-table">
               <thead>
                 <tr>
-                  <th>Class</th><th>Students</th><th>Notes completed</th><th>Missions completed</th>
+                  <th>Class</th><th>Students</th><th>Notes completed</th><th>Case studies completed</th>
                   <th>Average quiz score</th><th>Average XP</th>
                 </tr>
               </thead>

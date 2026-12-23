@@ -36,7 +36,7 @@ export const KINDS = {
     title: (row) => row.question, detail: (row) => `After note ${row.after_note}`,
   },
   mission: {
-    name: 'Mission', plural: 'Cyber Missions', icon: '🚀', verify: true, hide: true, add: true, copy: true, children: ['step'],
+    name: 'Case Study', plural: 'Case Studies', icon: '📂', verify: true, hide: true, add: true, copy: true, children: ['step'],
     title: (row) => row.title, detail: (row) => `${row._children} decisions · ${row.xp_reward} XP`,
   },
   step: {

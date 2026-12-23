@@ -81,7 +81,7 @@ export default function StudentDashboard() {
           <HomeworkList />
 
           {isStudent && <h2 className="admin-section-title">Learning Path</h2>}
-          <p className="student-status">Read every subtopic 📖, finish the Cyber Mission 🚀, then take the quiz 🧠. {isStudent ? 'The mission opens after all the notes, and the quiz opens after the mission.' : 'You can open everything. Students open the mission after all the notes, and the quiz after the mission.'}</p>
+          <p className="student-status">Read every subtopic 📖, solve the Case Study 📂, then take the quiz 🧠. {isStudent ? 'The case study opens after all the notes, and the quiz opens after the case study.' : 'You can open everything. Students open the case study after all the notes, and the quiz after the case study.'}</p>
           {topics.length === 0 && <p>No chapters are available yet.</p>}
           <div className="topic-grid centered journey-grid">
             {topics.map((topic) => (

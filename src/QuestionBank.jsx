@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 
-// Lets a lecturer tick Quiz Arena questions and copy them into a game.
+// Lets a lecturer tick Chapter Quiz questions and copy them into a game.
 export default function QuestionBank({ used, onAdd }) {
   const [bank, setBank] = useState(null)
   const [error, setError] = useState('')

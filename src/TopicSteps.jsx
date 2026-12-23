@@ -83,7 +83,7 @@ export function StepGate({ topicNumber, kind, id, children }) {
   return (
     <section className="student-note step-gate">
       <h1>🔒 {step.name} is locked</h1>
-      <p>Finish the steps of <strong>{topic.title}</strong> in order: all the subtopics first, then the Cyber Mission, and the quiz last.</p>
+      <p>Finish the steps of <strong>{topic.title}</strong> in order: all the subtopics first, then the Case Study, and the quiz last.</p>
       <TopicSteps topic={topic} />
       <Link className="primary-btn" to={topic.next.path}>{topic.next.icon} {topic.next.action}</Link>
     </section>

@@ -154,8 +154,8 @@ function MissionPreview({ row }) {
         <>
           <p className="student-status">{row.description}</p>
           {steps[at] && <MissionStep key={steps[at]._id} step={steps[at]} onAnswer={answerStep(steps[at])} onSolved={() => setAt(at + 1)} />}
-          {steps.length === 0 && <p>This mission has no decisions yet.</p>}
-          {steps.length > 0 && !steps[at] && <p>✅ End of the mission. <button type="button" className="class-btn" onClick={() => setAt(0)}>Start again</button></p>}
+          {steps.length === 0 && <p>This case study has no decisions yet.</p>}
+          {steps.length > 0 && !steps[at] && <p>✅ End of the case study. <button type="button" className="class-btn" onClick={() => setAt(0)}>Start again</button></p>}
         </>
       )}
     </Loaded>

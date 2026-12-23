@@ -27,7 +27,7 @@ export default function Achievements() {
         <div>
           <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
           <h1>My Badges 🏅</h1>
-          <p>Earn XP to unlock badges. Every note, mission, quiz, lab and game counts.</p>
+          <p>Earn XP to unlock badges. Every note, case study, quiz, lab and game counts.</p>
         </div>
       </header>
 
@@ -52,7 +52,7 @@ export default function Achievements() {
           <h2 className="admin-section-title">How to Earn XP</h2>
           <ul className="xp-rules">
             <li><strong>50 XP</strong> for completing all the notes of a chapter</li>
-            <li><strong>50 XP</strong> for completing a Cyber Mission</li>
+            <li><strong>50 XP</strong> for completing a Case Study</li>
             <li><strong>Up to 100 XP</strong> for each quiz. Your best score counts, so 80% gives 80 XP. Beat it to earn the difference.</li>
             <li><strong>10, 15 or 20 XP</strong> for completing a level of the Quiz Games: easy, intermediate or hard</li>
             <li><strong>40 XP</strong> for completing a Cyber Lab</li>

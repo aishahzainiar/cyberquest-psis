@@ -53,11 +53,11 @@ function Mission({ missionId }) {
     return () => { mounted = false }
   }, [missionId, profile.id])
 
-  if (!data) return <p>Loading mission...</p>
+  if (!data) return <p>Loading the case study...</p>
   if (data.error) {
-    return <div className="student-error" role="alert">Could not load this mission: {data.error.message}</div>
+    return <div className="student-error" role="alert">Could not load this case study: {data.error.message}</div>
   }
-  if (!data.mission) return <p>This mission was not found.</p>
+  if (!data.mission) return <p>This case study was not found.</p>
 
   const { mission, solved } = data
   const steps = mission.mission_steps
@@ -68,7 +68,7 @@ function Mission({ missionId }) {
     <StepGate topicNumber={mission.topics.topic_number} kind="mission" id={mission.id}>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">CHAPTER {mission.topics.topic_number} · CYBER MISSION</span>
+          <span className="admin-eyebrow">CHAPTER {mission.topics.topic_number} · CASE STUDY</span>
           <h1>{mission.title}</h1>
         </div>
       </header>
@@ -97,10 +97,10 @@ function Mission({ missionId }) {
       {steps.length > 0 && !current && (
         <>
           <section className="quiz-score" role="status">
-            <span>🚀</span>
+            <span>📂</span>
             <div>
-              <h2>Mission accomplished!</h2>
-              <p>You solved every part of this mission. Well done, Cyber Hero!</p>
+              <h2>Case solved!</h2>
+              <p>You solved every part of this case study. Well done, Cyber Hero!</p>
             </div>
           </section>
           <RewardNotice studentId={profile.id} eventKey={`mission:${profile.id}:${mission.id}`} />
@@ -120,7 +120,7 @@ export default function MissionPlay({ id }) {
       <HomeLink className="student-back" before="← Back to" />
       {/^[0-9a-f-]{36}$/i.test(missionId)
         ? <Mission key={missionId} missionId={missionId} />
-        : <p>This mission was not found.</p>}
+        : <p>This case study was not found.</p>}
     </>
   )
 }

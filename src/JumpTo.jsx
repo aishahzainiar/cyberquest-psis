@@ -6,8 +6,8 @@ export default function JumpTo({ groups }) {
   const navigate = useNavigate()
   const chapters = CHAPTERS.map(({ number, title, subtopics }) => [`Chapter ${number} · ${title}`, [
     ...subtopics.map(({ code, name }) => [subtopicPath(code), `${code} ${name}`]),
-    [`/student/topics/${number}/mission`, `Chapter ${number} Cyber Mission`],
-    [`/student/quiz/${number}`, `Chapter ${number} Quiz Arena`],
+    [`/student/topics/${number}/mission`, `Chapter ${number} Case Study`],
+    [`/student/quiz/${number}`, `Chapter ${number} Quiz`],
   ]])
 
   return (

@@ -83,7 +83,7 @@ function TopicProgress({ students, topics, kind }) {
     <>
       <section className="student-progress">
         <div className="progress-row">
-          <span>Class {kind === 'missions' ? 'mission' : 'notes'} completion · {students.length} student{students.length === 1 ? '' : 's'}</span>
+          <span>Class {kind === 'missions' ? 'case study' : 'notes'} completion · {students.length} student{students.length === 1 ? '' : 's'}</span>
           <strong>{percent}%</strong>
         </div>
         <div className="progress-track"><span style={{ width: `${percent}%` }}></span></div>
@@ -298,7 +298,7 @@ export default function LecturerDashboard() {
             </select>
             <select aria-label="Show" value={view} onChange={(e) => setView(e.target.value)}>
               <option value="notes">Notes progress</option>
-              <option value="missions">Mission progress</option>
+              <option value="missions">Case study progress</option>
               <option value="quiz">Best quiz scores</option>
               <option value="labs">Lab progress</option>
               <option value="game">Game scores</option>

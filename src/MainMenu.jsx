@@ -35,7 +35,7 @@ function MenuLink({ to, end, children }) {
 const chapterAt = (pathname) => Number(pathname.match(/^\/student\/(?:topics|quiz)\/(\d+)/)?.[1]) || null
 
 // The syllabus. Learning Hub drops down the chapters, and a chapter drops down its subtopics,
-// Cyber Mission and quiz. They are closed until somebody opens them or goes to a lesson.
+// case study and quiz. They are closed until somebody opens them or goes to a lesson.
 function LearningHub() {
   const { pathname } = useLocation()
   const [shownAt, setShownAt] = useState(pathname)
@@ -65,8 +65,8 @@ function LearningHub() {
           {chapter === number && (
             <>
               {subtopics.map(({ code, name }) => <MenuLink key={code} to={subtopicPath(code)}>{code} {name}</MenuLink>)}
-              <MenuLink to={`/student/topics/${number}/mission`}>🚀 Cyber Mission</MenuLink>
-              <MenuLink to={`/student/quiz/${number}`}>🧠 Quiz Arena</MenuLink>
+              <MenuLink to={`/student/topics/${number}/mission`}>📂 Case Study</MenuLink>
+              <MenuLink to={`/student/quiz/${number}`}>🧠 Chapter Quiz</MenuLink>
             </>
           )}
         </div>

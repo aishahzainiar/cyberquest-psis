@@ -25,7 +25,7 @@ function useChapter(number) {
   return { chapter, message }
 }
 
-// A chapter with its subtopics, Cyber Mission and quiz.
+// A chapter with its subtopics, case study and quiz.
 export default function ChapterPage() {
   const { topicNumber } = useParams()
   const { chapter, message } = useChapter(topicNumber)
@@ -54,7 +54,7 @@ export default function ChapterPage() {
   )
 }
 
-// The mission of a chapter, for the link in the menu.
+// The case study (mission) of a chapter, for the link in the menu.
 export function ChapterMission() {
   const { topicNumber } = useParams()
   const { chapter, message } = useChapter(topicNumber)
@@ -65,6 +65,6 @@ export function ChapterMission() {
   // Kept, so that a finished mission does not change into the next one.
   if (mission && !chosen) setChosen(mission)
   if (message) return message
-  if (!mission) return <p>The Cyber Mission of this chapter is coming soon.</p>
+  if (!mission) return <p>The case study of this chapter is coming soon.</p>
   return <MissionPlay key={mission} id={mission} />
 }

@@ -160,7 +160,7 @@ function Quiz({ topicNumber }) {
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">CHAPTER {topic.topic_number} · QUIZ ARENA</span>
+          <span className="admin-eyebrow">CHAPTER {topic.topic_number} QUIZ</span>
           <h1>{topic.title}</h1>
         </div>
       </header>

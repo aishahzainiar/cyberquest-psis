@@ -2,8 +2,8 @@ import { supabase } from './supabase'
 import { bySubtopic, subtopicOf, subtopicPath } from '../syllabus'
 import { bestByTopic, percentOf } from './quizAttempts'
 
-// Every chapter is a journey: read its subtopics, finish the Cyber Mission, then take the quiz.
-// The notes are always open. The mission and the quiz open when all the steps before them are
+// Every chapter is a journey: read its subtopics, solve the case study (a mission in the database), then take the quiz.
+// The notes are always open. The case study and the quiz open when all the steps before them are
 // done. Steps without content are left out.
 // Lecturers and admins may open every step.
 export async function fetchJourney({ id: studentId, role }) {
@@ -75,11 +75,11 @@ function missionSteps(topic, missions, solved) {
     return {
       kind: 'mission',
       id: mission.id,
-      icon: '🚀',
-      name: 'Cyber Mission',
+      icon: '📂',
+      name: 'Case Study',
       detail: made > 0 && made < total ? `${mission.title} · ${made} of ${total}` : mission.title,
       path: ready.length === 1 ? `/student/topics/${topic.topic_number}/mission` : `/student/missions/${mission.id}`,
-      action: made > 0 ? 'Continue Mission →' : 'Start Mission →',
+      action: made > 0 ? 'Continue Case Study →' : 'Start Case Study →',
       done: made === total,
     }
   })
@@ -92,7 +92,7 @@ function quizStep(topic, best, attempts) {
   return [{
     kind: 'quiz',
     icon: '🧠',
-    name: 'Quiz Arena',
+    name: 'Chapter Quiz',
     detail: best ? `Best score: ${percentOf(best)}%` : `${count} questions`,
     path: `/student/quiz/${topic.topic_number}`,
     action: started ? 'Continue Quiz →' : 'Start Quiz →',
