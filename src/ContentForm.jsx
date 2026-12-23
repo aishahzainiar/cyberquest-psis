@@ -305,7 +305,7 @@ function Fields({ kind, form, set, parent }) {
         <>
           <TextField label="Title" long={false} value={form.title} onChange={(title) => set({ title })} />
           <TextField label="Content" long value={form.content} onChange={(content) => set({ content })} />
-          <p className="value-help">Leave an empty line between blocks. A block with a heading on its first line becomes a flip card. So does each line like <code>• Word: meaning</code>. A single line stays as normal text.</p>
+          <p className="value-help">Leave an empty line between blocks. A block with a heading on its first line becomes a card that students open. So does each line like <code>• Word: meaning</code>. A single line stays as normal text.</p>
         </>
       )
     case 'pop': return <PopFields form={form} set={set} topicId={parent} />

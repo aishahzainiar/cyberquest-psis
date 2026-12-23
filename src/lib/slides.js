@@ -1,11 +1,15 @@
-// The slides of a topic: an introduction and a slide for each note, with pop quizzes between them.
+import { simulationAfter } from '../notes/formats'
+
+// The slides of a topic: an introduction and a slide for each note, with 3D simulations and pop quizzes between them.
 export function makeSlides(notes, quizzes) {
   return notes.flatMap((note, index) => {
     const isLastWithOrder = notes[index + 1]?.note_order !== note.note_order
     const quiz = isLastWithOrder && quizzes?.find((item) => item.after_note === note.note_order)
+    const sim = simulationAfter(note)
     return [
       { id: `intro-${note.id}`, intro: note, part: index + 1 },
       { id: note.id, note },
+      ...(sim ? [{ id: `sim-${note.id}`, sim }] : []),
       ...(quiz ? [{ id: quiz.id, quiz }] : []),
     ]
   })

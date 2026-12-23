@@ -4,6 +4,7 @@ import { loadPlace, savePlace } from './lib/slides'
 import { useMaximize } from './lib/useMaximize'
 import { topicCard } from './topicCards'
 import NoteIntro from './NoteIntro'
+import NoteSim from './notes/NoteSim'
 import NoteSlide from './NoteSlide'
 import PopQuiz from './PopQuiz'
 import './App.css'
@@ -12,8 +13,7 @@ import './FlipNotes.css'
 
 export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter', placeKey, freeToSkip, saving, onFinish }) {
   const [place, setPlace] = useState(() => loadPlace(placeKey, slides.length))
-  const [showing, setShowing] = useState({}) // slide id -> cards facing up
-  const [opened, setOpened] = useState({})   // slide id -> cards flipped at least once
+  const [opened, setOpened] = useState({})   // slide id -> cards opened at least once
   const [picked, setPicked] = useState({})   // quiz id -> options tried
   const [maximized, setMaximized] = useMaximize()
   const slideRef = useRef(null)
@@ -36,9 +36,8 @@ export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter',
     savePlace(placeKey, next)
   }
 
-  function flip(card) {
-    setShowing({ ...showing, [slide.id]: { ...showing[slide.id], [card]: !showing[slide.id]?.[card] } })
-    setOpened({ ...opened, [slide.id]: { ...opened[slide.id], [card]: true } })
+  function see(card) {
+    setOpened((old) => ({ ...old, [slide.id]: { ...old[slide.id], [card]: true } }))
   }
 
   const cardCount = slide.note ? splitNote(slide.note.content).filter((block) => block.title).length : 0
@@ -50,7 +49,7 @@ export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter',
   let hint = ''
   if (!canGoOn) {
     hint = slide.note
-      ? `Flip every card to continue: ${openCount} of ${cardCount}`
+      ? `Open everything to continue: ${openCount} of ${cardCount}`
       : 'Answer the pop quiz to continue'
   }
 
@@ -71,7 +70,8 @@ export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter',
       </section>
 
       {slide.intro && <NoteIntro key={slide.id} note={slide.intro} part={slide.part} parts={parts} color={topicCard(topicNumber)?.color ?? 'purple'} topicNumber={topicNumber} />}
-      {slide.note && <NoteSlide key={slide.id} note={slide.note} showing={showing[slide.id] ?? {}} onFlip={flip} />}
+      {slide.note && <NoteSlide key={slide.id} note={slide.note} topicNumber={topicNumber} seen={opened[slide.id] ?? {}} onSee={see} />}
+      {slide.sim && <NoteSim key={slide.id} sceneId={slide.sim} />}
       {slide.quiz && (
         <PopQuiz key={slide.id} quiz={slide.quiz} picked={tried} onPick={(option) => setPicked({ ...picked, [slide.id]: [...tried, option] })} />
       )}

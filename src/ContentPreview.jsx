@@ -25,8 +25,8 @@ import './Practice.css'
 import './Sims.css'
 
 function NotePreview({ row }) {
-  const [showing, setShowing] = useState({})
-  return <NoteSlide note={row} showing={showing} onFlip={(card) => setShowing({ ...showing, [card]: !showing[card] })} />
+  const [seen, setSeen] = useState({})
+  return <NoteSlide note={row} seen={seen} onSee={(card) => setSeen((old) => ({ ...old, [card]: true }))} />
 }
 
 function PopPreview({ row }) {

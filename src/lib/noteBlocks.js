@@ -1,6 +1,6 @@
 // Splits the plain text of a note into blocks for a slide:
 //   { text }          a paragraph or list that is always visible
-//   { title, body }   a flip card
+//   { title, body }   a card of its format (see src/notes/formats.js)
 // A blank line separates blocks. A block with a heading on its first line
 // becomes a card, and so does each "• Label: details" line of a list.
 export function splitNote(content) {
