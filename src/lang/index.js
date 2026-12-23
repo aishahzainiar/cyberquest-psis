@@ -87,6 +87,12 @@ for (const line of words.split(/\r?\n/)) {
     lowercase.set(core(english).toLowerCase(), core(malay))
   }
 }
+// More words for malay.txt from a part of the website that loads later: [[English, Malay]].
+export function addWords(pairs) {
+  for (const [english, malay] of pairs) exact.set(keyOf(english), core(malay))
+  done.clear()
+}
+
 patterns.sort((a, b) => b.size - a.size) // the most precise one first
 
 // True when the last text of find() needed no name or sentence: "3 of 5" is not asked for in the database.

@@ -86,6 +86,7 @@ export default function MainMenu() {
   const manage = MANAGE[mine?.role] ?? []
   const groups = [
     ['Practice', [
+      ['/student/scenes', '🎬 3D Simulations'],
       ['/student/quiz-games', '🧩 Quiz Games'],
       ['/student/labs', '🧪 Cyber Labs'],
       [`${home}/simulators`, '🖥️ Tool Simulator'],

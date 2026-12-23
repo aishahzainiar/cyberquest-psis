@@ -3,7 +3,7 @@ import './App.css'
 import './Home.css'
 import { useContentRound, useLanguage } from './lang'
 import './lib/contentLanguage'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
 import Register from './Register'
@@ -35,6 +35,8 @@ import ContentHub from './ContentHub'
 import ContentPage from './ContentPage'
 import SimManager from './SimManager'
 import SimPreview from './SimPreview'
+import SceneHub from './SceneHub'
+import { SCENES } from './scenes/list'
 import { ALL_GAMES } from './games'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
@@ -51,6 +53,8 @@ import ManageClasses from './ManageClasses'
 import ManageLecturers from './ManageLecturers'
 import ManageStudents from './ManageStudents'
 import Analytics from './Analytics'
+
+const ScenePlay = lazy(() => import('./ScenePlay')) // the 3D library is big
 
 function HomePage() {
   useEffect(() => {
@@ -158,6 +162,16 @@ function HomePage() {
             </div>
           </section>
 
+          <section className="arena-section" id="scenes">
+            <div className="arena-icon">🎬</div>
+            <div>
+              <span className="eyebrow">3D SIMULATIONS</span>
+              <h2>{SCENES.length} stories. <span>Watch it happen!</span></h2>
+              <p>See attacks, threats and risks move in 3D. Just press Next.</p>
+            </div>
+            <Link className="arena-btn" to="/student/scenes">Watch in 3D →</Link>
+          </section>
+
           <section className="arena-section" id="quiz-games">
             <div className="arena-icon">🧩</div>
             <div>
@@ -261,6 +275,8 @@ function App() {
         <Route path="missions/:missionId" element={<MissionPlay />} />
         <Route path="quiz-games" element={<PracticeHub />} />
         <Route path="quiz-games/:topicNumber/:level" element={<PracticePlay />} />
+        <Route path="scenes" element={<SceneHub />} />
+        <Route path="scenes/:sceneId" element={<Suspense fallback={<p>Loading the simulation...</p>}><ScenePlay /></Suspense>} />
         <Route path="labs" element={<LabHub />} />
         <Route path="labs/:labId" element={<LabPlay />} />
         <Route path="simulators" element={<SimRoute><SimHub /></SimRoute>} />

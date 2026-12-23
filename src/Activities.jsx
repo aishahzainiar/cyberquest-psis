@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { ALL_GAMES } from './games'
 import { bySubtopic, chapterOf } from './syllabus'
+import { SCENES } from './scenes/list'
 import { TOOLS } from './simTools'
 import { pictureUrl } from './noteArt'
 import './Syllabus.css'
 
 const TOOLS_SUBTOPIC = '3.6'
 
-// Labs, games and tools that practise one subtopic, or a whole chapter when there is no code.
+// Simulations, labs, games and tools that practise one subtopic, or a whole chapter when there is no code.
 export default function Activities({ chapter, code }) {
   const [labs, setLabs] = useState([])
 
@@ -24,6 +25,7 @@ export default function Activities({ chapter, code }) {
   const items = [
     { subtopic: `${chapter}.0`, path: `/student/quiz-games/${chapter}/easy`, picture: '🧩', kind: 'Quiz Games', title: `Practise chapter ${chapter}` },
     ...[
+      ...SCENES.map((scene) => ({ ...scene, kind: '3D Simulation' })),
       ...labs.map((lab) => ({ ...lab, path: `/student/labs/${lab.id}`, kind: 'Cyber Lab' })),
       ...TOOLS.map((tool) => ({ subtopic: TOOLS_SUBTOPIC, path: '/student/simulators', picture: tool.picture, kind: 'Tool Simulator', title: tool.name })),
       ...ALL_GAMES.map((game) => ({ ...game, path: `/student/games/${game.path}`, kind: 'Cyber Game' })),
