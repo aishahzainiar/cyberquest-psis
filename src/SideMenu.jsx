@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import LanguageSwitch from './LanguageSwitch'
+import SkySwitch from './SkySwitch'
 import UnreadCount from './UnreadCount'
 import './SideMenu.css'
 
@@ -47,7 +48,7 @@ export default function SideMenu({ name, bottom, unread, children }) {
         <Brand name={name} />
         <LanguageSwitch />
         {children}
-        <div className="sidebar-bottom">{bottom}</div>
+        <div className="sidebar-bottom"><SkySwitch />{bottom}</div>
       </aside>
     </>
   )

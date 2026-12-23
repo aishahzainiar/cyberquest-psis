@@ -37,6 +37,7 @@ import SimManager from './SimManager'
 import SimPreview from './SimPreview'
 import SceneHub from './SceneHub'
 import { SCENES } from './scenes/list'
+import Sky from './Sky'
 import { ALL_GAMES } from './games'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
@@ -233,69 +234,72 @@ function App() {
   useLanguage() // shows every page again in the other language
   useContentRound() // and when the Malay of the content arrives
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/admin" element={<RequireRole role="admin"><PortalLayout /></RequireRole>}>
-        <Route index element={<AdminDashboard />} />
-        <Route path="lecturers" element={<ManageLecturers />} />
-        <Route path="classes" element={<ManageClasses />} />
-        <Route path="students" element={<ManageStudents />} />
-        <Route path="analytics" element={<Analytics />} />
-        <Route path="content" element={<ContentHub />} />
-        <Route path="content/:kind" element={<ContentPage />} />
-        <Route path="content/:kind/:id" element={<ContentPage />} />
-        <Route path="simulators" element={<SimManager />} />
-        <Route path="simulators/:labId" element={<SimPreview />} />
-        <Route path="game-maker" element={<GameMaker />} />
-        <Route path="game-maker/new" element={<GameEditor />} />
-        <Route path="game-maker/:gameId" element={<GameEditor />} />
-        <Route path="game-maker/room/:roomId" element={<GameHost />} />
-        <Route path="profile" element={<Profile />} />
-        <Route path="inbox" element={<Inbox key={pathname} />} />
-      </Route>
-      <Route path="/lecturer" element={<RequireRole role="lecturer"><PortalLayout /></RequireRole>}>
-        <Route index element={<LecturerDashboard />} />
-        <Route path="simulators" element={<SimManager />} />
-        <Route path="simulators/:labId" element={<SimPreview />} />
-        <Route path="game-maker" element={<GameMaker />} />
-        <Route path="game-maker/new" element={<GameEditor />} />
-        <Route path="game-maker/:gameId" element={<GameEditor />} />
-        <Route path="game-maker/room/:roomId" element={<GameHost />} />
-        <Route path="profile" element={<Profile />} />
-        <Route path="inbox" element={<Inbox key={pathname} />} />
-      </Route>
-      {/* Everybody can learn and play. Lecturers and admins open the simulators in their own portal. */}
-      <Route path="/student" element={<RequireRole><PortalLayout /></RequireRole>}>
-        <Route index element={<StudentDashboard />} />
-        <Route path="topics/:topicNumber" element={<ChapterPage />} />
-        <Route path="topics/:topicNumber/mission" element={<ChapterMission key={pathname} />} />
-        <Route path="topics/:topicNumber/:code" element={<SubtopicPage />} />
-        <Route path="quiz" element={<Navigate to="/student" replace />} />
-        <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
-        <Route path="missions" element={<Navigate to="/student" replace />} />
-        <Route path="missions/:missionId" element={<MissionPlay />} />
-        <Route path="quiz-games" element={<PracticeHub />} />
-        <Route path="quiz-games/:topicNumber/:level" element={<PracticePlay />} />
-        <Route path="scenes" element={<SceneHub />} />
-        <Route path="scenes/:sceneId" element={<Suspense fallback={<p>Loading the simulation...</p>}><ScenePlay /></Suspense>} />
-        <Route path="labs" element={<LabHub />} />
-        <Route path="labs/:labId" element={<LabPlay />} />
-        <Route path="simulators" element={<SimRoute><SimHub /></SimRoute>} />
-        <Route path="simulators/:labId" element={<SimRoute><SimPlay /></SimRoute>} />
-        <Route path="games" element={<GameHub />} />
-        <Route path="games/signal-summit" element={<SignalSummit />} />
-        <Route path="games/:gamePath" element={<CyberGame />} />
-        <Route path="join" element={<JoinGame />} />
-        <Route path="join/:roomId" element={<ClassGame />} />
-        <Route path="achievements" element={<Achievements />} />
-        <Route path="leaderboard" element={<Leaderboard />} />
-        <Route path="profile" element={<Profile />} />
-        <Route path="inbox" element={<Inbox key={pathname} />} />
-      </Route>
-      <Route path="*" element={<HomePage />} />
-    </Routes>
+    <>
+      <Sky />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/admin" element={<RequireRole role="admin"><PortalLayout /></RequireRole>}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="lecturers" element={<ManageLecturers />} />
+          <Route path="classes" element={<ManageClasses />} />
+          <Route path="students" element={<ManageStudents />} />
+          <Route path="analytics" element={<Analytics />} />
+          <Route path="content" element={<ContentHub />} />
+          <Route path="content/:kind" element={<ContentPage />} />
+          <Route path="content/:kind/:id" element={<ContentPage />} />
+          <Route path="simulators" element={<SimManager />} />
+          <Route path="simulators/:labId" element={<SimPreview />} />
+          <Route path="game-maker" element={<GameMaker />} />
+          <Route path="game-maker/new" element={<GameEditor />} />
+          <Route path="game-maker/:gameId" element={<GameEditor />} />
+          <Route path="game-maker/room/:roomId" element={<GameHost />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="inbox" element={<Inbox key={pathname} />} />
+        </Route>
+        <Route path="/lecturer" element={<RequireRole role="lecturer"><PortalLayout /></RequireRole>}>
+          <Route index element={<LecturerDashboard />} />
+          <Route path="simulators" element={<SimManager />} />
+          <Route path="simulators/:labId" element={<SimPreview />} />
+          <Route path="game-maker" element={<GameMaker />} />
+          <Route path="game-maker/new" element={<GameEditor />} />
+          <Route path="game-maker/:gameId" element={<GameEditor />} />
+          <Route path="game-maker/room/:roomId" element={<GameHost />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="inbox" element={<Inbox key={pathname} />} />
+        </Route>
+        {/* Everybody can learn and play. Lecturers and admins open the simulators in their own portal. */}
+        <Route path="/student" element={<RequireRole><PortalLayout /></RequireRole>}>
+          <Route index element={<StudentDashboard />} />
+          <Route path="topics/:topicNumber" element={<ChapterPage />} />
+          <Route path="topics/:topicNumber/mission" element={<ChapterMission key={pathname} />} />
+          <Route path="topics/:topicNumber/:code" element={<SubtopicPage />} />
+          <Route path="quiz" element={<Navigate to="/student" replace />} />
+          <Route path="quiz/:topicNumber" element={<TopicQuiz />} />
+          <Route path="missions" element={<Navigate to="/student" replace />} />
+          <Route path="missions/:missionId" element={<MissionPlay />} />
+          <Route path="quiz-games" element={<PracticeHub />} />
+          <Route path="quiz-games/:topicNumber/:level" element={<PracticePlay />} />
+          <Route path="scenes" element={<SceneHub />} />
+          <Route path="scenes/:sceneId" element={<Suspense fallback={<p>Loading the simulation...</p>}><ScenePlay /></Suspense>} />
+          <Route path="labs" element={<LabHub />} />
+          <Route path="labs/:labId" element={<LabPlay />} />
+          <Route path="simulators" element={<SimRoute><SimHub /></SimRoute>} />
+          <Route path="simulators/:labId" element={<SimRoute><SimPlay /></SimRoute>} />
+          <Route path="games" element={<GameHub />} />
+          <Route path="games/signal-summit" element={<SignalSummit />} />
+          <Route path="games/:gamePath" element={<CyberGame />} />
+          <Route path="join" element={<JoinGame />} />
+          <Route path="join/:roomId" element={<ClassGame />} />
+          <Route path="achievements" element={<Achievements />} />
+          <Route path="leaderboard" element={<Leaderboard />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="inbox" element={<Inbox key={pathname} />} />
+        </Route>
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </>
   )
 }
 

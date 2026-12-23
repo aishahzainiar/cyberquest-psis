@@ -2133,3 +2133,6 @@ Every place needs its own protection. => Setiap tempat perlukan perlindungannya 
 Tick every comet that must be destroyed. => Tandakan setiap komet yang mesti dimusnahkan.
 Tick every trick. => Tandakan setiap helah.
 Tick everything that the mission asks for. => Tandakan semua yang diminta oleh misi.
+
+# Moving background
+Moving background => Latar bergerak

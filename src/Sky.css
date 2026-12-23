@@ -1,0 +1,22 @@
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky canvas { position: absolute; left: 0; top: 0; }
+.sky-on body::before { content: none; }
+
+/* Nebula clouds. Only transform moves, so it is light work for the device. */
+.sky-cloud { position: absolute; width: 85vmax; height: 85vmax; border-radius: 50%; animation: sky-drift 38s ease-in-out infinite alternate; will-change: transform; }
+.sky-cloud:nth-child(1) { left: 45%; top: -45vmax; background: radial-gradient(circle, #6d28d98c, transparent 62%); }
+.sky-cloud:nth-child(2) { left: -38vmax; top: 35%; background: radial-gradient(circle, #0f9d7470, transparent 62%); animation-duration: 47s; animation-delay: -20s; }
+.sky-cloud:nth-child(3) { left: 25%; top: 65%; background: radial-gradient(circle, #b4236a6b, transparent 62%); animation-duration: 56s; animation-delay: -9s; }
+@keyframes sky-drift {
+  from { transform: translate(-9vmax, -5vmax) scale(.9); }
+  50% { transform: translate(5vmax, 8vmax) scale(1.1); }
+  to { transform: translate(11vmax, -3vmax) scale(1); }
+}
+html:has(.arena, .sim3d, .maximized) .sky-cloud { animation-play-state: paused; }
+
+.admin-sidebar .sidebar-bottom .sky-switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 4px 6px; border: 0; background: none; color: var(--muted); font-size: 0.8125rem; font-weight: 800; text-align: left; cursor: pointer; }
+.admin-sidebar .sidebar-bottom .sky-switch:hover { color: var(--text); }
+.sky-switch i { position: relative; flex-shrink: 0; width: 34px; height: 19px; border-radius: 12px; background: var(--border); }
+.sky-switch i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: white; transition: transform .2s; }
+.sky-switch[aria-checked=true] i { background: #14875f; }
+.sky-switch[aria-checked=true] i::after { transform: translateX(15px); }
