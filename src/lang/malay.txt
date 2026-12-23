@@ -1880,3 +1880,5 @@ Could not load the simulation. You can go on with the notes. => Simulasi tidak d
 How to stay safe => Cara kekal selamat
 Step back => Langkah sebelum
 What happens next? => Apa berlaku seterusnya?
+{#} simulations => {} simulasi
+See the simulations of all chapters => Lihat simulasi semua bab

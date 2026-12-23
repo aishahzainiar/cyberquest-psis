@@ -26,11 +26,6 @@
 .activity-list small { display: block; color: var(--muted); font-size: 0.8125rem; font-weight: 800; }
 
 /* The page of one subtopic */
-.subtopic-outline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 14px; }
-.subtopic-outline article { padding: 18px 20px; border: 1px solid var(--border); border-radius: 17px; background: var(--surface); }
-.subtopic-outline small { color: var(--gold); font-size: 0.875rem; font-weight: 900; }
-.subtopic-outline h3 { margin: 4px 0 0; font-size: 1rem; line-height: 1.45; }
-.subtopic-outline ol { margin: 12px 0 0; padding-left: 22px; color: var(--muted); font-size: 0.9375rem; line-height: 1.75; list-style: lower-alpha; }
 .subtopic-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 34px; }
 .subtopic-nav a:last-child { margin-left: auto; text-align: right; }
 

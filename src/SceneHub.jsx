@@ -1,8 +1,8 @@
-import { Link, useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
 import ChapterGroups from './ChapterGroups'
 import { pictureUrl } from './noteArt'
 import { SCENES } from './scenes/list'
-import { subtopicOf } from './syllabus'
+import { chapterOf, subtopicOf } from './syllabus'
 import { topicCard } from './topicCards'
 import './App.css'
 import './Student.css'
@@ -10,6 +10,9 @@ import './Labs.css'
 
 export default function SceneHub() {
   const { profile } = useOutletContext()
+  const [params] = useSearchParams()
+  // ?chapter=2 shows the simulations of one chapter.
+  const chosen = SCENES.filter(({ subtopic }) => String(chapterOf(subtopic)) === params.get('chapter'))
 
   return (
     <>
@@ -21,7 +24,7 @@ export default function SceneHub() {
         </div>
       </header>
 
-      <ChapterGroups items={SCENES} className="lab-grid">
+      <ChapterGroups items={chosen.length > 0 ? chosen : SCENES} className="lab-grid">
         {(scene) => (
           <article className="topic-card" key={scene.id}>
             <div className={`topic-art ${topicCard(Number(scene.subtopic[0])).color}`}>
@@ -37,6 +40,7 @@ export default function SceneHub() {
           </article>
         )}
       </ChapterGroups>
+      {chosen.length > 0 && <Link className="secondary-btn" to="/student/scenes">🎬 See the simulations of all chapters</Link>}
     </>
   )
 }

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import HomeLink from './HomeLink'
 import { fetchJourney } from './lib/journey'
+import { SCENES } from './scenes/list'
+import { chapterOf } from './syllabus'
 import './TopicSteps.css'
 
 // The steps of one topic. Finished steps can be opened again, later steps are locked.
@@ -25,6 +27,13 @@ export function TopicSteps({ topic }) {
           </li>
         )
       })}
+      {/* Extra practice: always open, and not a step to finish. */}
+      <li>
+        <Link to={`/student/scenes?chapter=${topic.topic_number}`}>
+          <span className="step-icon" aria-hidden="true">🎬</span>
+          <span className="step-text"><strong>3D Simulations</strong><small>{SCENES.filter(({ subtopic }) => chapterOf(subtopic) === topic.topic_number).length} simulations</small></span>
+        </Link>
+      </li>
     </ol>
   )
 }

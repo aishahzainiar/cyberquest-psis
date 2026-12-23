@@ -53,25 +53,6 @@ async function fetchSubtopic(topicNumber, code, studentId) {
   }
 }
 
-// What the syllabus says about this subtopic.
-function Outline({ points }) {
-  if (points.length === 0) return null
-  return (
-    <section className="chapter-group">
-      <h2><small>SYLLABUS</small> What you will learn</h2>
-      <div className="subtopic-outline">
-        {points.map(([number, text, items]) => (
-          <article key={number}>
-            <small>{number}</small>
-            <h3>{text}</h3>
-            {items.length > 0 && <ol>{items.map((item) => <li key={item}>{item}</li>)}</ol>}
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 function SubtopicContent({ topicNumber, code }) {
   const { profile } = useOutletContext()
   const [data, setData] = useState(null)
@@ -79,7 +60,7 @@ function SubtopicContent({ topicNumber, code }) {
   const [reward, setReward] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState('')
-  const { name, aim, points } = subtopicOf(code)
+  const { name, aim } = subtopicOf(code)
 
   useEffect(() => {
     let mounted = true
@@ -159,7 +140,6 @@ function SubtopicContent({ topicNumber, code }) {
         </>
       )}
 
-      <Outline points={points} />
       <Activities chapter={topic.topic_number} code={code} />
 
       <nav className="subtopic-nav" aria-label="Subtopics">
