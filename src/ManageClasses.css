@@ -143,3 +143,7 @@
 @media (max-width: 560px) {
   .class-table th, .class-table td { padding: 12px; }
 }
+
+/* The chapters above the lab progress of a class */
+.lab-chapters { flex-wrap: wrap; margin-bottom: 14px; }
+.lab-chapters [aria-pressed=true] { border-color: var(--glow); background: var(--green-soft); color: var(--green-text); }

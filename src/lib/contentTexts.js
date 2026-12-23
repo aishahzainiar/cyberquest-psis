@@ -1,3 +1,4 @@
+import { deskTexts } from './labDesks'
 import { splitNote } from './noteBlocks'
 
 // Fields that are not read as sentences, or that must stay the same in every language:
@@ -36,7 +37,7 @@ export function contentTexts(kind, row) {
   else if (kind === 'lab') {
     // The names on the buttons and rows of a workspace. Files and logs stay as they are.
     const { flows = [], ports = [], sources = [], messages = [] } = row.world ?? {}
-    texts = [...walk(row), ...flows.map((flow) => flow.name), ...[...ports, ...sources].map((item) => item[1]), ...messages.map((item) => item[0])]
+    texts = [...walk(row), ...flows.map((flow) => flow.name), ...[...ports, ...sources].map((item) => item[1]), ...messages.map((item) => item[0]), ...walk(deskTexts(row.world))]
   } else texts = walk(row)
   return [...new Set(texts.filter((text) => typeof text === 'string' && /\p{L}{2}/u.test(text)).map((text) => text.trim()))]
 }

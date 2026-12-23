@@ -1942,3 +1942,22 @@ The title must have 1 to 100 characters. => Tajuk mesti ada 1 hingga 100 aksara.
 The due time must be in the future. => Tarikh akhir mesti pada masa hadapan.
 Please choose from your own active classes. => Sila pilih daripada kelas aktif anda sendiri.
 Nobody would get this message yet. Check that the class has students. => Belum ada sesiapa yang akan menerima mesej ini. Pastikan kelas itu ada pelajar.
+
+# Lab workspaces
+Read this first => Baca ini dahulu
+Now choose where it belongs. => Sekarang pilih tempatnya.
+Choose a card, then choose where it belongs. You can also drag it. => Pilih satu kad, kemudian pilih tempatnya. Anda juga boleh seret kad itu.
+Check Link => Periksa Pautan
+Really opens: => Sebenarnya membuka:
+Your decision => Keputusan anda
+What happens now? => Apakah yang berlaku sekarang?
+Stopped => Dihentikan
+It works => Ia berjaya
+Move step {#} up => Gerakkan langkah {} ke atas
+Move step {#} down => Gerakkan langkah {} ke bawah
+Case => Kes
+Likelihood => Kebarangkalian
+Impact => Kesan
+Treatment => Rawatan
+Risk map => Peta risiko
+All chapters => Semua bab
