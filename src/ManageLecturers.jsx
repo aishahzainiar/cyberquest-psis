@@ -174,7 +174,7 @@ export default function ManageLecturers() {
       {error && <div className="class-message error" role="alert">{error}</div>}
       {notice && <div className="class-message success" role="status">{notice}</div>}
 
-      {!form && <LecturerCode />}
+      <LecturerCode />
 
       {form && (
         <form className="class-form" onSubmit={handleSave}>
