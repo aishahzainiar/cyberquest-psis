@@ -82,7 +82,7 @@ export default function ChapterDoors({ place, items, status, children }) {
           </button>,
           here && (
             <section key={`drop-${number}`} id={`door-${place}-${number}`} className={`door-drop is-${card.color}`} style={{ '--at': i }} aria-label={title}>
-              <div className={`door-tiles ${chapter.items.length < 4 ? 'is-few' : ''}`}>{chapter.items.map(children)}</div>
+              <div className={`door-tiles ${chapter.items.length < 4 ? 'is-few' : chapter.items.length > 10 ? 'is-many' : ''}`}>{chapter.items.map(children)}</div>
             </section>
           ),
         ]
