@@ -33,8 +33,8 @@ async function fetchDashboard(lecturerId) {
     supabase
       .from('lecturer_classes')
       .select(`classes(id, class_name, student_enrolments(
-        profiles(id, full_name, user_id_number, role, learning_progress(topic_id, notes_completed, mission_completed),
-          quiz_attempts(topic_id, status, score, max_score),
+        profiles(id, full_name, user_id_number, role, learning_progress(class_id, topic_id, notes_completed, mission_completed),
+          quiz_attempts(class_id, topic_id, status, score, max_score),
           xp_transactions(xp_earned), student_achievements(achievements(badge_name, badge_order)))
       ))`)
       .eq('lecturer_id', lecturerId),
@@ -43,7 +43,7 @@ async function fetchDashboard(lecturerId) {
     fetchLabs(),
   ])
   const error = assigned.error || topics.error
-  if (error) return { error }
+  if (error) return { error: error.code === '42703' ? { message: 'Run supabase/class_sessions.sql in Supabase first.' } : error }
 
   const classes = assigned.data
     .map((row) => row.classes)
@@ -63,9 +63,9 @@ async function fetchDashboard(lecturerId) {
             .sort((a, b) => a.badge_order - b.badge_order)
             .map((badge) => badge.badge_name),
           games: Object.fromEntries(ALL_GAMES.map((game) => [game.id, games[game.id]?.get(student.id)])),
-          best: bestByTopic(student.quiz_attempts),
-          notes: student.learning_progress.filter((row) => row.notes_completed).map((row) => row.topic_id),
-          missions: student.learning_progress.filter((row) => row.mission_completed).map((row) => row.topic_id),
+          best: bestByTopic(student.quiz_attempts.filter((row) => row.class_id === item.id)),
+          notes: student.learning_progress.filter((row) => row.notes_completed && row.class_id === item.id).map((row) => row.topic_id),
+          missions: student.learning_progress.filter((row) => row.mission_completed && row.class_id === item.id).map((row) => row.topic_id),
         }))
         .sort((a, b) => a.full_name.localeCompare(b.full_name)),
     }))

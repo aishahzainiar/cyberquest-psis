@@ -3,6 +3,7 @@ import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { fetchJourney } from './lib/journey'
 import Activities from './Activities'
 import HomeLink from './HomeLink'
+import NoClass from './NoClass'
 import MissionPlay from './MissionPlay'
 import { TopicSteps } from './TopicSteps'
 import './App.css'
@@ -21,6 +22,7 @@ function useChapter(number) {
   let message = null
   if (!data) message = <p>Loading the chapter...</p>
   else if (data.error) message = <div className="student-error" role="alert">Could not load this chapter: {data.error.message}</div>
+  else if (data.noClass) message = <NoClass />
   else if (!chapter) message = <p>This chapter was not found.</p>
   return { chapter, message }
 }

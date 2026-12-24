@@ -4,6 +4,7 @@
 --
 -- Run this file last. Run it again after running any other file of this folder again,
 -- because those files bring back the rule "students only". Safe to run more than once.
+-- After this file, run class_sessions.sql again too.
 begin;
 
 do $$

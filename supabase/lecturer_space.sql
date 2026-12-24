@@ -1,5 +1,6 @@
 -- The space of a lecturer: register as a lecturer, My Classes (with a class code for students) and My Boards.
 -- Run self_registration.sql, notifications.sql and lecturer_dashboard.sql first. Safe to run more than once.
+-- Run class_sessions.sql again after running this file again.
 begin;
 
 do $$

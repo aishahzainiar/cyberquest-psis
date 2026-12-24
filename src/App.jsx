@@ -54,6 +54,7 @@ import Leaderboard from './Leaderboard'
 import Achievements from './Achievements'
 import AdminDashboard from './AdminDashboard'
 import MyClasses from './MyClasses'
+import LearningPath from './LearningPath'
 import ClassRoom from './ClassRoom'
 import MyBoards from './MyBoards'
 import BoardEditor from './BoardEditor'
@@ -290,6 +291,7 @@ function App() {
         {/* Everybody can learn and play. Lecturers and admins open the simulators in their own portal. */}
         <Route path="/student" element={<RequireRole><PortalLayout /></RequireRole>}>
           <Route index element={<StudentDashboard />} />
+          <Route path="class" element={<LearningPath />} />
           <Route path="topics/:topicNumber" element={<ChapterPage />} />
           <Route path="topics/:topicNumber/mission" element={<ChapterMission key={pathname} />} />
           <Route path="topics/:topicNumber/:code" element={<SubtopicPage />} />

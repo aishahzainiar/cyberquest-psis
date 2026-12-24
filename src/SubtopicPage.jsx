@@ -3,6 +3,7 @@ import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { playSound } from './lib/sound'
 import { syllabusError } from './lib/journey'
+import { fetchCurrentClass } from './lib/myClass'
 import { makeSlides } from './lib/slides'
 import { ALL_SUBTOPICS, subtopicOf, subtopicPath } from './syllabus'
 import HeroSays from './HeroSays'
@@ -14,7 +15,7 @@ import './Student.css'
 import './FlipNotes.css'
 import './Syllabus.css'
 
-async function fetchSubtopic(topicNumber, code, studentId) {
+async function fetchSubtopic(topicNumber, code, { id: studentId, role }) {
   const { data: topic, error } = await supabase
     .from('topics')
     .select('id, topic_number, title, learning_notes(id, title, content, note_order, subtopic)')
@@ -24,7 +25,7 @@ async function fetchSubtopic(topicNumber, code, studentId) {
     .maybeSingle()
   if (error || !topic) return { error: error && syllabusError(error), topic }
 
-  const [progress, parts, quizzes] = await Promise.all([
+  const [progress, parts, quizzes, current] = await Promise.all([
     supabase
       .from('learning_progress')
       .select('notes_completed')
@@ -36,6 +37,7 @@ async function fetchSubtopic(topicNumber, code, studentId) {
       .from('pop_quiz_questions')
       .select('id, after_note, question, options, correct_option')
       .eq('topic_id', topic.id),
+    role === 'student' ? fetchCurrentClass() : {},
   ])
   const failed = progress.error || parts.error
   if (failed) return { error: syllabusError(failed) }
@@ -48,6 +50,7 @@ async function fetchSubtopic(topicNumber, code, studentId) {
     // Notes still work if the pop quizzes cannot be loaded.
     slides: makeSlides(notes, quizzes.data),
     quizError: quizzes.error,
+    classId: current.item?.id ?? '', // a new class starts at the first slide
     chapterDone,
     done: chapterDone || parts.data.some((row) => row.subtopic === code),
   }
@@ -64,9 +67,9 @@ function SubtopicContent({ topicNumber, code }) {
 
   useEffect(() => {
     let mounted = true
-    fetchSubtopic(topicNumber, code, profile.id).then((result) => { if (mounted) setData(result) })
+    fetchSubtopic(topicNumber, code, profile).then((result) => { if (mounted) setData(result) })
     return () => { mounted = false }
-  }, [topicNumber, code, profile.id])
+  }, [topicNumber, code, profile])
 
   if (!data) return <p>Loading notes...</p>
   if (data.error) {
@@ -117,7 +120,7 @@ function SubtopicContent({ topicNumber, code }) {
           parts={notes.length}
           topicNumber={topic.topic_number}
           name={code}
-          placeKey={`cyberquest-slides-${profile.id}-${topic.id}-${code}`}
+          placeKey={`cyberquest-slides-${profile.id}-${topic.id}-${code}-${data.classId}`}
           freeToSkip={done || profile.role !== 'student'}
           saving={saving}
           onFinish={finish}

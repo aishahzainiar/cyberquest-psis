@@ -39,3 +39,18 @@ details.class-join-card[open] summary { margin-bottom: 14px; }
 .role-choice :checked + span { border-color: var(--glow); background: var(--green-soft); }
 .role-choice :focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
 .login-hint { margin: 7px 0 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
+
+/* When a class opens and closes. */
+.class-time { display: grid; gap: 4px; margin: 0 0 16px; padding: 12px 14px; border-radius: 13px; background: var(--surface-2); }
+.class-time strong { color: var(--green-text); font-size: 1rem; }
+.class-time.soon strong { color: var(--gold); }
+.class-time.closed strong, .class-time.ended strong { color: var(--muted); }
+.class-time small { color: var(--muted); font-size: 0.8125rem; font-weight: 700; }
+.class-time-bar { height: 7px; margin: 4px 0; border-radius: 9px; background: var(--border); overflow: hidden; }
+.class-time-bar i { display: block; height: 100%; border-radius: 9px; background: var(--glow); }
+.admin-header .class-time { min-width: 15rem; margin: 0; border: 1px solid var(--border); }
+.class-card.closed, .class-card.ended { border-top-color: var(--border); }
+.class-card.soon { border-top-color: var(--gold); }
+.class-card > .class-shut { margin: auto 0 0; }
+.class-times { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0 14px; }
+.class-times input { color-scheme: dark; }

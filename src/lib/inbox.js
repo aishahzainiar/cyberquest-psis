@@ -58,7 +58,7 @@ export function describe({ kind, data, message }, role) {
   const people = data.people ?? []
   switch (kind) {
     case 'welcome':
-      return { icon: '👋', title: 'Welcome to CYBERQUEST!', text: 'Your account is ready. Start with chapter 1, and choose your hero icon in My Profile.', link: '/student', action: 'Start learning' }
+      return { icon: '👋', title: 'Welcome to CYBERQUEST!', text: 'Your account is ready. Join your class with the code from your lecturer, and choose your hero icon in My Profile.', link: '/student', action: 'Start learning' }
     case 'new_users':
       return { icon: '🧑‍🎓', title: people.length === 1 ? '1 new user registered' : `${people.length} new users registered`, text: 'Students join a class with the class code of their lecturer.', people, link: '/admin/students', action: 'Open Manage Students' }
     case 'role':
@@ -70,7 +70,7 @@ export function describe({ kind, data, message }, role) {
     case 'class_given':
       return { icon: '🏫', title: `You now teach class ${data.class}`, text: 'You can see its students and send them tasks.', link: '/lecturer', action: 'Open my dashboard' }
     case 'homework':
-      return { icon: '🎮', tag: 'Homework', name: data.title, due: data.due, text: 'Your lecturer gave your class a homework game. Finish it before the due time.', link: '/student', action: 'Open my homework' }
+      return { icon: '🎮', tag: 'Homework', name: data.title, due: data.due, text: 'Your lecturer gave your class a homework game. Finish it before the due time.', link: '/student/class', action: 'Open my homework' }
     case 'badge':
       return { icon: '🏅', title: `New badge: ${data.badge}`, text: 'Great work, Cyber Hero!', link: '/student/achievements', action: 'See my badges' }
     default:

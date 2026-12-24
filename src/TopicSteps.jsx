@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import HomeLink from './HomeLink'
+import NoClass from './NoClass'
 import { fetchJourney } from './lib/journey'
 import { SCENES } from './scenes/list'
 import { chapterOf } from './syllabus'
@@ -54,6 +55,7 @@ function useTopicJourney(topicNumber) {
   return {
     loading: !data,
     error: data?.error,
+    noClass: data?.noClass,
     topic: data?.topics?.find((item) => item.topic_number === Number(topicNumber)),
   }
 }
@@ -82,9 +84,11 @@ export function NextSurvey({ topicNumber }) {
 
 // Shows its children only when the student has reached this step.
 export function StepGate({ topicNumber, kind, id, children }) {
-  const { loading, error, topic } = useTopicJourney(topicNumber)
+  const { loading, error, noClass, topic } = useTopicJourney(topicNumber)
   if (loading) return <p>Loading...</p>
   if (error) return <div className="student-error" role="alert">Could not load your progress: {error.message}</div>
+
+  if (noClass) return <NoClass />
 
   const step = topic?.steps.find((item) => item.kind === kind && (!id || item.id === id))
   if (!step || step.open) return children

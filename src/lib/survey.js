@@ -22,11 +22,12 @@ export async function fetchSurveys(role) {
 
 export const inPhase = (question, phase) => question.phase === 'both' || question.phase === phase
 
-// Every student once: { code, class_name, late, pre: { answers, submitted_at }, post }
+// Every student once in each class, because a student who repeats the course answers again: { code, class_name, late, pre: { answers, submitted_at }, post }
 export function byStudent(responses) {
   const students = {}
-  for (const { code, class_name, late, phase, ...row } of responses) {
-    const student = students[code] ??= { code, late: false }
+  for (const { code, class_id, class_name, late, phase, ...row } of responses) {
+    const key = `${code} ${class_id ?? ''}`
+    const student = students[key] ??= { key, code, late: false }
     student.class_name = class_name ?? student.class_name
     student.late ||= late
     student[phase] = row

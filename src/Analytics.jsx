@@ -14,8 +14,8 @@ async function fetchStudents() {
     const { data, error } = await supabase
       .from('profiles')
       .select(`id, student_enrolments(class_id), xp_transactions(xp_earned),
-        learning_progress(topic_id, notes_completed, mission_completed),
-        quiz_attempts(topic_id, status, score, max_score)`)
+        learning_progress(class_id, topic_id, notes_completed, mission_completed),
+        quiz_attempts(class_id, topic_id, status, score, max_score)`)
       .eq('role', 'student')
       .order('id')
       .range(students.length, students.length + PAGE_SIZE - 1)
@@ -32,19 +32,24 @@ async function fetchAnalytics() {
     supabase.from('topics').select('id, topic_number, title').eq('is_active', true).order('topic_number'),
   ])
   const error = students.error || classes.error || topics.error
-  if (error) return { error }
+  if (error) return { error: error.code === '42703' ? { message: 'Run supabase/class_sessions.sql in Supabase first.' } : error }
 
   return {
     classes: classes.data,
     topics: topics.data,
     students: students.data.map((student) => {
-      const topicsWith = (field) => student.learning_progress.filter((row) => row[field]).map((row) => row.topic_id)
+      const classIds = student.student_enrolments.map((row) => row.class_id)
+      // The steps in these classes. Every class has its own steps.
+      const work = (ids) => {
+        const inside = (row) => ids.includes(row.class_id)
+        const topicsWith = (field) => student.learning_progress.filter((row) => row[field] && inside(row)).map((row) => row.topic_id)
+        return { notes: topicsWith('notes_completed'), missions: topicsWith('mission_completed'), best: bestByTopic(student.quiz_attempts.filter(inside)) }
+      }
       return {
-        classIds: student.student_enrolments.map((row) => row.class_id),
+        classIds,
         xp: student.xp_transactions.reduce((sum, row) => sum + row.xp_earned, 0),
-        notes: topicsWith('notes_completed'),
-        missions: topicsWith('mission_completed'),
-        best: bestByTopic(student.quiz_attempts),
+        ...work(classIds),
+        byClass: Object.fromEntries(classIds.map((id) => [id, work([id])])),
       }
     }),
   }
@@ -89,7 +94,7 @@ function TopicBars({ title, rows }) {
 
 function Report({ data, classId }) {
   const { classes, topics } = data
-  const inClass = (id) => data.students.filter((student) => student.classIds.includes(id))
+  const inClass = (id) => data.students.filter((student) => student.classIds.includes(id)).map((student) => ({ ...student, ...student.byClass[id] }))
   const enrolled = data.students.filter((student) => classes.some((item) => student.classIds.includes(item.id)))
   const students = classId ? inClass(classId) : enrolled
   const waiting = data.students.length - enrolled.length

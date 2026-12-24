@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { lecturerSpace } from './lib/rpc'
 import { ask, dateLocale } from './lang'
 import ClassCode from './ClassCode'
+import ClassTime from './ClassTime'
 import './App.css'
 import './ManageClasses.css'
 import './MyClasses.css'
@@ -63,6 +64,7 @@ export default function ClassRoom() {
           <h1 translate="no">{item.full_name}</h1>
           {item.description && <p translate="no">{item.description}</p>}
         </div>
+        {item.status && <ClassTime item={item} />}
       </header>
       {error && <div className="class-message error" role="alert">{error}</div>}
       {notice && <div className="class-message success" role="status">{notice}</div>}
@@ -74,7 +76,7 @@ export default function ClassRoom() {
         <Link className="class-btn" to="/lecturer/inbox">🔔 Send a Task</Link>
       </div>
 
-      {item.is_active ? (
+      {!['closed', 'ended'].includes(item.status) && item.is_active ? (
         <div className="class-ways">
           <section className="class-form">
             <h2>Students join with the code</h2>

@@ -100,7 +100,7 @@ export default function Leaderboard() {
             : `Could not load the leaderboard: ${data.error.message}`}
         </div>
       )}
-      {data?.rows && !data.class_name && <p>You are not in a class yet. Ask your administrator to enrol you.</p>}
+      {data?.rows && !data.class_name && <p>You have no open class now. Join one in My Dashboard.</p>}
       {data?.class_name && ranked.length === 0 && (
         <p>Nobody has earned XP yet. {isStudent && <Link className="board-link" to="/student">Be the first!</Link>}</p>
       )}

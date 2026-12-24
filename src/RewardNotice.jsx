@@ -10,6 +10,7 @@ const JUST_NOW = 120000 // an older reward is shown without a sound
 // Shows the XP earned for one event, and any badge that XP unlocked.
 export default function RewardNotice({ studentId, eventKey }) {
   const [rewards, setRewards] = useState(null)
+  const [isNew, setIsNew] = useState(false)
 
   useEffect(() => {
     let mounted = true
@@ -18,7 +19,9 @@ export default function RewardNotice({ studentId, eventKey }) {
       if (!mounted) return
       setRewards(result)
       const event = result.history?.find((row) => row.event_key === eventKey)
-      if (event && Math.abs(Date.now() - new Date(event.created_at)) < JUST_NOW) playSound(badgesOf(result, event).length ? 'badge' : 'coin', 1.2)
+      const fresh = event && Math.abs(Date.now() - new Date(event.created_at)) < JUST_NOW
+      setIsNew(fresh)
+      if (fresh) playSound(badgesOf(result, event).length ? 'badge' : 'coin', 1.2)
     })
     return () => { mounted = false }
   }, [studentId, eventKey])
@@ -30,7 +33,7 @@ export default function RewardNotice({ studentId, eventKey }) {
 
   return (
     <p className="reward-notice" role="status">
-      <strong>⭐ {event.xp_earned} XP earned!</strong>
+      <strong>{isNew ? `⭐ ${event.xp_earned} XP earned!` : `⭐ You already have the ${event.xp_earned} XP of this step.`}</strong>
       {newBadges.map((badge) => <strong key={badge.id}>{badge.icon} Badge unlocked: {badge.badge_name}</strong>)}
       <Link to="/student/achievements">View my badges →</Link>
     </p>

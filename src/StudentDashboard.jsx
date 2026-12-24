@@ -1,110 +1,75 @@
 import { useEffect, useState } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
-import { supabase } from './lib/supabase'
-import { fetchJourney } from './lib/journey'
-import { fetchRewards } from './lib/rewards'
-import XpProgress from './XpProgress'
-import TopicArt from './TopicArt'
-import HomeworkList from './HomeworkList'
+import { useNavigate, useOutletContext } from 'react-router-dom'
+import { fetchStudentClasses, openClass } from './lib/myClass'
+import ClassTime from './ClassTime'
 import JoinClass from './JoinClass'
-import { TopicSteps } from './TopicSteps'
+import LearningPath from './LearningPath'
 import './App.css'
-import './Student.css'
+import './ManageClasses.css'
+import './MyClasses.css'
 
-async function fetchDashboard(profile) {
-  const [journey, enrolments] = await Promise.all([
-    fetchJourney(profile),
-    supabase.from('student_enrolments').select('classes(class_name)').eq('student_id', profile.id),
-  ])
-  const error = journey.error || enrolments.error
-  if (error) return { error }
-  return {
-    topics: journey.topics,
-    classNames: enrolments.data.map((row) => row.classes?.class_name).filter(Boolean).sort().join(', '),
-  }
-}
-
-export default function StudentDashboard() {
-  const { profile } = useOutletContext()
-  const [data, setData] = useState(null)
-  const [rewards, setRewards] = useState(null)
+function StudentClasses({ profile }) {
+  const navigate = useNavigate()
+  const [classes, setClasses] = useState(null)
+  const [opening, setOpening] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     let mounted = true
-    fetchDashboard(profile).then((result) => {
-      if (mounted) setData(result)
-    })
-    fetchRewards(profile.id).then((result) => {
-      if (mounted) setRewards(result)
+    fetchStudentClasses().then(({ data, error: loadError }) => {
+      if (!mounted) return
+      setClasses(data ?? [])
+      setError(loadError)
     })
     return () => { mounted = false }
-  }, [profile])
+  }, [])
 
-  const reload = async () => setData(await fetchDashboard(profile))
+  async function reload() {
+    const { data } = await fetchStudentClasses()
+    if (data) setClasses(data)
+  }
 
-  const isStudent = profile.role === 'student'
-  const topics = data?.topics ?? []
-  const steps = topics.flatMap((topic) => topic.steps).filter((step) => !step.optional)
-  const doneCount = steps.filter((step) => step.done).length
-  const percent = steps.length ? Math.round((doneCount / steps.length) * 100) : 0
+  async function open(id) {
+    setOpening(true)
+    const { error: openError } = await openClass(id)
+    if (!openError) return navigate('/student/class')
+    setOpening(false)
+    setError(openError)
+    reload()
+  }
 
   return (
     <>
       <header className="admin-header">
         <div>
-          <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
-          <h1>{isStudent ? `Hi, ${profile.username || profile.full_name}! 👋` : 'Learning Path 📚'}</h1>
-          <p>
-            {profile.user_id_number}
-            {data?.topics && isStudent && ` · ${data.classNames || 'You are not in a class yet.'}`}
-          </p>
+          <span className="admin-eyebrow">STUDENT PORTAL</span>
+          <h1>Hi, {profile.username || profile.full_name}! 👋</h1>
+          <p translate="no">{profile.user_id_number}</p>
         </div>
       </header>
-
-      {!data && <p>Loading your dashboard...</p>}
-      {data?.error && (
-        <div className="student-error" role="alert">Could not load your dashboard: {data.error.message}</div>
-      )}
-
-      {data?.topics && (
-        <>
-          {isStudent && <JoinClass open={!data.classNames} onJoined={reload} />}
-          {rewards?.error && (
-            <div className="student-error" role="alert">Could not load your XP: {rewards.error.message}</div>
-          )}
-          {rewards?.badges && <XpProgress total={rewards.total} badges={rewards.badges} />}
-
-          <section className="student-progress">
-            <div className="progress-row">
-              <span>Learning steps completed</span>
-              <strong>{doneCount} of {steps.length}</strong>
-            </div>
-            <div className="progress-track"><span style={{ width: `${percent}%` }}></span></div>
-          </section>
-
-          <HomeworkList />
-
-          {isStudent && <h2 className="admin-section-title">Learning Path</h2>}
-          <p className="student-status">Answer the Pre-Survey 📋, read every subtopic 📖, solve the Case Study 📂, take the quiz 🧠, then answer the Post-Survey 📋. {isStudent ? 'A chapter is completed after all its steps.' : 'You can open everything. Students open the steps in this order.'}</p>
-          {topics.length === 0 && <p>No chapters are available yet.</p>}
-          <div className="topic-grid centered journey-grid">
-            {topics.map((topic) => (
-              <article className="topic-card" key={topic.id}>
-                <TopicArt number={topic.topic_number} />
-                <div className="topic-info">
-                  <h3><Link to={`/student/topics/${topic.topic_number}`}>{topic.title}</Link></h3>
-                  {topic.steps.length === 0 && <p className="student-status">Coming soon</p>}
-                  <TopicSteps topic={topic} />
-                  {topic.next && <Link className="topic-btn" to={topic.next.path}>{topic.next.action}</Link>}
-                  {!topic.next && topic.steps.length > 0 && (
-                    <Link className="topic-btn done" to={topic.steps.findLast((step) => step.kind !== 'survey').path}>✓ Chapter Completed</Link>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </>
-      )}
+      {error && <div className="class-message error" role="alert">{error}</div>}
+      {!classes && <p className="class-empty">Loading your classes...</p>}
+      {classes && !(error && classes.length === 0) && <JoinClass open={classes.length === 0} onJoined={reload} />}
+      {classes?.length > 0 && <h2 className="admin-section-title">My Classes</h2>}
+      <div className="class-cards">
+        {classes?.map((item) => (
+          <article key={item.id} className={`class-card ${item.status}`}>
+            <h2 translate="no">{item.full_name}</h2>
+            {item.description && <p translate="no">{item.description}</p>}
+            {item.lecturers.length > 0 && <p translate="no">👩‍🏫 {item.lecturers.join(', ')}</p>}
+            <ClassTime item={item} />
+            {item.status === 'open'
+              ? <button type="button" className="primary-btn" disabled={opening} onClick={() => open(item.id)}>View My Class →</button>
+              : <p className="class-shut">{item.status === 'soon' ? 'You can open this class when it starts.' : 'You cannot open this class any more. Your results are kept.'}</p>}
+          </article>
+        ))}
+      </div>
     </>
   )
+}
+
+// Students choose a class first. Lecturers and admins see the learning path straight away.
+export default function StudentDashboard() {
+  const { profile } = useOutletContext()
+  return profile.role === 'student' ? <StudentClasses profile={profile} /> : <LearningPath />
 }

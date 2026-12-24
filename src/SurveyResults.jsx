@@ -79,7 +79,7 @@ export default function SurveyResults({ chapter, questions: all, responses }) {
         <details className="survey-texts" key={question.id}>
           <summary translate="no">Q{questions.indexOf(question) + 1}. {question.question}</summary>
           <ul>{students.flatMap((student) => ['pre', 'post'].filter((phase) => student[phase]?.answers[question.id]).map((phase) => (
-            <li key={student.code + phase}><small>{student.code} · {phase === 'pre' ? 'Pre' : 'Post'}</small><span translate="no">{student[phase].answers[question.id]}</span></li>
+            <li key={student.key + phase}><small>{student.code} · {phase === 'pre' ? 'Pre' : 'Post'}</small><span translate="no">{student[phase].answers[question.id]}</span></li>
           )))}</ul>
         </details>
       ))}

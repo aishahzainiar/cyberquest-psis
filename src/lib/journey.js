@@ -2,6 +2,7 @@ import { supabase } from './supabase'
 import { bySubtopic, subtopicOf, subtopicPath } from '../syllabus'
 import { bestByTopic, percentOf } from './quizAttempts'
 import { fetchSurveys, PHASES } from './survey'
+import { fetchCurrentClass } from './myClass'
 
 // Every chapter is a journey: read its subtopics, solve the case study (a mission in the database), then take the quiz.
 // The notes are always open. The case study and the quiz open when all the steps before them are
@@ -9,7 +10,11 @@ import { fetchSurveys, PHASES } from './survey'
 // A research survey comes before the notes and after the quiz. When the admin has opened it, a chapter is not
 // completed without it, and the notes wait for the first one. A survey that is not open yet is optional.
 // Lecturers and admins may open every step.
+// The database shows a student only the steps of the class that is open now: classItem. Without one: noClass.
 export async function fetchJourney({ id: studentId, role }) {
+  const { item: classItem, error: classError } = role === 'student' ? await fetchCurrentClass() : {}
+  if (classError) return { error: { message: classError } }
+  if (role === 'student' && !classItem) return { noClass: true }
   const [topics, progress, parts, missions, answers, attempts, surveys] = await Promise.all([
     supabase
       .from('topics')
@@ -32,6 +37,7 @@ export async function fetchJourney({ id: studentId, role }) {
   const best = bestByTopic(attempts.data)
 
   return {
+    classItem,
     topics: topics.data.map((topic) => {
       const lessons = [
         ...notesSteps(topic, read.has(topic.id), parts.data.filter((row) => row.topic_id === topic.id)),
