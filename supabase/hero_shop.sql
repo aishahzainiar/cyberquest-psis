@@ -6,7 +6,7 @@
 --   update public.hero_items set price = 100 where id = 'cap';
 --
 -- Run user_profile.sql and xp_badges.sql first, and class_boss.sql for the coins of the boss. Run this file again after
--- running any other file of this folder again. Safe to run more than once.
+-- running any other file of this folder again, but hero_rewards.sql comes after it. Safe to run more than once.
 begin;
 
 do $$
@@ -38,6 +38,17 @@ create table if not exists public.hero_owned (
   bought_at timestamptz not null default now(),
   primary key (user_id, item_id)
 );
+-- Coins that are not XP: hero_rewards.sql gives them for daily missions and chests.
+create table if not exists public.hero_gifts (
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  gift_key text not null,
+  coins integer not null check (coins > 0),
+  day date,
+  created_at timestamptz not null default now(),
+  primary key (user_id, gift_key)
+);
+alter table public.hero_gifts enable row level security;
+revoke all on public.hero_gifts from public, anon, authenticated;
 alter table public.hero_items enable row level security;
 alter table public.hero_owned enable row level security;
 revoke all on public.hero_items, public.hero_owned from public, anon, authenticated;
@@ -84,6 +95,7 @@ set search_path = ''
 as $$
   select greatest(0, (select coalesce(sum(x.xp_earned), 0) from public.xp_transactions x where x.student_id = auth.uid())
     + 30 * public.hero_boss_wins()
+    + (select coalesce(sum(g.coins), 0) from public.hero_gifts g where g.user_id = auth.uid())
     - (select coalesce(sum(o.price), 0) from public.hero_owned o where o.user_id = auth.uid()))::integer;
 $$;
 

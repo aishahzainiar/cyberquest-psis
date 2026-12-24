@@ -1,0 +1,89 @@
+/* Daily Missions, Mystery Chest and the certificate. */
+.cold { filter: grayscale(1) opacity(.6); }
+.streak { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; margin-bottom: 26px; padding: 22px 26px; border: 2px solid #ff9a5c99; border-radius: 26px; background: radial-gradient(circle at 8% 50%, #ff5a1f52, transparent 42%), linear-gradient(120deg, #2b1242, #120b2b); }
+.streak > img { width: 96px; height: 96px; }
+.streak-words { min-width: 0; }
+.streak-words h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 1.75rem; }
+.streak-words p { margin: 0 0 6px; color: var(--gold-text); font-weight: 800; }
+.streak-words small { color: var(--muted); font-size: 0.875rem; font-weight: 700; }
+.streak-week { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.streak-week li { display: grid; justify-items: center; gap: 5px; }
+.streak-week span { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--border); border-radius: 50%; background: var(--surface); font-size: 1.125rem; }
+.streak-week .on span { border-color: #ff9a5c; background: #ff5a1f3d; }
+.streak-week small { color: var(--muted); font-size: 0.8125rem; font-weight: 800; }
+
+.daily-goals { display: grid; gap: 13px; margin: 0 0 16px; padding: 0; list-style: none; }
+.daily-goals li { display: flex; align-items: center; gap: 18px; padding: 16px 20px; border: 2px solid var(--border); border-radius: 20px; background: var(--surface); }
+.daily-goals li.done { border-color: #45e6a870; background: var(--green-soft); }
+.daily-goals li > img { width: 58px; height: 58px; }
+.daily-goals li > div { flex: 1; min-width: 0; }
+.daily-goals strong { font-size: 1.125rem; }
+.daily-goals p { margin: 3px 0 5px; color: var(--muted); font-size: 0.9375rem; }
+.daily-goals small { font-size: 0.875rem; font-weight: 800; }
+.daily-goals .done small { color: var(--green-text); }
+.daily-bar { height: 10px; margin: 7px 0 5px; overflow: hidden; border-radius: 6px; background: var(--bg); }
+.daily-bar span { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--accent), #ff5fc4); }
+.daily-coins { color: var(--gold-text); font-weight: 900; white-space: nowrap; }
+.daily-coins .coin, .daily-bonus .coin { margin-right: 6px; }
+.daily-goals .class-btn, .daily-chests, .prize .class-btn, .certificate-way .class-btn { display: inline-block; flex-shrink: 0; text-decoration: none; }
+.daily-bonus { margin: 0 0 12px; padding: 14px 18px; border-radius: 16px; background: var(--gold-soft); color: var(--gold-text); font-weight: 800; }
+.daily-note { color: var(--muted); font-size: 0.9375rem; }
+
+.daily-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin-bottom: 26px; }
+.daily-card a { display: flex; align-items: center; gap: 13px; padding: 13px 16px; border: 2px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
+.daily-card a:hover { border-color: var(--accent-text); transform: translateY(-2px); }
+.daily-card a.ready { border-color: var(--gold); background: var(--gold-soft); }
+.daily-card img { width: 46px; height: 46px; }
+.daily-card span { display: grid; gap: 2px; min-width: 0; }
+.daily-card small { color: var(--muted); font-size: 0.875rem; font-weight: 700; }
+.daily-card .ready small { color: var(--gold-text); }
+
+.chests { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 16px; margin: 0 0 24px; padding: 0; list-style: none; }
+.chests button { display: grid; justify-items: center; gap: 7px; width: 100%; height: 100%; padding: 22px 12px; border: 2px solid var(--gold); border-radius: 24px; background: radial-gradient(circle at 50% 36%, #ffd16638, transparent 60%), var(--surface); color: var(--text); font: inherit; text-align: center; cursor: pointer; }
+.chests button:disabled:not(.shaking) { opacity: .5; cursor: default; }
+.chests button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.chests img { width: 108px; height: 108px; filter: drop-shadow(0 8px 14px #000a); animation: chest-float 2.6s ease-in-out infinite; }
+.chests .shaking img { animation: chest-shake .28s infinite; }
+.chests span { color: var(--gold-text); font-size: 0.9375rem; font-weight: 800; }
+@keyframes chest-float { 50% { transform: translateY(-7px); } }
+@keyframes chest-shake { 25% { transform: rotate(-9deg) scale(1.06); } 75% { transform: rotate(9deg) scale(1.1); } }
+.prize { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 34px; margin-bottom: 24px; padding: 26px; border: 2px solid var(--gold); border-radius: 26px; background: radial-gradient(circle at 30% 50%, #ffd1664d, transparent 55%), linear-gradient(120deg, #341a63, #150d30); animation: prize-in .5s cubic-bezier(.2, 1.5, .5, 1); }
+.prize-coins { width: 130px; height: 130px; }
+.prize-hero { padding: 42px 30px 22px; }
+.prize-hero .hero-look { margin: 0 !important; }
+.prize small { color: var(--gold-text); font-size: 0.875rem; font-weight: 900; }
+.prize h2 { margin: 4px 0 14px; font-family: var(--display); font-weight: 400; font-size: 1.875rem; }
+@keyframes prize-in { from { opacity: 0; transform: scale(.7); } }
+.chest-how { margin-bottom: 26px; }
+.chest-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chest-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 11px 16px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+.chest-list strong { color: var(--gold-text); }
+
+.certificate > img { display: block; width: 100%; max-width: 60rem; height: auto; margin-bottom: 18px; border-radius: 12px; box-shadow: 0 14px 44px #000a; }
+.certificate .class-actions { flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.certificate .class-actions span { color: var(--muted); font-size: 0.9375rem; }
+.certificate-way { max-width: 52rem; padding: 22px 26px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); }
+.certificate-way .progress-row { display: flex; justify-content: space-between; margin-bottom: 9px; font-weight: 800; }
+.certificate-way ol { display: grid; gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
+.certificate-way li { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface-2); }
+.certificate-way li.done { border-color: #45e6a870; }
+.certificate-way li > div { display: grid; flex: 1; min-width: 0; }
+.certificate-way small { color: var(--muted); font-size: 0.875rem; font-weight: 800; }
+.certificate-way p { margin: 0; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .streak { grid-template-columns: auto minmax(0, 1fr); }
+  .streak-week { grid-column: 1 / -1; justify-content: space-between; }
+}
+@media (max-width: 560px) {
+  .streak { gap: 14px; padding: 18px 16px; }
+  .streak > img { width: 70px; height: 70px; }
+  .streak-words h2 { font-size: 1.375rem; }
+  .streak-week { gap: 4px; }
+  .streak-week span { width: 36px; height: 36px; }
+  .daily-goals li { flex-wrap: wrap; gap: 10px 13px; padding: 14px; }
+  .daily-goals li > div { flex-basis: calc(100% - 80px); }
+  .daily-goals .daily-coins { margin-left: 71px; margin-right: auto; }
+  .chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .chests img, .prize { animation: none !important; } }

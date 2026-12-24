@@ -101,6 +101,8 @@ export default function MainMenu() {
     ['Hero Zone', [
       ['/student/boss', '⚔️ Class Boss'],
       ['/student/shop', '🛒 Hero Shop'],
+      ['/student/daily', '🎯 Daily Missions'],
+      ['/student/chests', '🎁 Mystery Chest'],
     ]],
     ['Practice', [
       ['/student/scenes', '🎬 3D Simulations'],
@@ -115,6 +117,7 @@ export default function MainMenu() {
     ['My progress', [
       ['/student/achievements', '🏅 My Badges'],
       ['/student/leaderboard', '🏆 Leaderboard'],
+      ['/student/certificate', '📜 My Certificate'],
       ['/student/activity', '🕒 My Activity'],
     ]],
     ...(manage.length > 0 ? [['Manage', manage]] : []),

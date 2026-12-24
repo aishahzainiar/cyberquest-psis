@@ -121,6 +121,8 @@ export default function HeroShop() {
                 <ul>
                   <li>⭐ 1 XP = 1 coin, for everything that you learn and play.</li>
                   <li>⚔️ A defeated <Link to="/student/boss">Class Boss</Link> gives 50 coins.</li>
+                  <li>🎯 <Link to="/student/daily">Daily Missions</Link> give up to 50 coins every day.</li>
+                  <li>🎁 A <Link to="/student/chests">Mystery Chest</Link> hides coins or a free item.</li>
                   <li>🏆 Buying does not change your XP, badges or place on the leaderboard.</li>
                 </ul>
               </section>

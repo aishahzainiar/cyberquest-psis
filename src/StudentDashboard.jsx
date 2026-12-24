@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useOutletContext } from 'react-router-dom'
 import { fetchStudentClasses, openClass } from './lib/myClass'
 import ClassTime from './ClassTime'
+import DailyCard from './DailyCard'
 import JoinClass from './JoinClass'
 import LearningPath from './LearningPath'
 import './App.css'
@@ -50,6 +51,7 @@ function StudentClasses({ profile }) {
       {error && <div className="class-message error" role="alert">{error}</div>}
       {!classes && <p className="class-empty">Loading your classes...</p>}
       {classes && !(error && classes.length === 0) && <JoinClass open={classes.length === 0} onJoined={reload} />}
+      {classes?.length > 0 && <DailyCard />}
       {classes?.length > 0 && <h2 className="admin-section-title">My Classes</h2>}
       <div className="class-cards">
         {classes?.map((item) => (

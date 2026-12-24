@@ -55,6 +55,9 @@ import ClassGame from './ClassGame'
 import Leaderboard from './Leaderboard'
 import ClassBoss from './ClassBoss'
 import HeroShop from './HeroShop'
+import DailyMissions from './DailyMissions'
+import MysteryChest from './MysteryChest'
+import Certificate from './Certificate'
 import Achievements from './Achievements'
 import MyActivity from './MyActivity'
 import AdminDashboard from './AdminDashboard'
@@ -285,6 +288,9 @@ function App() {
           <Route path="leaderboard" element={<Leaderboard />} />
           <Route path="boss" element={<ClassBoss />} />
           <Route path="shop" element={<HeroShop />} />
+          <Route path="daily" element={<DailyMissions />} />
+          <Route path="chests" element={<MysteryChest />} />
+          <Route path="certificate" element={<Certificate />} />
           <Route path="profile" element={<Profile />} />
           <Route path="inbox" element={<Inbox key={pathname} />} />
         </Route>
