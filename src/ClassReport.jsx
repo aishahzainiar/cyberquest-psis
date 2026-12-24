@@ -1,4 +1,4 @@
-import { bandsOf, GENDER, logOf, logOfAll, mean, pathOf, percentText, sum, when } from './lib/reports'
+import { bandsOf, GENDER, lastOf, logOf, logOfAll, mean, pathOf, percentText, sum, when } from './lib/reports'
 import { Bars, Columns, Pairs, Section, Stats } from './ReportCharts'
 
 const HELP = 50 // percent
@@ -14,7 +14,8 @@ function Who({ student }) {
   )
 }
 
-const Time = ({ at }) => (at ? <small className="report-time" translate="no">{when(at)}</small> : null)
+const Times = ({ start, end }) => [['Started', start], ['Finished', end]].filter(([, at]) => at)
+  .map(([word, at]) => <small className="report-time" key={word}>{word} <span translate="no">{when(at)}</span></small>)
 
 function Names({ label, students }) {
   if (students.length === 0) return null
@@ -65,7 +66,7 @@ function ActivityTable({ result }) {
           {rows.map(({ student, values, times, total, percent }) => (
             <tr key={student.id}>
               <Who student={student} />
-              {values.map((value, i) => <td key={i}>{cell(value)}<Time at={times[i]} /></td>)}
+              {values.map((value, i) => <td key={i}>{cell(value)}<Times {...times[i]} /></td>)}
               <td><strong>{activity.score ? percentText(percent) : total}</strong></td>
               {!activity.score && <td>{percentText(percent)}</td>}
             </tr>
@@ -163,7 +164,7 @@ export function StudentList({ students }) {
             {students.map((student) => (
               <tr key={student.id}>
                 <Who student={student} />
-                <td>{GENDER[student.gender] ?? '–'}</td><td>{student.age ?? '–'}</td><td translate="no">{when(student.log[0]?.at)}</td>
+                <td>{GENDER[student.gender] ?? '–'}</td><td>{student.age ?? '–'}</td><td translate="no">{when(lastOf(student))}</td>
               </tr>
             ))}
           </tbody>
@@ -179,18 +180,18 @@ export function ActivityLog({ students, student }) {
   const shown = student ? list : list.slice(0, LOG_ROWS)
   return (
     <Section icon="🕒" title="Activity log">
-      <p className="class-hint">Quiz Games and Cyber Games show the last time that the student played them. Surveys are not in this list, because their answers are private.</p>
+      <p className="class-hint">Every attempt has its own row, also when it was not finished. Surveys are not in this list, because their answers are private.</p>
       {shown.length < list.length && <p className="class-hint">{`These are the newest ${shown.length} of ${list.length} activities. The Excel file has all of them.`}</p>}
       {list.length === 0 ? <p>No activity yet.</p> : (
         <div className="class-table-wrap">
           <table className="class-table">
-            <thead><tr><th>Date and time</th>{!student && <><th>Name</th><th>Student ID</th></>}<th>Activity</th><th>Chapter</th><th>Details</th><th>Result</th></tr></thead>
+            <thead><tr><th>Started</th><th>Finished</th>{!student && <><th>Name</th><th>Student ID</th></>}<th>Activity</th><th>Chapter</th><th>Details</th><th>Attempt</th><th>Result</th></tr></thead>
             <tbody>
               {shown.map((entry, i) => (
                 <tr key={i}>
-                  <td translate="no">{when(entry.at)}</td>
+                  <td translate="no">{when(entry.start)}</td><td translate="no">{when(entry.end)}</td>
                   {!student && <Who student={entry.student} />}
-                  <td>{entry.activity.icon} {entry.activity.name}</td><td>{entry.chapter ?? '–'}</td><td>{entry.name}</td><td>{entry.result}</td>
+                  <td>{entry.activity.icon} {entry.activity.name}</td><td>{entry.chapter ?? '–'}</td><td>{entry.name}</td><td>{entry.number}</td><td>{entry.result}</td>
                 </tr>
               ))}
             </tbody>
@@ -257,7 +258,7 @@ export function StudentReport({ student, data, results }) {
                   <td><strong>{`Chapter ${number}`}</strong><small>{title}</small></td>
                   {chapters.map((result) => {
                     const i = result.columns.findIndex((column) => column.name === `Chapter ${number}`)
-                    return <td key={result.activity.id}>{i < 0 ? '–' : <>{show(result, mine(result).values[i], result.columns[i].most)}<Time at={mine(result).times[i]} /></>}</td>
+                    return <td key={result.activity.id}>{i < 0 ? '–' : <>{show(result, mine(result).values[i], result.columns[i].most)}<Times {...mine(result).times[i]} /></>}</td>
                   })}
                   <td>{student.quiz[number]?.attempts ?? '–'}</td>
                 </tr>

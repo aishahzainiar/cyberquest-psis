@@ -6,6 +6,7 @@ import { syllabusError } from './lib/journey'
 import { fetchCurrentClass } from './lib/myClass'
 import { makeSlides } from './lib/slides'
 import { ALL_SUBTOPICS, subtopicOf, subtopicPath } from './syllabus'
+import AttemptStart from './AttemptStart'
 import HeroSays from './HeroSays'
 import NoteDeck from './NoteDeck'
 import RewardNotice from './RewardNotice'
@@ -114,6 +115,7 @@ function SubtopicContent({ topicNumber, code }) {
       {quizError && <div className="student-error" role="alert">Could not load the pop quizzes: {quizError.message}</div>}
       {saveError && <div className="student-error" role="alert">{saveError}</div>}
 
+      {slides.length > 0 && reading && <AttemptStart kind="notes" item={code} />}
       {slides.length > 0 && reading && (
         <NoteDeck
           slides={slides}

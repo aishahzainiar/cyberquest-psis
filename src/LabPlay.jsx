@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { labError } from './lib/labErrors'
+import AttemptStart from './AttemptStart'
 import LabRoom from './LabRoom'
 import RewardNotice from './RewardNotice'
 import { WORKSPACES } from './labTypes'
@@ -37,21 +38,24 @@ function Lab({ labId }) {
 
   const { lab, solved } = data
   return (
-    <LabRoom
-      eyebrow={`CYBER LAB · ${lab.subtopic ?? `CHAPTER ${lab.topic_number}`} · ${lab.level.toUpperCase()}`}
-      lab={lab}
-      tasks={lab.cyber_lab_tasks}
-      solved={solved}
-      Workspace={WORKSPACES[lab.world.workspace]}
-      onCheck={(task, answer) => supabase.rpc('answer_cyber_lab', { p_lab: lab.id, p_task: task, p_answer: answer })}
-      onSolved={(row) => setData({ lab, solved: { ...solved, [row.task_number]: row } })}
-      onError={labError}
-    >
-      <h2>🏆 Lab completed!</h2>
-      <p>Great work, Cyber Hero! You can keep practising in the workspace.</p>
-      <RewardNotice studentId={profile.id} eventKey={`lab:${lab.id}:${profile.id}`} />
-      <Link className="primary-btn" to="/student/labs">More Labs</Link>
-    </LabRoom>
+    <>
+      <AttemptStart kind="labs" item={lab.id} />
+      <LabRoom
+        eyebrow={`CYBER LAB · ${lab.subtopic ?? `CHAPTER ${lab.topic_number}`} · ${lab.level.toUpperCase()}`}
+        lab={lab}
+        tasks={lab.cyber_lab_tasks}
+        solved={solved}
+        Workspace={WORKSPACES[lab.world.workspace]}
+        onCheck={(task, answer) => supabase.rpc('answer_cyber_lab', { p_lab: lab.id, p_task: task, p_answer: answer })}
+        onSolved={(row) => setData({ lab, solved: { ...solved, [row.task_number]: row } })}
+        onError={labError}
+      >
+        <h2>🏆 Lab completed!</h2>
+        <p>Great work, Cyber Hero! You can keep practising in the workspace.</p>
+        <RewardNotice studentId={profile.id} eventKey={`lab:${lab.id}:${profile.id}`} />
+        <Link className="primary-btn" to="/student/labs">More Labs</Link>
+      </LabRoom>
+    </>
   )
 }
 

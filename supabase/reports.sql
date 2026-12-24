@@ -4,7 +4,8 @@
 --     The answers of one student stay with the admin, as the students were promised.
 --     So the activity log has no surveys in it.
 --
--- Run class_sessions.sql and user_profile.sql first. Safe to run more than once: it only adds functions that read.
+-- Run class_sessions.sql and user_profile.sql first. Safe to run more than once.
+-- It keeps the time when a student starts something: see student_attempts below.
 begin;
 
 do $$
@@ -53,6 +54,207 @@ create or replace view public.report_quiz as
   order by a.class_id, a.student_id, a.topic_id, case when a.max_score > 0 then a.score * 1.0 / a.max_score else 0 end desc;
 revoke all on public.report_quiz from public, anon, authenticated;
 
+-- ------------------------------------------------------------------ when a student starts something
+
+-- One row for every attempt at notes, a case study, a lab, a game or a level of the Quiz Games, also when it is not finished.
+-- Chapter quizzes have their own table with these times: quiz_attempts.
+-- item: the subtopic, the id of the case study, lab or game, or the topic and the level. answers and score: only for games.
+do $$
+begin
+  if to_regclass('public.student_attempts') is not null then
+    return;
+  end if;
+  create table public.student_attempts (
+    id uuid primary key default gen_random_uuid(),
+    student_id uuid not null references public.profiles (id) on delete cascade,
+    class_id uuid not null references public.classes (id) on delete cascade,
+    kind text not null check (kind in ('notes', 'missions', 'labs', 'sims', 'games', 'practice')),
+    item text not null,
+    started_at timestamptz not null default now(),
+    finished_at timestamptz,
+    answers integer,
+    score integer
+  );
+  create index student_attempts_class on public.student_attempts (class_id, student_id);
+  create index student_attempts_item on public.student_attempts (student_id, kind, item, started_at desc);
+
+  -- What is known from before: every game, and the days on which Quiz Games were solved.
+  insert into public.student_attempts (id, student_id, class_id, kind, item, started_at, finished_at, score)
+  select g.id, g.student_id, s.class_id, 'games', g.game_id, g.started_at, g.finished_at, g.stars
+  from public.cyber_game_plays g
+  join lateral (select c.class_id from public.cyber_game_scores c
+    where c.student_id = g.student_id and c.game_id = g.game_id and c.class_id is not null
+    order by c.last_played_at < g.started_at, c.last_played_at limit 1) s on true;
+  insert into public.student_attempts (id, student_id, class_id, kind, item, started_at, finished_at, score)
+  select g.id, g.student_id, s.class_id, 'games', 'summit', g.started_at, g.finished_at, g.stars
+  from public.summit_games g
+  join lateral (select c.class_id from public.summit_scores c where c.student_id = g.student_id and c.class_id is not null
+    order by c.last_played_at < g.started_at, c.last_played_at limit 1) s on true;
+  insert into public.student_attempts (student_id, class_id, kind, item, started_at, finished_at, answers, score)
+  select a.student_id, a.class_id, 'practice', q.topic_id || ':' || q.level, min(a.solved_at), max(a.solved_at), sum(a.tries), count(*)
+  from public.practice_answers a join public.practice_questions q on q.id = a.question_id
+  where a.solved_at is not null and a.class_id is not null
+  group by a.student_id, a.class_id, q.topic_id, q.level, a.solved_at::date;
+end;
+$$;
+alter table public.student_attempts enable row level security;
+revoke all on public.student_attempts from public, anon, authenticated;
+
+-- The website calls this when a student opens notes, a case study or a lab.
+-- Opening the same page again within 30 minutes is still the same attempt.
+create or replace function public.start_activity(p_kind text, p_item text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_student uuid := auth.uid();
+  v_class uuid := public.my_class();
+  v_known boolean;
+begin
+  if v_class is null then
+    return; -- not a student, or no open class
+  end if;
+  v_known := case p_kind
+    when 'notes' then exists (select 1 from public.learning_notes n where n.subtopic = p_item)
+    when 'missions' then exists (select 1 from public.missions m where m.id::text = p_item)
+    when 'labs' then exists (select 1 from public.cyber_labs l where l.id = p_item)
+    when 'sims' then exists (select 1 from public.sim_labs l join public.sim_access a on a.lab_id = l.id and a.class_id = v_class where l.id = p_item)
+    else false end;
+  if not v_known then
+    return;
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended('attempt' || v_student || p_kind || p_item, 0));
+  insert into public.student_attempts (student_id, class_id, kind, item)
+  select v_student, v_class, p_kind, p_item
+  where not exists (select 1 from public.student_attempts a
+    where a.student_id = v_student and a.class_id = v_class and a.kind = p_kind and a.item = p_item and a.started_at > now() - interval '30 minutes');
+end;
+$$;
+
+-- Games keep their own start and end. This copies them, because a game that is not finished is deleted later.
+create or replace function public.note_game_attempt()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_class uuid;
+begin
+  if tg_op = 'UPDATE' then
+    update public.student_attempts set finished_at = new.finished_at, score = new.stars where id = new.id;
+    return null;
+  end if;
+  v_class := public.my_class();
+  if v_class is not null then
+    insert into public.student_attempts (id, student_id, class_id, kind, item, started_at)
+    values (new.id, new.student_id, v_class, 'games', coalesce(to_jsonb(new) ->> 'game_id', 'summit'), new.started_at);
+  end if;
+  return null;
+end;
+$$;
+drop trigger if exists note_game_attempt on public.cyber_game_plays;
+create trigger note_game_attempt after insert or update on public.cyber_game_plays
+  for each row execute function public.note_game_attempt();
+drop trigger if exists note_game_attempt on public.summit_games;
+create trigger note_game_attempt after insert or update on public.summit_games
+  for each row execute function public.note_game_attempt();
+
+-- Quiz Games: the answers of one level belong to one attempt until the student stops for 30 minutes.
+create or replace function public.note_practice_attempt()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_item text;
+  v_attempt uuid;
+  v_solved integer := (new.solved_at is not null)::integer;
+begin
+  if auth.uid() is null or new.class_id is null then
+    return null;
+  end if;
+  if tg_op = 'UPDATE' then
+    v_solved := (new.solved_at is not null and old.solved_at is null)::integer;
+  end if;
+  select q.topic_id || ':' || q.level into v_item from public.practice_questions q where q.id = new.question_id;
+  select a.id into v_attempt from public.student_attempts a
+  where a.student_id = new.student_id and a.class_id = new.class_id and a.kind = 'practice' and a.item = v_item
+    and a.finished_at > now() - interval '30 minutes'
+  order by a.finished_at desc limit 1;
+  if v_attempt is null then
+    insert into public.student_attempts (student_id, class_id, kind, item, finished_at, answers, score)
+    values (new.student_id, new.class_id, 'practice', v_item, now(), 1, v_solved);
+  else
+    update public.student_attempts set finished_at = now(), answers = answers + 1, score = score + v_solved where id = v_attempt;
+  end if;
+  return null;
+end;
+$$;
+drop trigger if exists note_practice_attempt on public.practice_answers;
+create trigger note_practice_attempt after insert or update on public.practice_answers
+  for each row execute function public.note_practice_attempt();
+
+-- Every attempt of one student in one class. again: it was already finished before this attempt.
+create or replace function public.report_attempts(p_student uuid, p_class uuid)
+returns table (kind text, topic integer, item text, title text, started timestamptz, finished timestamptz, score numeric, max numeric, again boolean)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with attempt as (
+    select a.* from public.student_attempts a where a.student_id = p_student and a.class_id = p_class
+  ), step as (
+    -- Notes, case studies and labs are finished once. first: the first answer, for work from before student_attempts.
+    select 'notes' as kind, s.subtopic as item, null::timestamptz as first, s.finished_at as finished
+      from public.subtopic_progress s where s.student_id = p_student and s.class_id = p_class
+    union all
+    select 'missions', s.mission_id::text, min(a.answered_at),
+      case when count(*) >= (select count(*) from public.mission_steps x where x.mission_id = s.mission_id) then max(a.answered_at) end
+      from public.mission_answers a join public.mission_steps s on s.id = a.step_id
+      where a.student_id = p_student and a.class_id = p_class group by s.mission_id
+    union all
+    select 'labs', x.lab_id, min(x.first), max(x.finished) from (
+      select a.lab_id, a.answered_at as first, null::timestamptz as finished from public.cyber_lab_answers a where a.student_id = p_student and a.class_id = p_class
+      union all select c.lab_id, null, c.completed_at from public.cyber_lab_completions c where c.student_id = p_student and c.class_id = p_class) x group by x.lab_id
+    union all
+    select 'sims', x.lab_id, min(x.first), max(x.finished) from (
+      select a.lab_id, a.answered_at as first, null::timestamptz as finished from public.sim_answers a where a.student_id = p_student and a.class_id = p_class
+      union all select c.lab_id, null, c.completed_at from public.sim_completions c where c.student_id = p_student and c.class_id = p_class) x group by x.lab_id
+  ), work as (
+    select a.kind, a.item, a.started_at as started,
+      case when a.kind in ('games', 'practice') then a.finished_at
+        when s.finished >= a.started_at and not exists (select 1 from attempt b
+          where b.kind = a.kind and b.item = a.item and b.started_at > a.started_at and b.started_at <= s.finished) then s.finished end as finished,
+      a.score, a.answers, coalesce(s.finished < a.started_at, false) as again
+    from attempt a left join step s on s.kind = a.kind and s.item = a.item
+    union all
+    select s.kind, s.item, s.first,
+      case when not exists (select 1 from attempt b where b.kind = s.kind and b.item = s.item and b.started_at <= s.finished) then s.finished end,
+      null, null, false
+    from step s where not exists (select 1 from attempt b where b.kind = s.kind and b.item = s.item and b.started_at <= coalesce(s.first, s.finished))
+  )
+  select w.kind, coalesce(t.topic_number, m.topic_number, l.topic_number, p.topic_number)::integer,
+    case w.kind when 'sims' then i.tool when 'practice' then split_part(w.item, ':', 2) else w.item end,
+    coalesce(m.title, l.title, i.title), w.started, w.finished, w.score::numeric, w.answers::numeric, w.again
+  from work w
+  left join lateral (select t.topic_number from public.learning_notes n join public.topics t on t.id = n.topic_id
+    where w.kind = 'notes' and n.subtopic = w.item limit 1) t on true
+  left join lateral (select t.topic_number, m.title from public.missions m join public.topics t on t.id = m.topic_id
+    where w.kind = 'missions' and m.id::text = w.item) m on true
+  left join public.cyber_labs l on w.kind = 'labs' and l.id = w.item
+  left join public.sim_labs i on w.kind = 'sims' and i.id = w.item
+  left join public.topics p on w.kind = 'practice' and p.id::text = split_part(w.item, ':', 1)
+  union all
+  select 'quiz', t.topic_number, null, null, a.started_at, a.submitted_at, a.score, a.max_score, false
+  from public.quiz_attempts a join public.topics t on t.id = a.topic_id
+  where a.student_id = p_student and a.class_id = p_class and coalesce(a.started_at, a.submitted_at) is not null;
+$$;
+
 -- Everything that the students of one class have done in this class.
 create or replace function public.class_report(p_class uuid)
 returns jsonb
@@ -78,30 +280,9 @@ begin
     'students', (select coalesce(jsonb_agg(jsonb_build_object(
       'id', p.id, 'name', p.full_name, 'number', p.user_id_number, 'gender', p.gender, 'age', p.age,
       'email', (select u.email from auth.users u where u.id = p.id),
-      -- What the student did and when. The website finds the chapter of a lab or a game.
-      'log', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(l)) order by l.at desc), '[]') from (
-        select 'notes' as kind, t.topic_number as topic, s.subtopic as item, null::text as title, null::numeric as score, null::numeric as max, s.finished_at as at
-          from public.subtopic_progress s join public.topics t on t.id = s.topic_id where s.student_id = p.id and s.class_id = p_class
-        union all select 'missions', t.topic_number, null, m.title, null, null, max(a.answered_at)
-          from public.mission_answers a join public.mission_steps s on s.id = a.step_id join public.missions m on m.id = s.mission_id
-          join public.topics t on t.id = m.topic_id
-          join public.learning_progress d on d.topic_id = t.id and d.student_id = p.id and d.class_id = p_class and d.mission_completed
-          where a.student_id = p.id and a.class_id = p_class group by t.topic_number, m.id, m.title
-        union all select 'quiz', t.topic_number, null, null, a.score, a.max_score, a.submitted_at
-          from public.quiz_attempts a join public.topics t on t.id = a.topic_id
-          where a.student_id = p.id and a.class_id = p_class and a.status = 'graded'
-        union all select 'practice', t.topic_number, q.level, null, count(*), null, max(a.solved_at)
-          from public.practice_answers a join public.practice_questions q on q.id = a.question_id join public.topics t on t.id = q.topic_id
-          where a.student_id = p.id and a.class_id = p_class and a.solved_at is not null group by t.topic_number, q.level
-        union all select 'labs', b.topic_number, b.id, b.title, null, null, c.completed_at
-          from public.cyber_lab_completions c join public.cyber_labs b on b.id = c.lab_id where c.student_id = p.id and c.class_id = p_class
-        union all select 'sims', null, b.tool, b.title, null, null, c.completed_at
-          from public.sim_completions c join public.sim_labs b on b.id = c.lab_id where c.student_id = p.id and c.class_id = p_class
-        union all select 'games', null, c.game_id, null, c.best_stars, null, c.last_played_at
-          from public.cyber_game_scores c where c.student_id = p.id and c.class_id = p_class
-        union all select 'games', null, 'summit', null, c.best_stars, null, c.last_played_at
-          from public.summit_scores c where c.student_id = p.id and c.class_id = p_class
-      ) l where l.at is not null),
+      -- Every attempt, newest first. The website finds the chapter of a game.
+      'attempts', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(a)) order by coalesce(a.started, a.finished) desc), '[]')
+        from public.report_attempts(p.id, p_class) a),
       'xp', (select coalesce(sum(x.xp_earned), 0) from public.xp_transactions x where x.student_id = p.id),
       'badges', (select coalesce(jsonb_agg(b.badge_name order by b.badge_order), '[]')
         from public.student_achievements s join public.achievements b on b.id = s.achievement_id where s.student_id = p.id),
@@ -258,13 +439,14 @@ begin
 end;
 $$;
 
-revoke all on function public.check_report_class(uuid), public.class_report(uuid), public.report_classes(), public.survey_report(uuid)
+revoke all on function public.start_activity(text, text), public.note_game_attempt(), public.note_practice_attempt(), public.report_attempts(uuid, uuid),
+  public.check_report_class(uuid), public.class_report(uuid), public.report_classes(), public.survey_report(uuid)
   from public, anon, authenticated;
-grant execute on function public.class_report(uuid), public.report_classes(), public.survey_report(uuid) to authenticated;
+grant execute on function public.start_activity(text, text), public.class_report(uuid), public.report_classes(), public.survey_report(uuid) to authenticated;
 
 commit;
 
 -- Lets the website see the new functions straight away.
 notify pgrst, 'reload schema';
 
-select 'Reports are ready, with emails, dates and times' as result, (select count(*) from public.classes) as classes;
+select 'Reports are ready, with the time of every attempt' as result, (select count(*) from public.student_attempts) as attempts, (select count(*) from public.classes) as classes;

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { playSound } from './lib/sound'
+import AttemptStart from './AttemptStart'
 import HeroSays from './HeroSays'
 import HomeLink from './HomeLink'
 import MissionStep from './MissionStep'
@@ -67,6 +68,7 @@ function Mission({ missionId }) {
 
   return (
     <StepGate topicNumber={mission.topics.topic_number} kind="mission" id={mission.id}>
+      <AttemptStart kind="missions" item={mission.id} />
       <header className="admin-header">
         <div>
           <span className="admin-eyebrow">CHAPTER {mission.topics.topic_number} · CASE STUDY</span>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import AttemptStart from './AttemptStart'
 import LabRoom from './LabRoom'
 import RewardNotice from './RewardNotice'
 import { modeOf, simError, toolOf } from './simTools'
@@ -38,21 +39,24 @@ function Lab({ labId }) {
 
   const { lab, solved } = data
   return (
-    <LabRoom
-      eyebrow={`${toolOf(lab.tool).name.toUpperCase()} SIMULATOR · ${modeOf(lab.mode).name.toUpperCase()} · LAB ${lab.lab_number}`}
-      lab={lab}
-      tasks={lab.sim_tasks}
-      solved={solved}
-      Workspace={SIMULATORS[lab.tool]}
-      onCheck={(task, answer) => supabase.rpc('answer_sim_task', { p_lab: lab.id, p_task: task, p_answer: answer })}
-      onSolved={(row) => setData({ lab, solved: { ...solved, [row.task_number]: row } })}
-      onError={simError}
-    >
-      <h2>🏆 Lab completed!</h2>
-      <p>Great work, Cyber Hero! You can keep practising in the simulator.</p>
-      <RewardNotice studentId={profile.id} eventKey={`sim:${lab.id}:${profile.id}`} />
-      <Link className="primary-btn" to="/student/simulators">More Simulator Labs</Link>
-    </LabRoom>
+    <>
+      <AttemptStart kind="sims" item={lab.id} />
+      <LabRoom
+        eyebrow={`${toolOf(lab.tool).name.toUpperCase()} SIMULATOR · ${modeOf(lab.mode).name.toUpperCase()} · LAB ${lab.lab_number}`}
+        lab={lab}
+        tasks={lab.sim_tasks}
+        solved={solved}
+        Workspace={SIMULATORS[lab.tool]}
+        onCheck={(task, answer) => supabase.rpc('answer_sim_task', { p_lab: lab.id, p_task: task, p_answer: answer })}
+        onSolved={(row) => setData({ lab, solved: { ...solved, [row.task_number]: row } })}
+        onError={simError}
+      >
+        <h2>🏆 Lab completed!</h2>
+        <p>Great work, Cyber Hero! You can keep practising in the simulator.</p>
+        <RewardNotice studentId={profile.id} eventKey={`sim:${lab.id}:${profile.id}`} />
+        <Link className="primary-btn" to="/student/simulators">More Simulator Labs</Link>
+      </LabRoom>
+    </>
   )
 }
 

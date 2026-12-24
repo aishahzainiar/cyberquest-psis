@@ -43,12 +43,12 @@ function OneClass({ item, report, studentId, choose }) {
   }, [item.id])
 
   const data = loaded?.work.data
-  const results = useMemo(() => (data?.students.every(({ log }) => log) ? measureAll(data) : null), [data])
+  const results = useMemo(() => (data?.students.every(({ attempts }) => attempts) ? measureAll(data) : null), [data])
   const chosen = CLASS_REPORTS.some(([id]) => id === report) ? report : 'all'
   const bar = <Choices list={CLASS_REPORTS} chosen={chosen} onChoose={(id) => choose({ report: id })} />
   if (!loaded) return <>{bar}<p className="class-empty">Loading the report...</p></>
   if (loaded.work.error) return <>{bar}{failed(loaded.work.error)}</>
-  if (data.students.some(({ log }) => !log)) return <>{bar}{failed('The reports have a new version. Run the new supabase/user_profile.sql and then the new supabase/reports.sql in Supabase.')}</>
+  if (data.students.some(({ attempts }) => !attempts)) return <>{bar}{failed('The reports have a new version. Run the new supabase/reports.sql in Supabase.')}</>
   if (data.students.length === 0) return <>{bar}<p className="class-empty">No students are enrolled in this class yet.</p></>
 
   const { surveys } = loaded
