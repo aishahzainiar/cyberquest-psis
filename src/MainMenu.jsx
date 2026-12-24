@@ -105,6 +105,7 @@ export default function MainMenu() {
       [`${home}/simulators`, '🖥️ Tool Simulator'],
       ['/student/games', '🎮 Cyber Games'],
       ['/student/join', '🎯 Join Class Game'],
+      ['/student/boss', '⚔️ Class Boss'],
       // Staff have the boards in their own part of the menu.
       ...(manage.length > 0 ? [] : [['/student/boards', '📌 Class Boards']]),
     ]],

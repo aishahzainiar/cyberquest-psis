@@ -53,6 +53,7 @@ import Inbox from './Inbox'
 import JoinGame from './JoinGame'
 import ClassGame from './ClassGame'
 import Leaderboard from './Leaderboard'
+import ClassBoss from './ClassBoss'
 import Achievements from './Achievements'
 import MyActivity from './MyActivity'
 import AdminDashboard from './AdminDashboard'
@@ -281,6 +282,7 @@ function App() {
           <Route path="achievements" element={<Achievements />} />
           <Route path="activity" element={<MyActivity />} />
           <Route path="leaderboard" element={<Leaderboard />} />
+          <Route path="boss" element={<ClassBoss />} />
           <Route path="profile" element={<Profile />} />
           <Route path="inbox" element={<Inbox key={pathname} />} />
         </Route>

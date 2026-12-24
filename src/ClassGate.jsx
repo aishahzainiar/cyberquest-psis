@@ -5,7 +5,7 @@ import './ManageClasses.css'
 import './MyClasses.css'
 
 // The pages where the work of a student is saved in a class.
-const SAVED = /^\/student\/(class|topics|quiz|survey|missions|quiz-games|labs|simulators|games|tests)(\/|$)/
+const SAVED = /^\/student\/(class|topics|quiz|survey|missions|quiz-games|labs|simulators|games|tests|boss)(\/|$)/
 
 // A student with more than one open class, such as a repeater, chooses the class before the work starts,
 // and sees its name on every page. With one open class there is nothing to choose.

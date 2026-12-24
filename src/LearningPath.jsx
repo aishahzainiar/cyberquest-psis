@@ -7,6 +7,7 @@ import XpProgress from './XpProgress'
 import TopicArt from './TopicArt'
 import HomeworkList from './HomeworkList'
 import ClassTime from './ClassTime'
+import BossCard from './BossCard'
 import NoClass from './NoClass'
 import { TopicSteps } from './TopicSteps'
 import './App.css'
@@ -78,6 +79,7 @@ export default function LearningPath() {
             <div className="progress-track"><span style={{ width: `${percent}%` }}></span></div>
           </section>
 
+          {isStudent && <BossCard />}
           <HomeworkList />
 
           {isStudent && <h2 className="admin-section-title">Learning Path</h2>}

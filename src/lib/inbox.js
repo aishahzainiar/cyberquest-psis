@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { supabase } from './supabase'
 import { playSound } from './sound'
+import { bossOf } from '../bosses'
 
 // The inbox is in supabase/notifications.sql. Sent to the window when notifications were read or deleted.
 const INBOX_CHANGED = 'cyberquest:inbox'
@@ -73,6 +74,8 @@ export function describe({ kind, data, message }, role) {
       return { icon: '🎮', tag: 'Homework', name: data.title, due: data.due, text: 'Your lecturer gave your class a homework game. Finish it before the due time.', link: '/student/class', action: 'Open my homework' }
     case 'badge':
       return { icon: '🏅', title: `New badge: ${data.badge}`, text: 'Great work, Cyber Hero!', link: '/student/achievements', action: 'See my badges' }
+    case 'boss':
+      return { icon: '⚔️', title: `Your class defeated ${bossOf(data.week).name}!`, text: 'Great teamwork! Every student of the class got 20 XP.', link: '/student/boss', action: 'See the victory' }
     default:
       return { icon: message.due ? '📝' : '✉️', tag: message.due ? 'Task' : 'Message', name: message.title, due: message.due, words: message.text, from: message.from, link: message.link, action: 'Open the page' }
   }
