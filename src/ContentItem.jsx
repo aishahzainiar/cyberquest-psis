@@ -87,7 +87,7 @@ export default function ContentItem({ kind, row, rows, index = 0, parent, alone,
               {row.is_active ? 'Hide' : 'Show'}
             </button>
           )}
-          {info.copy && !alone && <button className="class-btn" aria-label={`Copy ${title}`} disabled={busy} onClick={() => run('content_copy', { p_id: row._id }, () => onChanged(kind === 'class_game' ? 'The copy is in your Game Maker.' : 'The copy is hidden until you show it.'))}>Copy</button>}
+          {info.copy && !alone && <button className="class-btn" aria-label={`Copy ${title}`} disabled={busy} onClick={() => run('content_copy', { p_id: row._id }, () => onChanged(kind === 'class_game' ? 'The copy is in your My Quizzes.' : 'The copy is hidden until you show it.'))}>Copy</button>}
           {onMove && (
             <>
               <button className="class-btn" aria-label={`Move ${title} up`} disabled={busy || index === 0} onClick={() => onMove(-1)}>↑</button>

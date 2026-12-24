@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { setClassLinks } from './lib/classLinks'
 import ClassCheckboxes from './ClassCheckboxes'
+import LecturerCode from './LecturerCode'
 import './ManageClasses.css'
 import { ask } from './lang'
 
@@ -172,6 +173,8 @@ export default function ManageLecturers() {
 
       {error && <div className="class-message error" role="alert">{error}</div>}
       {notice && <div className="class-message success" role="status">{notice}</div>}
+
+      {!form && <LecturerCode />}
 
       {form && (
         <form className="class-form" onSubmit={handleSave}>

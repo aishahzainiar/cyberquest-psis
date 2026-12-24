@@ -202,7 +202,7 @@ create trigger notify_enrolled after insert on public.student_enrolments
   referencing new table as added for each statement execute function public.notify_enrolled();
 drop trigger if exists notify_class_given on public.lecturer_classes;
 create trigger notify_class_given after insert on public.lecturer_classes
-  for each row execute function public.notify_class_given();
+  for each row when (new.lecturer_id is distinct from auth.uid()) execute function public.notify_class_given();
 drop trigger if exists notify_homework on public.game_rooms;
 create trigger notify_homework after insert on public.game_rooms
   for each row when (new.class_id is not null) execute function public.notify_homework();

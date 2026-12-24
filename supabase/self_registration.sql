@@ -1,4 +1,5 @@
 -- Self-registration and Manage Lecturers. Safe to run more than once.
+-- lecturer_space.sql replaces create_profile_for_new_user: run that file again after this one.
 begin;
 
 alter table public.profiles enable row level security;

@@ -37,17 +37,17 @@ function Host({ roomId }) {
   }
 
   if (!state) return <p className="class-empty">{offline ? 'No connection. Trying again...' : 'Loading the room...'}</p>
-  if (state.status === 'closed') return <p className="class-empty">This room is closed. <Link className="board-link" to={home}>Back to Game Maker</Link></p>
+  if (state.status === 'closed') return <p className="class-empty">This room is closed. <Link className="board-link" to={home}>Back to My Quizzes</Link></p>
 
   const theme = themeOf(state.theme)
   const { players } = state
   return (
     <>
-      <Link className="maker-back" to={home}>← Back to Game Maker</Link>
+      <Link className="maker-back" to={home}>← Back to My Quizzes</Link>
       <div className={`game room room-${state.theme} ${maximized ? 'maximized' : ''}`}>
         <div className="game-top">
           <strong>{state.title}</strong>
-          <span>{state.status === 'playing' && (state.homework ? `Due ${dueText(state.due)}` : <>Code {state.code} <RoomClock deadline={deadline} loud /></>)}</span>
+          <span>{state.status === 'playing' && (state.homework ? `Due ${dueText(state.due)}` : <>Game PIN {state.code} <RoomClock deadline={deadline} loud /></>)}</span>
           <button type="button" className="note-maximize" onClick={() => setMaximized(!maximized)}>{maximized ? 'Minimize' : 'Maximize'}</button>
         </div>
         {error && <div className="class-message error" role="alert">{error}</div>}
@@ -58,7 +58,7 @@ function Host({ roomId }) {
             <img className="room-picture" src={pictureUrl(theme.picture)} alt="" />
             <h1>{theme.title}</h1>
             <p>{theme.about}</p>
-            <p className="room-how">Log in to CYBERQUEST, open <strong>🎯 Join Class Game</strong> and type this code:</p>
+            <p className="room-how">Log in to CYBERQUEST, open <strong>🎯 Join Class Game</strong> and type this game PIN:</p>
             <p className="room-code">{state.code.slice(0, 3)} {state.code.slice(3)}</p>
             <h2 role="status">{players.length === 0 ? 'Waiting for students...' : `${players.length} student${players.length === 1 ? '' : 's'} joined`}</h2>
             <ul className="room-players">

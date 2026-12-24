@@ -53,6 +53,11 @@ import ClassGame from './ClassGame'
 import Leaderboard from './Leaderboard'
 import Achievements from './Achievements'
 import AdminDashboard from './AdminDashboard'
+import MyClasses from './MyClasses'
+import ClassRoom from './ClassRoom'
+import MyBoards from './MyBoards'
+import BoardEditor from './BoardEditor'
+import BoardPage from './BoardPage'
 import ManageClasses from './ManageClasses'
 import ManageLecturers from './ManageLecturers'
 import ManageStudents from './ManageStudents'
@@ -244,11 +249,15 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/admin" element={<RequireRole role="admin"><PortalLayout /></RequireRole>}>
           <Route index element={<AdminDashboard />} />
+          <Route path="boards" element={<MyBoards />} />
+          <Route path="boards/new" element={<BoardEditor />} />
+          <Route path="boards/:boardId/edit" element={<BoardEditor />} />
+          <Route path="boards/:boardId" element={<BoardPage key={pathname} />} />
           <Route path="lecturers" element={<ManageLecturers />} />
           <Route path="classes" element={<ManageClasses />} />
           <Route path="students" element={<ManageStudents />} />
           <Route path="analytics" element={<Analytics />} />
-        <Route path="surveys" element={<ManageSurveys />} />
+          <Route path="surveys" element={<ManageSurveys />} />
           <Route path="content" element={<ContentHub />} />
           <Route path="content/:kind" element={<ContentPage />} />
           <Route path="content/:kind/:id" element={<ContentPage />} />
@@ -263,6 +272,12 @@ function App() {
         </Route>
         <Route path="/lecturer" element={<RequireRole role="lecturer"><PortalLayout /></RequireRole>}>
           <Route index element={<LecturerDashboard />} />
+          <Route path="classes" element={<MyClasses />} />
+          <Route path="classes/:classId" element={<ClassRoom key={pathname} />} />
+          <Route path="boards" element={<MyBoards />} />
+          <Route path="boards/new" element={<BoardEditor />} />
+          <Route path="boards/:boardId/edit" element={<BoardEditor />} />
+          <Route path="boards/:boardId" element={<BoardPage key={pathname} />} />
           <Route path="simulators" element={<SimManager />} />
           <Route path="simulators/:labId" element={<SimPreview />} />
           <Route path="game-maker" element={<GameMaker />} />
@@ -294,6 +309,8 @@ function App() {
           <Route path="games" element={<GameHub />} />
           <Route path="games/signal-summit" element={<SignalSummit />} />
           <Route path="games/:gamePath" element={<CyberGame />} />
+          <Route path="boards" element={<MyBoards />} />
+          <Route path="boards/:boardId" element={<BoardPage key={pathname} />} />
           <Route path="join" element={<JoinGame />} />
           <Route path="join/:roomId" element={<ClassGame />} />
           <Route path="achievements" element={<Achievements />} />

@@ -66,7 +66,7 @@ export default function ContentPage() {
           {game && <p>Every play uses {game.levels} random levels, from easy to hard. More levels make every play different.</p>}
           {kind === 'summit' && <p>Every play uses 8 random messages. More messages make every play different.</p>}
           {kind === 'sim' && <p>Hidden labs cannot be opened by lecturers. Lecturers open the visible ones for their classes.</p>}
-          {kind === 'class_game' && <p>Games that lecturers made in the Game Maker. Copy one to use it in your own Game Maker.</p>}
+          {kind === 'class_game' && <p>Quizzes that lecturers made in My Quizzes. Copy one to use it in your own My Quizzes.</p>}
         </div>
       </header>
       <ContentList key={`${kind}-${id}`} kind={kind} parent={id} find={params.get('find') ?? ''} />

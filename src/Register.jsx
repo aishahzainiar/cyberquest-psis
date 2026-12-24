@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import { lecturerSpace } from './lib/rpc'
 import LanguageSwitch from './LanguageSwitch'
 import './Login.css'
+import './MyClasses.css'
 
-const EMPTY_FORM = { fullName: '', idNumber: '', email: '', password: '', confirm: '' }
+const EMPTY_FORM = { role: 'student', code: '', fullName: '', idNumber: '', email: '', password: '', confirm: '' }
 
 function describeError(error) {
   // Supabase hides the cause when the profile trigger fails; a repeated ID is the usual one.
@@ -39,12 +41,18 @@ export default function Register() {
       return
     }
 
+    const lecturer = form.role === 'lecturer'
     setLoading(true)
     try {
+      if (lecturer) {
+        const { data: right, error: codeError } = await lecturerSpace('check_lecturer_code', { p_code: form.code })
+        if (codeError) throw new Error(codeError)
+        if (!right) throw new Error('The lecturer code is not right. Ask your administrator for it.')
+      }
       const { data, error: signUpError } = await supabase.auth.signUp({
         email: form.email.trim(),
         password: form.password,
-        options: { data: { full_name: fullName, user_id_number: idNumber } },
+        options: { data: { full_name: fullName, user_id_number: idNumber, ...(lecturer && { role: 'lecturer', lecturer_code: form.code }) } },
       })
       if (signUpError) throw new Error(describeError(signUpError))
       setResult(data.session ? 'ready' : 'confirm')
@@ -74,7 +82,7 @@ export default function Register() {
                 : 'Open the confirmation link we sent you, then log in. Already registered? Just log in.'}
             </p>
             {result === 'ready'
-              ? <Link to="/student" className="login-home">Go to My Dashboard</Link>
+              ? <Link to={`/${form.role}`} className="login-home">Go to My Dashboard</Link>
               : <Link to="/login" className="login-home">Go to Log In</Link>}
           </div>
         ) : (
@@ -83,10 +91,24 @@ export default function Register() {
             <p className="login-description">Create your account to begin.</p>
 
             <form onSubmit={handleRegister}>
+              <fieldset className="role-choice">
+                <legend>I am a...</legend>
+                <label><input type="radio" name="role" value="student" checked={form.role === 'student'} onChange={setField} /><span><b aria-hidden="true">🎓</b>Student</span></label>
+                <label><input type="radio" name="role" value="lecturer" checked={form.role === 'lecturer'} onChange={setField} /><span><b aria-hidden="true">👩‍🏫</b>Lecturer</span></label>
+              </fieldset>
+
+              {form.role === 'lecturer' && (
+                <>
+                  <label htmlFor="register-code">Lecturer Code</label>
+                  <input id="register-code" name="code" autoComplete="off" value={form.code} onChange={setField} required />
+                  <p className="login-hint">Ask your administrator for this code.</p>
+                </>
+              )}
+
               <label htmlFor="register-name">Full Name</label>
               <input id="register-name" name="fullName" autoComplete="name" value={form.fullName} onChange={setField} required />
 
-              <label htmlFor="register-id">Student / Staff ID</label>
+              <label htmlFor="register-id">{form.role === 'lecturer' ? 'Staff ID' : 'Student ID'}</label>
               <input id="register-id" name="idNumber" value={form.idNumber} onChange={setField} required />
 
               <label htmlFor="register-email">Email Address</label>
@@ -105,9 +127,6 @@ export default function Register() {
               </button>
             </form>
 
-            <div className="login-footer">
-              Lecturers: register here, then ask your administrator for lecturer access.
-            </div>
             <Link to="/login" className="login-home">Already have an account? Log In</Link>
           </>
         )}

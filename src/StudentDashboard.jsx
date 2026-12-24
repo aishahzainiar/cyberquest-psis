@@ -6,6 +6,7 @@ import { fetchRewards } from './lib/rewards'
 import XpProgress from './XpProgress'
 import TopicArt from './TopicArt'
 import HomeworkList from './HomeworkList'
+import JoinClass from './JoinClass'
 import { TopicSteps } from './TopicSteps'
 import './App.css'
 import './Student.css'
@@ -39,6 +40,8 @@ export default function StudentDashboard() {
     return () => { mounted = false }
   }, [profile])
 
+  const reload = async () => setData(await fetchDashboard(profile))
+
   const isStudent = profile.role === 'student'
   const topics = data?.topics ?? []
   const steps = topics.flatMap((topic) => topic.steps).filter((step) => !step.optional)
@@ -53,7 +56,7 @@ export default function StudentDashboard() {
           <h1>{isStudent ? `Hi, ${profile.username || profile.full_name}! 👋` : 'Learning Path 📚'}</h1>
           <p>
             {profile.user_id_number}
-            {data?.topics && isStudent && ` · ${data.classNames || 'Not enrolled in a class yet. Ask your lecturer or administrator.'}`}
+            {data?.topics && isStudent && ` · ${data.classNames || 'You are not in a class yet.'}`}
           </p>
         </div>
       </header>
@@ -65,6 +68,7 @@ export default function StudentDashboard() {
 
       {data?.topics && (
         <>
+          {isStudent && <JoinClass open={!data.classNames} onJoined={reload} />}
           {rewards?.error && (
             <div className="student-error" role="alert">Could not load your XP: {rewards.error.message}</div>
           )}

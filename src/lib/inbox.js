@@ -60,7 +60,7 @@ export function describe({ kind, data, message }, role) {
     case 'welcome':
       return { icon: '👋', title: 'Welcome to CYBERQUEST!', text: 'Your account is ready. Start with chapter 1, and choose your hero icon in My Profile.', link: '/student', action: 'Start learning' }
     case 'new_users':
-      return { icon: '🧑‍🎓', title: people.length === 1 ? '1 new user registered' : `${people.length} new users registered`, text: 'Choose a class for them in Manage Students.', people, link: '/admin/students', action: 'Open Manage Students' }
+      return { icon: '🧑‍🎓', title: people.length === 1 ? '1 new user registered' : `${people.length} new users registered`, text: 'Students join a class with the class code of their lecturer.', people, link: '/admin/students', action: 'Open Manage Students' }
     case 'role':
       return { icon: '🪪', title: { admin: 'You are now an admin', lecturer: 'You are now a lecturer', student: 'You are now a student' }[data.role], text: 'Your menu has changed. Log out and log in again if you cannot see it yet.', link: `/${role}`, action: 'Open my dashboard' }
     case 'class_joined':

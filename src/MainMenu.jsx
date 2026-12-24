@@ -14,8 +14,10 @@ import './Syllabus.css'
 const MANAGE = {
   student: [],
   lecturer: [
+    ['/lecturer/classes', '🏫 My Classes'],
+    ['/lecturer/game-maker', '🕹️ My Quizzes'],
+    ['/lecturer/boards', '📌 My Boards'],
     ['/student', '📚 Learning Path'],
-    ['/lecturer/game-maker', '🕹️ Game Maker'],
   ],
   admin: [
     ['/student', '📚 Learning Path'],
@@ -25,7 +27,8 @@ const MANAGE = {
     ['/admin/content', '🗂️ Content Manager'],
     ['/admin/analytics', '📊 Analytics'],
     ['/admin/surveys', '📋 Research Surveys'],
-    ['/admin/game-maker', '🕹️ Game Maker'],
+    ['/admin/game-maker', '🕹️ My Quizzes'],
+    ['/admin/boards', '📌 My Boards'],
   ],
 }
 
@@ -97,6 +100,8 @@ export default function MainMenu() {
       [`${home}/simulators`, '🖥️ Tool Simulator'],
       ['/student/games', '🎮 Cyber Games'],
       ['/student/join', '🎯 Join Class Game'],
+      // Staff have the boards in their own part of the menu.
+      ...(manage.length > 0 ? [] : [['/student/boards', '📌 Class Boards']]),
     ]],
     ['My progress', [
       ['/student/achievements', '🏅 My Badges'],

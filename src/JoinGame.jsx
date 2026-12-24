@@ -35,7 +35,7 @@ export default function JoinGame() {
       </header>
       <form className="game room room-join" onSubmit={join}>
         <img className="room-picture" src={pictureUrl('🎮')} alt="" />
-        <label htmlFor="room-code">Type the 6-digit code on your lecturer&apos;s screen</label>
+        <label htmlFor="room-code">Type the 6-digit game PIN on your lecturer&apos;s screen</label>
         <input id="room-code" inputMode="numeric" autoComplete="off" placeholder="000 000" autoFocus value={code} onChange={(e) => { setCode(e.target.value.replace(/\D/g, '').slice(0, 6)); setError('') }} />
         {error && <div className="game-feedback wrong" role="alert"><p>{error}</p></div>}
         <button className="primary-btn" disabled={joining || code.length !== 6}>{joining ? 'Joining...' : 'Join the Game 🚀'}</button>

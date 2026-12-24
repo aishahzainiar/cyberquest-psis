@@ -124,7 +124,7 @@ function Editor({ gameId }) {
       <header className="admin-header">
         <div>
           <Link className="maker-back" to={home}>← Back</Link>
-          <h1>{gameId ? 'Edit Game' : 'Create a Game'}</h1>
+          <h1>{gameId ? 'Edit Quiz' : 'Create a Quiz'}</h1>
         </div>
       </header>
 

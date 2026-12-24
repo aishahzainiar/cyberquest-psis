@@ -75,10 +75,10 @@ export default function GameMaker() {
       <header className="admin-header">
         <div>
           <span className="admin-eyebrow">{profile.role.toUpperCase()} PORTAL</span>
-          <h1>Game Maker 🎮</h1>
-          <p>Write your questions, choose a theme, then play live or give it as homework.</p>
+          <h1>My Quizzes 🕹️</h1>
+          <p>Write your questions and choose a theme. Students join a live quiz with the game PIN.</p>
         </div>
-        <Link className="primary-btn" to={`${home}/new`}>+ Create a Game</Link>
+        <Link className="primary-btn" to={`${home}/new`}>+ Create a Quiz</Link>
       </header>
 
       {notice && <div className="class-message success" role="status">{notice}</div>}
@@ -86,15 +86,15 @@ export default function GameMaker() {
       {homework && (
         <HomeworkForm key={homework.id} profile={profile} game={homework} onDone={homeworkGiven} onCancel={() => setHomework(null)} />
       )}
-      {!data && <p className="class-empty">Loading your games...</p>}
+      {!data && <p className="class-empty">Loading your quizzes...</p>}
       {data?.error && (
         <div className="class-message error" role="alert">
           {['42P01', 'PGRST205'].includes(data.error.code)
-            ? 'The Game Maker is not in the database yet. Run supabase/class_games.sql first.'
+            ? 'My Quizzes is not in the database yet. Run supabase/class_games.sql first.'
             : `Could not load your games: ${data.error.message}`}
         </div>
       )}
-      {data?.games?.length === 0 && <p className="class-empty">No games yet. Create your first one!</p>}
+      {data?.games?.length === 0 && <p className="class-empty">No quizzes yet. Create your first one!</p>}
 
       <div className="topic-grid">
         {data?.games?.map((game) => {

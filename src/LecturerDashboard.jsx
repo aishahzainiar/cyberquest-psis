@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { bestByTopic, percentOf } from './lib/quizAttempts'
 import { ALL_GAMES } from './games'
@@ -298,7 +298,8 @@ function LabProgress({ students, labs }) {
 export default function LecturerDashboard() {
   const { profile } = useOutletContext()
   const [data, setData] = useState(null)
-  const [classId, setClassId] = useState('')
+  const [params] = useSearchParams()
+  const [classId, setClassId] = useState(params.get('class') ?? '')
   const [view, setView] = useState('notes')
 
   useEffect(() => {
@@ -327,7 +328,7 @@ export default function LecturerDashboard() {
         <div className="class-message error" role="alert">Could not load your classes: {data.error.message}</div>
       )}
       {data?.classes && !current && (
-        <p className="class-empty">No classes assigned yet. Ask your administrator to assign your classes.</p>
+        <p className="class-empty">No classes yet. <Link className="board-link" to="/lecturer/classes">Create your first class</Link></p>
       )}
 
       {current && (
