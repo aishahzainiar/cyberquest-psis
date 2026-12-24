@@ -108,6 +108,7 @@ export default function MainMenu() {
     ['My progress', [
       ['/student/achievements', '🏅 My Badges'],
       ['/student/leaderboard', '🏆 Leaderboard'],
+      ['/student/activity', '🕒 My Activity'],
     ]],
     ...(manage.length > 0 ? [['Manage', manage]] : []),
   ]

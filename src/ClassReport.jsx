@@ -174,6 +174,27 @@ export function StudentList({ students }) {
   )
 }
 
+// One row for every attempt. names: with the student. classes: with the class.
+export function AttemptTable({ list, names, classes }) {
+  return (
+    <div className="class-table-wrap">
+      <table className="class-table">
+        <thead><tr><th>Started</th><th>Finished</th>{names && <><th>Name</th><th>Student ID</th></>}<th>Activity</th><th>Chapter</th><th>Details</th><th>Attempt</th><th>Result</th>{classes && <th>Class</th>}</tr></thead>
+        <tbody>
+          {list.map((entry, i) => (
+            <tr key={i}>
+              <td className="attempt-time" translate="no">{when(entry.start)}</td><td className="attempt-time" translate="no">{when(entry.end)}</td>
+              {names && <Who student={entry.student} />}
+              <td>{entry.activity.icon} {entry.activity.name}</td><td>{entry.chapter ?? '–'}</td><td>{entry.name}</td><td>{entry.number}</td><td>{entry.result}</td>
+              {classes && <td translate="no">{entry.student.name || '–'}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 // What was done and when, newest first. student: only this one, without the names.
 export function ActivityLog({ students, student }) {
   const list = student ? logOf(student) : logOfAll(students)
@@ -183,20 +204,7 @@ export function ActivityLog({ students, student }) {
       <p className="class-hint">Every attempt has its own row, also when it was not finished. Surveys are not in this list, because their answers are private.</p>
       {shown.length < list.length && <p className="class-hint">{`These are the newest ${shown.length} of ${list.length} activities. The Excel file has all of them.`}</p>}
       {list.length === 0 ? <p>No activity yet.</p> : (
-        <div className="class-table-wrap">
-          <table className="class-table">
-            <thead><tr><th>Started</th><th>Finished</th>{!student && <><th>Name</th><th>Student ID</th></>}<th>Activity</th><th>Chapter</th><th>Details</th><th>Attempt</th><th>Result</th></tr></thead>
-            <tbody>
-              {shown.map((entry, i) => (
-                <tr key={i}>
-                  <td translate="no">{when(entry.start)}</td><td translate="no">{when(entry.end)}</td>
-                  {!student && <Who student={entry.student} />}
-                  <td>{entry.activity.icon} {entry.activity.name}</td><td>{entry.chapter ?? '–'}</td><td>{entry.name}</td><td>{entry.number}</td><td>{entry.result}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <AttemptTable list={shown} names={!student} />
       )}
     </Section>
   )

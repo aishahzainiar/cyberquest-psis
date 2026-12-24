@@ -97,6 +97,8 @@ begin
   group by a.student_id, a.class_id, q.topic_id, q.level, a.solved_at::date;
 end;
 $$;
+-- Lecturers and admins have no class for their own practice.
+alter table public.student_attempts alter column class_id drop not null;
 alter table public.student_attempts enable row level security;
 revoke all on public.student_attempts from public, anon, authenticated;
 
@@ -113,8 +115,8 @@ declare
   v_class uuid := public.my_class();
   v_known boolean;
 begin
-  if v_class is null then
-    return; -- not a student, or no open class
+  if v_class is null and not public.is_staff() then
+    return; -- no open class
   end if;
   v_known := case p_kind
     when 'notes' then exists (select 1 from public.learning_notes n where n.subtopic = p_item)
@@ -129,7 +131,7 @@ begin
   insert into public.student_attempts (student_id, class_id, kind, item)
   select v_student, v_class, p_kind, p_item
   where not exists (select 1 from public.student_attempts a
-    where a.student_id = v_student and a.class_id = v_class and a.kind = p_kind and a.item = p_item and a.started_at > now() - interval '30 minutes');
+    where a.student_id = v_student and a.class_id is not distinct from v_class and a.kind = p_kind and a.item = p_item and a.started_at > now() - interval '30 minutes');
 end;
 $$;
 
@@ -148,7 +150,7 @@ begin
     return null;
   end if;
   v_class := public.my_class();
-  if v_class is not null then
+  if v_class is not null or public.is_staff() then
     insert into public.student_attempts (id, student_id, class_id, kind, item, started_at)
     values (new.id, new.student_id, v_class, 'games', coalesce(to_jsonb(new) ->> 'game_id', 'summit'), new.started_at);
   end if;
@@ -174,7 +176,7 @@ declare
   v_attempt uuid;
   v_solved integer := (new.solved_at is not null)::integer;
 begin
-  if auth.uid() is null or new.class_id is null then
+  if auth.uid() is null or (new.class_id is null and not public.is_staff()) then
     return null;
   end if;
   if tg_op = 'UPDATE' then
@@ -182,7 +184,7 @@ begin
   end if;
   select q.topic_id || ':' || q.level into v_item from public.practice_questions q where q.id = new.question_id;
   select a.id into v_attempt from public.student_attempts a
-  where a.student_id = new.student_id and a.class_id = new.class_id and a.kind = 'practice' and a.item = v_item
+  where a.student_id = new.student_id and a.class_id is not distinct from new.class_id and a.kind = 'practice' and a.item = v_item
     and a.finished_at > now() - interval '30 minutes'
   order by a.finished_at desc limit 1;
   if v_attempt is null then
@@ -207,24 +209,24 @@ security definer
 set search_path = ''
 as $$
   with attempt as (
-    select a.* from public.student_attempts a where a.student_id = p_student and a.class_id = p_class
+    select a.* from public.student_attempts a where a.student_id = p_student and a.class_id is not distinct from p_class
   ), step as (
     -- Notes, case studies and labs are finished once. first: the first answer, for work from before student_attempts.
     select 'notes' as kind, s.subtopic as item, null::timestamptz as first, s.finished_at as finished
-      from public.subtopic_progress s where s.student_id = p_student and s.class_id = p_class
+      from public.subtopic_progress s where s.student_id = p_student and s.class_id is not distinct from p_class
     union all
     select 'missions', s.mission_id::text, min(a.answered_at),
       case when count(*) >= (select count(*) from public.mission_steps x where x.mission_id = s.mission_id) then max(a.answered_at) end
       from public.mission_answers a join public.mission_steps s on s.id = a.step_id
-      where a.student_id = p_student and a.class_id = p_class group by s.mission_id
+      where a.student_id = p_student and a.class_id is not distinct from p_class group by s.mission_id
     union all
     select 'labs', x.lab_id, min(x.first), max(x.finished) from (
-      select a.lab_id, a.answered_at as first, null::timestamptz as finished from public.cyber_lab_answers a where a.student_id = p_student and a.class_id = p_class
-      union all select c.lab_id, null, c.completed_at from public.cyber_lab_completions c where c.student_id = p_student and c.class_id = p_class) x group by x.lab_id
+      select a.lab_id, a.answered_at as first, null::timestamptz as finished from public.cyber_lab_answers a where a.student_id = p_student and a.class_id is not distinct from p_class
+      union all select c.lab_id, null, c.completed_at from public.cyber_lab_completions c where c.student_id = p_student and c.class_id is not distinct from p_class) x group by x.lab_id
     union all
     select 'sims', x.lab_id, min(x.first), max(x.finished) from (
-      select a.lab_id, a.answered_at as first, null::timestamptz as finished from public.sim_answers a where a.student_id = p_student and a.class_id = p_class
-      union all select c.lab_id, null, c.completed_at from public.sim_completions c where c.student_id = p_student and c.class_id = p_class) x group by x.lab_id
+      select a.lab_id, a.answered_at as first, null::timestamptz as finished from public.sim_answers a where a.student_id = p_student and a.class_id is not distinct from p_class
+      union all select c.lab_id, null, c.completed_at from public.sim_completions c where c.student_id = p_student and c.class_id is not distinct from p_class) x group by x.lab_id
   ), work as (
     select a.kind, a.item, a.started_at as started,
       case when a.kind in ('games', 'practice') then a.finished_at
@@ -252,7 +254,33 @@ as $$
   union all
   select 'quiz', t.topic_number, null, null, a.started_at, a.submitted_at, a.score, a.max_score, false
   from public.quiz_attempts a join public.topics t on t.id = a.topic_id
-  where a.student_id = p_student and a.class_id = p_class and coalesce(a.started_at, a.submitted_at) is not null;
+  where a.student_id = p_student and a.class_id is not distinct from p_class and coalesce(a.started_at, a.submitted_at) is not null;
+$$;
+
+-- The attempts of the person who asks, for the page My Activity: [{ class, attempts }].
+create or replace function public.my_attempts()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object('class', c.class_name, 'attempts', x.attempts) order by c.class_name), '[]')
+  from (
+    select null::uuid as id
+    union select a.class_id from public.student_attempts a where a.student_id = auth.uid()
+    union select a.class_id from public.quiz_attempts a where a.student_id = auth.uid()
+    union select a.class_id from public.subtopic_progress a where a.student_id = auth.uid()
+    union select a.class_id from public.mission_answers a where a.student_id = auth.uid()
+    union select a.class_id from public.cyber_lab_answers a where a.student_id = auth.uid()
+    union select a.class_id from public.sim_answers a where a.student_id = auth.uid()
+  ) mine
+  left join public.classes c on c.id = mine.id
+  cross join lateral (
+    select jsonb_agg(jsonb_strip_nulls(to_jsonb(a)) order by coalesce(a.started, a.finished) desc) as attempts
+    from public.report_attempts(auth.uid(), mine.id) a
+  ) x
+  where x.attempts is not null;
 $$;
 
 -- Everything that the students of one class have done in this class.
@@ -439,14 +467,14 @@ begin
 end;
 $$;
 
-revoke all on function public.start_activity(text, text), public.note_game_attempt(), public.note_practice_attempt(), public.report_attempts(uuid, uuid),
+revoke all on function public.start_activity(text, text), public.note_game_attempt(), public.note_practice_attempt(), public.report_attempts(uuid, uuid), public.my_attempts(),
   public.check_report_class(uuid), public.class_report(uuid), public.report_classes(), public.survey_report(uuid)
   from public, anon, authenticated;
-grant execute on function public.start_activity(text, text), public.class_report(uuid), public.report_classes(), public.survey_report(uuid) to authenticated;
+grant execute on function public.start_activity(text, text), public.my_attempts(), public.class_report(uuid), public.report_classes(), public.survey_report(uuid) to authenticated;
 
 commit;
 
 -- Lets the website see the new functions straight away.
 notify pgrst, 'reload schema';
 
-select 'Reports are ready, with the time of every attempt' as result, (select count(*) from public.student_attempts) as attempts, (select count(*) from public.classes) as classes;
+select 'Reports are ready, and everybody sees their own attempts' as result, (select count(*) from public.student_attempts) as attempts, (select count(*) from public.classes) as classes;
