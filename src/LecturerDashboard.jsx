@@ -415,6 +415,7 @@ export default function LecturerDashboard() {
               <option value="game">Game scores</option>
               <option value="xp">XP and badges</option>
             </select>
+            <Link className="class-btn primary" to={`/lecturer/reports?class=${current.id}&report=${view === 'game' ? 'games' : view}`}>📑 View Report</Link>
           </div>
           {current.students.length === 0 ? (
             <p className="class-empty">No students are enrolled in this class yet.</p>

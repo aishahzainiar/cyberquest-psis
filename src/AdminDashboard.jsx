@@ -60,6 +60,13 @@ export default function AdminDashboard() {
           <p>Monitor learning progress and performance.</p>
           <span>Open →</span>
         </Link>
+
+        <Link className="admin-card cyan" to="/admin/reports">
+          <div className="admin-card-icon">📑</div>
+          <h3>Reports</h3>
+          <p>View and download the reports of classes, lecturers, students and surveys.</p>
+          <span>Open →</span>
+        </Link>
       </section>
 
       <footer className="admin-footer">

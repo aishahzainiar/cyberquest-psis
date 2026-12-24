@@ -13,6 +13,7 @@ import { topicCards } from './topicCards'
 import { CHAPTERS } from './syllabus'
 import TopicArt from './TopicArt'
 import HeroTest from './HeroTest'
+import Reports from './Reports'
 import RequireRole from './RequireRole'
 import PortalLayout from './PortalLayout'
 import LecturerDashboard from './LecturerDashboard'
@@ -259,6 +260,7 @@ function App() {
           <Route path="students" element={<ManageStudents />} />
           <Route path="analytics" element={<Analytics />} />
           <Route path="surveys" element={<ManageSurveys />} />
+          <Route path="reports" element={<Reports />} />
           <Route path="content" element={<ContentHub />} />
           <Route path="content/:kind" element={<ContentPage />} />
           <Route path="content/:kind/:id" element={<ContentPage />} />
@@ -274,6 +276,7 @@ function App() {
         <Route path="/lecturer" element={<RequireRole role="lecturer"><PortalLayout /></RequireRole>}>
           <Route index element={<LecturerDashboard />} />
           <Route path="classes" element={<MyClasses />} />
+          <Route path="reports" element={<Reports />} />
           <Route path="classes/:classId" element={<ClassRoom key={pathname} />} />
           <Route path="boards" element={<MyBoards />} />
           <Route path="boards/new" element={<BoardEditor />} />

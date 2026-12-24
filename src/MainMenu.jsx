@@ -15,6 +15,7 @@ const MANAGE = {
   student: [],
   lecturer: [
     ['/lecturer/classes', '🏫 My Classes'],
+    ['/lecturer/reports', '📑 Reports'],
     ['/lecturer/game-maker', '🕹️ My Quizzes'],
     ['/lecturer/boards', '📌 My Boards'],
     ['/student', '📚 Learning Path'],
@@ -26,6 +27,7 @@ const MANAGE = {
     ['/admin/students', '🎓 Manage Students'],
     ['/admin/content', '🗂️ Content Manager'],
     ['/admin/analytics', '📊 Analytics'],
+    ['/admin/reports', '📑 Reports'],
     ['/admin/surveys', '📋 Research Surveys'],
     ['/admin/game-maker', '🕹️ My Quizzes'],
     ['/admin/boards', '📌 My Boards'],
