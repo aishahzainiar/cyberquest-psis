@@ -1,0 +1,61 @@
+/* BYTE in the corner, and the chat above it. Maximized games and labs (z-index 50) cover both. */
+.byte-button { position: fixed; right: 18px; bottom: 16px; z-index: 17; display: grid; justify-items: center; width: 92px; padding: 0; border: 0; background: none; color: white; font: inherit; cursor: pointer; }
+.byte-button img { width: 66px; height: 66px; padding: 9px; border: 2px solid var(--glow); border-radius: 50%; background: radial-gradient(circle at 50% 30%, #6d3ff0, #21134d); box-shadow: 0 0 22px #45e6a86b, 0 8px 20px #00000080; animation: byte-bob 3.4s ease-in-out infinite; }
+.byte-button span { margin-top: -9px; padding: 2px 10px; border-radius: 12px; background: var(--glow); color: #0c0920; font-size: 0.75rem; font-weight: 900; white-space: nowrap; }
+.byte-button:hover img { border-color: var(--gold); }
+.byte-button:focus-visible { outline: none; }
+.byte-button:focus-visible img { outline: 3px solid var(--gold); outline-offset: 2px; }
+@keyframes byte-bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
+
+.byte-chat { position: fixed; right: 18px; bottom: 116px; z-index: 17; display: flex; flex-direction: column; width: 400px; height: min(620px, calc(100dvh - 136px)); overflow: hidden; border: 2px solid var(--accent); border-radius: 24px; background: #130c2cf7; box-shadow: 0 18px 60px #000000a6, 0 0 34px #7c3aed59; animation: byte-in .24s ease-out; }
+.byte-chat[hidden] { display: none; }
+@keyframes byte-in { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+.byte-chat header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: linear-gradient(100deg, #4c1d95, #1d3f6e); }
+.byte-chat header img { width: 40px; height: 40px; }
+.byte-chat header div { display: grid; flex: 1; min-width: 0; }
+.byte-chat header strong { color: white; font-family: var(--display); font-weight: 400; letter-spacing: 1px; }
+.byte-chat header small { color: #dcd2ff; font-size: 0.75rem; }
+.byte-chat header button { min-height: 36px; padding: 6px 11px; border: 1px solid #ffffff40; border-radius: 12px; background: #0000002e; color: white; font: inherit; font-size: 0.8125rem; font-weight: 800; cursor: pointer; }
+
+.byte-log { position: relative; display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 0; padding: 14px; overflow-y: auto; overscroll-behavior: contain; }
+.byte-log p { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.byte-mine { align-self: flex-end; flex-shrink: 0; max-width: 85%; padding: 9px 14px; border-radius: 18px 18px 5px 18px; background: var(--accent); color: white; font-weight: 700; }
+.byte-says { display: grid; flex-shrink: 0; gap: 9px; justify-self: start; max-width: 96%; min-width: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 18px 18px 18px 5px; background: var(--surface-2); color: var(--text); font-size: 0.9375rem; }
+.byte-part { display: grid; gap: 6px; padding: 10px 12px; border-left: 4px solid var(--glow); border-radius: 10px; background: #130c2c; }
+.byte-part strong { color: var(--green-text); }
+.byte-part p { white-space: pre-line; font-size: 0.9063rem; }
+.byte-links { display: grid; gap: 6px; }
+.byte-links a { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 11px; border: 1px solid #22d3ee70; border-radius: 13px; background: #143f5c80; color: white; text-decoration: none; }
+.byte-links a > span:nth-last-child(2) { display: grid; flex: 1; min-width: 0; }
+.byte-links b { font-size: 0.875rem; }
+.byte-links small { color: #8be9f7; font-size: 0.75rem; font-weight: 800; }
+.byte-links img { width: 28px; height: 28px; }
+.byte-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.byte-chips button { min-height: 34px; padding: 5px 12px; border: 1px solid var(--accent-text); border-radius: 17px; background: var(--accent-soft); color: var(--text); font: inherit; font-size: 0.8125rem; font-weight: 800; text-align: left; cursor: pointer; }
+.byte-links a:is(:hover, :focus-visible), .byte-chips button:is(:hover, :focus-visible) { border-color: var(--gold); outline: none; }
+.byte-thinks { display: flex; align-self: flex-start; gap: 5px; }
+.byte-thinks i { width: 9px; height: 9px; border-radius: 50%; background: var(--glow); animation: byte-dot 1s infinite; }
+.byte-thinks i:nth-of-type(2) { animation-delay: .15s; }
+.byte-thinks i:nth-of-type(3) { animation-delay: .3s; }
+@keyframes byte-dot { 50% { opacity: .25; transform: translateY(-4px); } }
+.byte-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.byte-chat form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--surface); }
+.byte-chat input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 22px; background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
+.byte-chat input:focus-visible { border-color: var(--glow); outline: none; }
+.byte-chat form button { width: 46px; border: 0; border-radius: 50%; background: var(--glow); color: #0c0920; font-size: 1.125rem; cursor: pointer; }
+.byte-chat form button:disabled { opacity: .4; cursor: default; }
+
+/* No column on the right: the last buttons of a page must not be under BYTE. */
+@media (max-width: 1250px) {
+  body:has(.byte-button) .page-area { padding-bottom: 96px; }
+}
+@media (max-width: 700px) {
+  .byte-button { right: 6px; bottom: 8px; width: 84px; }
+  .byte-button img { width: 56px; height: 56px; padding: 7px; }
+  .byte-chat:not([hidden]) + .byte-button { visibility: hidden; }
+  .byte-chat { inset: 8px; width: auto; height: auto; z-index: 19; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .byte-button img, .byte-chat, .byte-thinks i { animation: none; }
+}

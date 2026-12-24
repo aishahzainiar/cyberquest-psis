@@ -54,7 +54,7 @@ export default function TestCompare({ students, classId, onChanged }) {
       {error && <div className="class-message error" role="alert">{error}</div>}
       <div className="class-table-wrap">
         <table className="class-table">
-          <thead><tr><th>Name</th><th>Student ID</th><th>Pre-Test</th><th>Post-Test</th><th>Change</th></tr></thead>
+          <thead><tr><th>Name</th><th>Student ID</th><th>Pre-Test</th><th>Post-Test</th><th>Difference</th></tr></thead>
           <tbody>
             {students.map((student) => {
               const growth = growthOf(student)
