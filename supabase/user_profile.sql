@@ -1,10 +1,12 @@
--- My Profile: username, icon and icon colour. Safe to run more than once.
+-- My Profile: username, icon, icon colour, gender and age. Safe to run more than once.
 begin;
 
 alter table public.profiles
   add column if not exists username text,
   add column if not exists avatar text,
-  add column if not exists avatar_color text;
+  add column if not exists avatar_color text,
+  add column if not exists gender text check (gender in ('female', 'male')),
+  add column if not exists age integer check (age between 10 and 100);
 
 -- "Ali" and "ali" count as the same username.
 create unique index if not exists profiles_username_key on public.profiles (lower(username));
@@ -42,12 +44,33 @@ exception
 end;
 $$;
 
-revoke all on function public.update_my_profile(text, text, text) from public, anon;
-grant execute on function public.update_my_profile(text, text, text) to authenticated;
+-- Gender and age, which the website asks before anything else.
+create or replace function public.save_my_details(p_gender text, p_age integer)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Please log in first.';
+  end if;
+  if p_gender is null or p_gender not in ('female', 'male') then
+    raise exception 'Please choose Female or Male.';
+  end if;
+  if p_age is null or p_age not between 10 and 100 then
+    raise exception 'Please write your age as a number from 10 to 100.';
+  end if;
+  update public.profiles set gender = p_gender, age = p_age where id = auth.uid();
+end;
+$$;
+
+revoke all on function public.update_my_profile(text, text, text), public.save_my_details(text, integer) from public, anon;
+grant execute on function public.update_my_profile(text, text, text), public.save_my_details(text, integer) to authenticated;
 
 commit;
 
 -- Lets the website see the new columns and function straight away.
 notify pgrst, 'reload schema';
 
-select 'My Profile is ready' as result;
+select 'My Profile is ready, with gender and age' as result;

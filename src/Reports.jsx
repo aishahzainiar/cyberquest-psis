@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
-import { ACTIVITIES, activityRows, classesOf, classRows, fetchReport, lecturerRows, measureAll, STATUS, surveyRows, wholeRows, xpRows } from './lib/reports'
+import { ACTIVITIES, activityRows, classesOf, classRows, fetchReport, GENDER, lecturerRows, logOf, logOfAll, logRows, measureAll, STATUS, studentRows, surveyRows, wholeRows, xpRows } from './lib/reports'
 import { t } from './lang'
-import { ActivityReport, Overview, StudentReport, XpReport } from './ClassReport'
+import { ActivityLog, ActivityReport, Overview, StudentList, StudentReport, XpReport } from './ClassReport'
 import { ClassesReport, LecturersReport } from './GroupReport'
 import ReportFrame from './ReportFrame'
 import SurveyReport from './SurveyReport'
@@ -16,6 +16,8 @@ const CLASS_REPORTS = [
   ...ACTIVITIES.map(({ id, icon, name }) => [id, `${icon} ${name}`]),
   ['xp', '⭐ XP and badges'],
   ['surveys', '📋 Pre and Post Surveys'],
+  ['students', '🪪 Student List'],
+  ['log', '🕒 Activity Log'],
   ['student', '🎓 One Student'],
 ]
 
@@ -41,11 +43,12 @@ function OneClass({ item, report, studentId, choose }) {
   }, [item.id])
 
   const data = loaded?.work.data
-  const results = useMemo(() => (data ? measureAll(data) : null), [data])
+  const results = useMemo(() => (data?.students.every(({ log }) => log) ? measureAll(data) : null), [data])
   const chosen = CLASS_REPORTS.some(([id]) => id === report) ? report : 'all'
   const bar = <Choices list={CLASS_REPORTS} chosen={chosen} onChoose={(id) => choose({ report: id })} />
   if (!loaded) return <>{bar}<p className="class-empty">Loading the report...</p></>
   if (loaded.work.error) return <>{bar}{failed(loaded.work.error)}</>
+  if (data.students.some(({ log }) => !log)) return <>{bar}{failed('The reports have a new version. Run the new supabase/user_profile.sql and then the new supabase/reports.sql in Supabase.')}</>
   if (data.students.length === 0) return <>{bar}<p className="class-empty">No students are enrolled in this class yet.</p></>
 
   const { surveys } = loaded
@@ -55,6 +58,7 @@ function OneClass({ item, report, studentId, choose }) {
     all: ['Whole class report', () => wholeRows(data, results), () => (
       <>
         <Overview data={data} results={results} />
+        <StudentList students={data.students} />
         {ACTIVITIES.map(({ id }) => <ActivityReport key={id} result={results[id]} />)}
         <XpReport students={data.students} />
         <SurveyReport surveys={surveys} />
@@ -62,10 +66,12 @@ function OneClass({ item, report, studentId, choose }) {
     )],
     xp: ['XP and badges', () => xpRows(data.students), () => <XpReport students={data.students} />],
     surveys: ['Pre-survey and post-survey', () => surveyRows(surveys.data?.chapters ?? []), () => <SurveyReport surveys={surveys} />],
+    students: ['Student list', () => studentRows(data.students), () => <StudentList students={data.students} />],
+    log: ['Activity log', () => logRows(logOfAll(data.students)), () => <ActivityLog students={data.students} />],
     student: ['Student report', () => {
       const [head, ...all] = wholeRows(data, results)
       const row = all[data.students.indexOf(student)]
-      return head.map((name, i) => [name, row[i]])
+      return [...head.map((name, i) => [name, row[i]]), [], ...logRows(logOf(student))]
     }, () => <StudentReport student={student} data={data} results={results} />],
   }[chosen] ?? [activity.title, () => activityRows(results[chosen]), () => <ActivityReport result={results[chosen]} />]
 
@@ -84,6 +90,9 @@ function OneClass({ item, report, studentId, choose }) {
         title={title} at={loaded.work.at} rows={rows} file={[item.name, chosen === 'student' ? student.name : chosen]}
         lines={[
           ['Student', chosen === 'student' && [student.name, student.number].filter(Boolean).join(' · '), true],
+          ['Email', chosen === 'student' && student.email, true],
+          ['Gender', chosen === 'student' && GENDER[student.gender]],
+          ['Age', chosen === 'student' && student.age && String(student.age), true],
           ['Class', item.name, true],
           ['Lecturer', item.lecturers.map(({ name }) => name).join(', '), true],
           ['Status', STATUS[item.status]],

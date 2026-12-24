@@ -36,3 +36,16 @@
 .profile-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
 .profile-tabs a { display: inline-block; }
 .profile-tabs .active { border-color: var(--accent-text); background: var(--accent); color: white; }
+
+.about-gender { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; padding: 0; border: 0; }
+.about-gender legend { margin-bottom: 7px; font-size: 0.875rem; font-weight: 800; }
+.class-form .about-gender label { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 8rem; margin: 0; padding: 11px 14px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); cursor: pointer; }
+.class-form .about-gender label:has(:checked) { border-color: var(--glow); background: var(--green-soft); }
+.class-form .about-gender input { width: 18px; height: 18px; margin: 0; accent-color: var(--glow); }
+
+.profile-gate { width: min(100% - 32px, 32rem); max-height: calc(100dvh - 32px); padding: 0; overflow-y: auto; border: 1px solid var(--glow); border-radius: 22px; background: var(--surface); color: var(--text); box-shadow: 0 24px 80px #000c; }
+.profile-gate::backdrop { background: #070515d9; }
+.profile-gate .class-form { max-width: none; margin: 0; border: 0; }
+.profile-gate h2 { margin: 6px 0 10px; font-family: var(--display); text-align: center; }
+.profile-gate form > p { margin: 0 0 14px; }
+.gate-picture { font-size: 3.25rem; line-height: 1; text-align: center; }

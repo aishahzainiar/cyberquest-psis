@@ -2,8 +2,9 @@
 --   * A lecturer gets the reports of their own classes. An admin gets the reports of all classes.
 --   * A lecturer sees the surveys as numbers of the whole class only, after five students have answered.
 --     The answers of one student stay with the admin, as the students were promised.
+--     So the activity log has no surveys in it.
 --
--- Run class_sessions.sql first. Safe to run more than once: it only adds functions that read.
+-- Run class_sessions.sql and user_profile.sql first. Safe to run more than once: it only adds functions that read.
 begin;
 
 do $$
@@ -17,6 +18,10 @@ begin
       raise exception 'Please run the new supabase/class_sessions.sql first (% is not ready), then run this file again.', v_table;
     end if;
   end loop;
+  if not exists (select 1 from pg_catalog.pg_attribute a
+    where a.attrelid = 'public.profiles'::regclass and a.attname = 'gender' and not a.attisdropped) then
+    raise exception 'Please run the new supabase/user_profile.sql first, then run this file again.';
+  end if;
 end;
 $$;
 
@@ -71,7 +76,32 @@ begin
       from public.practice_questions q join public.topics t on t.id = q.topic_id and t.is_active
       where q.is_active group by t.topic_number, q.level) x),
     'students', (select coalesce(jsonb_agg(jsonb_build_object(
-      'id', p.id, 'name', p.full_name, 'number', p.user_id_number,
+      'id', p.id, 'name', p.full_name, 'number', p.user_id_number, 'gender', p.gender, 'age', p.age,
+      'email', (select u.email from auth.users u where u.id = p.id),
+      -- What the student did and when. The website finds the chapter of a lab or a game.
+      'log', (select coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(l)) order by l.at desc), '[]') from (
+        select 'notes' as kind, t.topic_number as topic, s.subtopic as item, null::text as title, null::numeric as score, null::numeric as max, s.finished_at as at
+          from public.subtopic_progress s join public.topics t on t.id = s.topic_id where s.student_id = p.id and s.class_id = p_class
+        union all select 'missions', t.topic_number, null, m.title, null, null, max(a.answered_at)
+          from public.mission_answers a join public.mission_steps s on s.id = a.step_id join public.missions m on m.id = s.mission_id
+          join public.topics t on t.id = m.topic_id
+          join public.learning_progress d on d.topic_id = t.id and d.student_id = p.id and d.class_id = p_class and d.mission_completed
+          where a.student_id = p.id and a.class_id = p_class group by t.topic_number, m.id, m.title
+        union all select 'quiz', t.topic_number, null, null, a.score, a.max_score, a.submitted_at
+          from public.quiz_attempts a join public.topics t on t.id = a.topic_id
+          where a.student_id = p.id and a.class_id = p_class and a.status = 'graded'
+        union all select 'practice', t.topic_number, q.level, null, count(*), null, max(a.solved_at)
+          from public.practice_answers a join public.practice_questions q on q.id = a.question_id join public.topics t on t.id = q.topic_id
+          where a.student_id = p.id and a.class_id = p_class and a.solved_at is not null group by t.topic_number, q.level
+        union all select 'labs', b.topic_number, b.id, b.title, null, null, c.completed_at
+          from public.cyber_lab_completions c join public.cyber_labs b on b.id = c.lab_id where c.student_id = p.id and c.class_id = p_class
+        union all select 'sims', null, b.tool, b.title, null, null, c.completed_at
+          from public.sim_completions c join public.sim_labs b on b.id = c.lab_id where c.student_id = p.id and c.class_id = p_class
+        union all select 'games', null, c.game_id, null, c.best_stars, null, c.last_played_at
+          from public.cyber_game_scores c where c.student_id = p.id and c.class_id = p_class
+        union all select 'games', null, 'summit', null, c.best_stars, null, c.last_played_at
+          from public.summit_scores c where c.student_id = p.id and c.class_id = p_class
+      ) l where l.at is not null),
       'xp', (select coalesce(sum(x.xp_earned), 0) from public.xp_transactions x where x.student_id = p.id),
       'badges', (select coalesce(jsonb_agg(b.badge_name order by b.badge_order), '[]')
         from public.student_achievements s join public.achievements b on b.id = s.achievement_id where s.student_id = p.id),
@@ -237,4 +267,4 @@ commit;
 -- Lets the website see the new functions straight away.
 notify pgrst, 'reload schema';
 
-select 'Reports are ready' as result, (select count(*) from public.classes) as classes;
+select 'Reports are ready, with emails, dates and times' as result, (select count(*) from public.classes) as classes;

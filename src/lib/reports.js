@@ -1,4 +1,4 @@
-import { t } from '../lang'
+import { dateLocale, t } from '../lang'
 import { ALL_GAMES } from '../games'
 import { TOOLS } from '../simTools'
 import { chapterOf } from '../syllabus'
@@ -15,6 +15,13 @@ export const sum = (values) => values.reduce((total, value) => total + value, 0)
 export const share = (part, whole) => (whole > 0 ? Math.round((part / whole) * 100) : null)
 export const mean = (values) => (values.length ? Math.round(sum(values) / values.length) : null)
 export const percentText = (value) => (value === null ? '–' : `${value}%`)
+
+// 24 Dec 2026, 14:05
+export const when = (at) => (at ? new Date(at).toLocaleString(dateLocale('en-GB'), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–')
+// 2026-12-24 14:05, which Excel reads as a date
+const cellTime = (at) => (at ? new Date(at).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' }) : '')
+
+export const GENDER = { female: 'Female', male: 'Male' }
 
 const starsOf = (levels) => levels * 3
 export const ALL_STARS = sum(ALL_GAMES.map((game) => starsOf(game.levels)))
@@ -49,16 +56,27 @@ const SOURCES = {
   },
 }
 
-// One activity of a class: { columns: [{ name, title, most, percent }], rows: [{ student, values, total, percent }], most, percent }
+const gameOf = (id) => ALL_GAMES.find((game) => game.id === id)
+
+// When the student did the part of one column: the last time, or for a quiz the first time with the best score.
+function timeOf(activity, student, key) {
+  const own = student.log.filter((entry) => entry.kind === activity.id && (
+    activity.id === 'sims' ? entry.item : activity.id === 'games' ? chapterOf(gameOf(entry.item)?.subtopic ?? '') : entry.topic) === key)
+  if (own.length === 0) return null
+  if (activity.score) return own.reduce((best, entry) => (entry.score >= best.score ? entry : best)).at // the newest comes first
+  return own[0].at
+}
+
+// One activity of a class: { columns: [{ name, title, most, percent }], rows: [{ student, values, times, total, percent }], most, percent }
 export function measure(activity, data) {
   const { students } = data
   const columns = activity.id === 'sims'
     ? TOOLS.map((tool) => {
       const labs = data.sims.filter((lab) => lab.tool === tool.id)
-      return { name: tool.name, title: tool.name, most: labs.length, of: (student) => labs.filter((lab) => student.sims.includes(lab.id)).length }
+      return { key: tool.id, name: tool.name, title: tool.name, most: labs.length, of: (student) => labs.filter((lab) => student.sims.includes(lab.id)).length }
     })
     : data.topics.map(({ number, title }) => ({
-      name: `Chapter ${number}`, title: `Chapter ${number} · ${title}`,
+      key: number, name: `Chapter ${number}`, title: `Chapter ${number} · ${title}`,
       most: SOURCES[activity.id].most(data, number), of: (student) => SOURCES[activity.id].of(student, number, data),
     }))
   const used = columns.filter((column) => column.most > 0)
@@ -67,7 +85,8 @@ export function measure(activity, data) {
     const values = used.map((column) => column.of(student))
     const taken = values.filter((value) => value !== null)
     const total = sum(taken)
-    return { student, values, total, percent: activity.score ? mean(taken) : share(total, most) }
+    const times = used.map((column, i) => (values[i] || (activity.score && values[i] === 0) ? timeOf(activity, student, column.key) : null))
+    return { student, values, times, total, percent: activity.score ? mean(taken) : share(total, most) }
   })
   return {
     activity, rows, most,
@@ -78,6 +97,21 @@ export function measure(activity, data) {
     }),
   }
 }
+
+// What a student did, newest first: { at, activity, chapter, name, result }
+export const logOf = (student) => student.log.map((entry) => {
+  const { kind, topic, item, title, score, max, at } = entry
+  const game = kind === 'games' ? gameOf(item) : null
+  return {
+    at, student,
+    activity: ACTIVITIES.find(({ id }) => id === kind),
+    chapter: topic ?? (game ? chapterOf(game.subtopic) : null),
+    name: { notes: `Subtopic ${item}`, practice: LEVELS[item] ?? item, sims: title, games: game?.title ?? item }[kind] ?? title ?? 'Chapter Quiz',
+    result: { quiz: `Score ${score} of ${max}`, practice: `${score} questions solved`, games: `Best score: ${score} stars` }[kind] ?? 'Completed',
+  }
+})
+const LEVELS = { easy: 'Easy', intermediate: 'Intermediate', hard: 'Hard' }
+export const logOfAll = (students) => students.flatMap(logOf).sort((a, b) => new Date(b.at) - new Date(a.at))
 
 export const measureAll = (data) => Object.fromEntries(ACTIVITIES.map((activity) => [activity.id, measure(activity, data)]))
 
@@ -108,31 +142,48 @@ export function pathOf(student, topics) {
 // ------------------------------------------------------------------ files for Excel
 
 const head = (texts) => texts.map(t)
+const WHO = ['Name', 'Student ID', 'Email']
+const who = (student) => [student.name, student.number, student.email]
+const timeHead = (name) => `${t(name)} · ${t('Date and time')}`
+const pairs = (values, times) => values.flatMap((value, i) => [value, cellTime(times[i])])
+
+export const studentRows = (students) => [
+  head([...WHO, 'Gender', 'Age', 'Last activity']),
+  ...students.map((student) => [...who(student), t(GENDER[student.gender] ?? ''), student.age, cellTime(student.log[0]?.at)]),
+]
+
+export const logRows = (list) => [
+  head([...WHO, 'Date and time', 'Activity', 'Chapter', 'Details', 'Result']),
+  ...list.map(({ student, at, activity, chapter, name, result }) => [...who(student), cellTime(at), t(activity.name), chapter, t(name), t(result)]),
+]
 
 export function activityRows(result) {
   const { activity, columns, rows, most } = result
   return [
-    head(['Name', 'Student ID', ...columns.map((column) => (activity.done || activity.score ? column.name : `${column.name} (of ${column.most})`)), ...(activity.score ? [] : [`Total (of ${most})`]), activity.score ? 'Average (%)' : 'Completed (%)']),
-    ...rows.map(({ student, values, total, percent }) => [student.name, student.number, ...values, ...(activity.score ? [] : [total]), percent]),
+    head([...WHO, ...columns.flatMap((column) => [activity.done || activity.score ? column.name : `${column.name} (of ${column.most})`, timeHead(column.name)]), ...(activity.score ? [] : [`Total (of ${most})`]), activity.score ? 'Average (%)' : 'Completed (%)']),
+    ...rows.map(({ student, values, times, total, percent }) => [...who(student), ...pairs(values, times), ...(activity.score ? [] : [total]), percent]),
   ]
 }
 
 export const xpRows = (students) => [
-  head(['Name', 'Student ID', 'XP', 'Badges']),
-  ...students.map((student) => [student.name, student.number, student.xp, student.badges.map(t).join(', ')]),
+  head([...WHO, 'XP', 'Badges']),
+  ...students.map((student) => [...who(student), student.xp, student.badges.map(t).join(', ')]),
 ]
 
 // One row for every student, with a column for every chapter of every activity.
 export function wholeRows(data, results) {
   const parts = ACTIVITIES.map(({ id }) => results[id])
   return [
-    head(['Name', 'Student ID', 'XP', 'Badges', 'Learning path (%)']).concat(parts.flatMap(({ activity, columns }) => [
-      ...columns.map((column) => `${t(activity.name)} · ${t(column.name)}${activity.score ? ' (%)' : activity.done ? '' : ` (${t(`of ${column.most}`)})`}`),
+    head([...WHO, 'Gender', 'Age', 'Last activity', 'XP', 'Badges', 'Learning path (%)']).concat(parts.flatMap(({ activity, columns }) => [
+      ...columns.flatMap((column) => {
+        const name = `${t(activity.name)} · ${t(column.name)}`
+        return [`${name}${activity.score ? ' (%)' : activity.done ? '' : ` (${t(`of ${column.most}`)})`}`, timeHead(name)]
+      }),
       `${t(activity.name)} (%)`,
     ])),
     ...data.students.map((student, i) => [
-      student.name, student.number, student.xp, student.badges.length, pathOf(student, data.topics),
-      ...parts.flatMap(({ rows }) => [...rows[i].values, rows[i].percent]),
+      ...who(student), t(GENDER[student.gender] ?? ''), student.age, cellTime(student.log[0]?.at), student.xp, student.badges.length, pathOf(student, data.topics),
+      ...parts.flatMap(({ rows }) => [...pairs(rows[i].values, rows[i].times), rows[i].percent]),
     ]),
   ]
 }

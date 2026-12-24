@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase'
 import { useAuth } from './context/AuthContext'
 import { topicCards } from './topicCards'
 import Avatar from './Avatar'
+import AboutMe from './AboutMe'
 import ProfileTabs from './ProfileTabs'
 import SurveyChoice from './SurveyChoice'
 import './ManageClasses.css'
@@ -24,7 +25,7 @@ export default function Profile() {
         <div>
           <span className="admin-eyebrow">MY ACCOUNT</span>
           <h1>My Profile</h1>
-          <p>Choose your username, your hero icon and your colour.</p>
+          <p>Your details, your username, your hero icon and your colour.</p>
         </div>
       </header>
       <ProfileTabs />
@@ -49,14 +50,17 @@ function ProfileForm() {
   const [username, setUsername] = useState(profile.username ?? '')
   const [picture, setPicture] = useState(profile.avatar ?? '🤖')
   const [color, setColor] = useState(profile.avatar_color ?? 'purple')
+  const [about, setAbout] = useState({ gender: profile.gender ?? '', age: profile.age ?? '' })
   const [message, setMessage] = useState(null)
   const [busy, setBusy] = useState(false)
+  const details = profile.gender !== undefined // false until user_profile.sql has added them
 
   async function handleSave(e) {
     e.preventDefault()
     setMessage(null)
     setBusy(true)
-    const { error } = await supabase.rpc('update_my_profile', {
+    const saved = details ? await supabase.rpc('save_my_details', { p_gender: about.gender, p_age: Number(about.age) }) : {}
+    const { error } = saved.error ? saved : await supabase.rpc('update_my_profile', {
       p_username: username.trim(), p_avatar: picture, p_avatar_color: color,
     })
     if (error) {
@@ -84,6 +88,7 @@ function ProfileForm() {
         </div>
       </div>
 
+      {details && <AboutMe value={about} onChange={setAbout} />}
       <label htmlFor="profile-username">Username</label>
       <input
         id="profile-username"

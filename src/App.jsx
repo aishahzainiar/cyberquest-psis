@@ -20,6 +20,7 @@ import LecturerDashboard from './LecturerDashboard'
 import BadgeRail from './BadgeRail'
 import MainMenu from './MainMenu'
 import Profile from './Profile'
+import ProfileGate from './ProfileGate'
 import StudentDashboard from './StudentDashboard'
 import ChapterPage, { ChapterMission } from './ChapterPage'
 import SubtopicPage from './SubtopicPage'
@@ -325,6 +326,7 @@ function App() {
         </Route>
         <Route path="*" element={<HomePage />} />
       </Routes>
+      <ProfileGate />
     </>
   )
 }
