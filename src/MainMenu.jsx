@@ -99,8 +99,8 @@ export default function MainMenu() {
   const manage = MANAGE[mine?.role] ?? []
   const groups = [
     ['Hero Zone', [
-      ['/student/shop', '🛒 Hero Shop'],
       ['/student/boss', '⚔️ Class Boss'],
+      ['/student/shop', '🛒 Hero Shop'],
     ]],
     ['Practice', [
       ['/student/scenes', '🎬 3D Simulations'],
