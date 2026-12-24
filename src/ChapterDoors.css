@@ -67,7 +67,7 @@
 .door-about strong { color: white; font-size: 0.9688rem; line-height: 1.25; }
 .door-about em { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: var(--tone); color: #120b26; font-size: 0.6875rem; font-style: normal; font-weight: 900; vertical-align: 2px; white-space: nowrap; }
 .door-facts { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--tone); font-size: 0.75rem; }
-.door-go { position: absolute; left: 44px; top: calc(50% + 2px); display: grid; place-items: center; width: 24px; height: 24px; box-shadow: 0 0 0 3px #1d1438; border-radius: 50%; background: var(--tone); color: #120b26; font-size: 0.625rem; font-weight: 900; }
+.door-go { position: absolute; left: 44px; top: calc(50% - 16px); display: grid; place-items: center; width: 24px; height: 24px; box-shadow: 0 0 0 3px #1d1438; border-radius: 50%; background: var(--tone); color: #120b26; font-size: 0.625rem; font-weight: 900; }
 .door-tile.is-done .door-go { background: var(--green-soft); color: var(--green-text); }
 .door-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .doors-hint { grid-column: 1 / -1; margin: 6px 0 0; color: var(--muted); text-align: center; font-weight: 800; }
