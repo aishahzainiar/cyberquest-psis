@@ -38,11 +38,10 @@ import ContentPage from './ContentPage'
 import SimManager from './SimManager'
 import SimPreview from './SimPreview'
 import SceneHub from './SceneHub'
-import { SCENES } from './scenes/list'
+import Showcase from './Showcase'
 import ManageSurveys from './ManageSurveys'
 import Sky from './Sky'
 import SurveyPage from './SurveyPage'
-import { ALL_GAMES } from './games'
 import GameHub from './GameHub'
 import CyberGame from './CyberGame'
 import SignalSummit from './SignalSummit'
@@ -170,60 +169,12 @@ function HomePage() {
               <div>
                 <span className="eyebrow">🚀 CYBER MISSION</span>
                 <h2>Choose your <span>cyber mission.</span></h2>
-                <p>Play the quiz, practise in the labs and try real security tools.</p>
+                <p>Try every mission here in 3D. Click the glowing circles!</p>
               </div>
             </div>
           </section>
 
-          <section className="arena-section" id="scenes">
-            <div className="arena-icon">🎬</div>
-            <div>
-              <span className="eyebrow">3D SIMULATIONS</span>
-              <h2>{SCENES.length} stories. <span>Watch it happen!</span></h2>
-              <p>See attacks, threats and risks move in 3D. Just press Next.</p>
-            </div>
-            <Link className="arena-btn" to="/student/scenes">Watch in 3D →</Link>
-          </section>
-
-          <section className="arena-section" id="quiz-games">
-            <div className="arena-icon">🧩</div>
-            <div>
-              <span className="eyebrow">QUIZ GAMES</span>
-              <h2>Drag, match, <span>find the words!</span></h2>
-              <p>Practise every chapter in nine question styles. Easy, intermediate and hard.</p>
-            </div>
-            <Link className="arena-btn" to="/student/quiz-games">Play the Quiz →</Link>
-          </section>
-
-          <section className="arena-section" id="labs">
-            <div className="arena-icon">🧪</div>
-            <div>
-              <span className="eyebrow">CYBER LABS</span>
-              <h2>Do it yourself. <span>Think like an analyst!</span></h2>
-              <p>Use a terminal, build a firewall, break codes and hunt an attacker in the logs.</p>
-            </div>
-            <Link className="arena-btn" to="/student/labs">Open the Labs →</Link>
-          </section>
-
-          <section className="arena-section" id="game">
-            <div className="arena-icon">🎮</div>
-            <div>
-              <span className="eyebrow">CYBER GAMES</span>
-              <h2>{ALL_GAMES.length} worlds. <span>Play and protect!</span></h2>
-              <p>Catch phishing, tame malware, guard a gate, crack a safe and more.</p>
-            </div>
-            <Link className="arena-btn" to="/student/games">Play Now →</Link>
-          </section>
-
-          <section className="arena-section" id="simulator">
-            <div className="arena-icon">🖥️</div>
-            <div>
-              <span className="eyebrow">TOOL SIMULATOR</span>
-              <h2>Real tools. <span>Safe practice!</span></h2>
-              <p>Work with Nmap, Wireshark, Autopsy and FTK Imager, with pretend data.</p>
-            </div>
-            <Link className="arena-btn" to="/student/simulators">Open the Simulator →</Link>
-          </section>
+          <Showcase />
         </main>
 
         <footer>
