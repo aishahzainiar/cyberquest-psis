@@ -4,7 +4,18 @@ const FILE = 'supabase/class_sessions.sql'
 
 // The classes of a student: supabase/class_sessions.sql. Answers { data, error }, with the error as a text.
 export const fetchStudentClasses = () => lecturerSpace('student_classes', undefined, FILE)
-export const openClass = (id) => lecturerSpace('open_class', { p_id: id }, FILE)
+
+// The class that the student chose in this tab since the last login. The database keeps the current class for longer,
+// but a student with two open classes must not have to guess which one that is.
+const CHOSEN = 'cyberquest-class'
+export const chosenClass = () => sessionStorage.getItem(CHOSEN)
+export const forgetClass = () => sessionStorage.removeItem(CHOSEN)
+
+export async function openClass(id) {
+  const result = await lecturerSpace('open_class', { p_id: id }, FILE)
+  if (!result.error) sessionStorage.setItem(CHOSEN, id)
+  return result
+}
 
 // The class that a student learns in now. Null when none of their classes is open.
 export async function fetchCurrentClass() {

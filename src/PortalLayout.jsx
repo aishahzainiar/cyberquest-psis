@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import BadgeRail from './BadgeRail'
+import ClassGate from './ClassGate'
 import MainMenu from './MainMenu'
 import './AdminDashboard.css'
 
@@ -13,7 +14,9 @@ export default function PortalLayout() {
       <MainMenu />
       <BadgeRail>
         <main className="admin-main">
-          <Outlet context={{ profile }} />
+          {profile.role === 'student'
+            ? <ClassGate><Outlet context={{ profile }} /></ClassGate>
+            : <Outlet context={{ profile }} />}
         </main>
       </BadgeRail>
     </div>

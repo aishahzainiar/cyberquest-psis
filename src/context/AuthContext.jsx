@@ -1,6 +1,7 @@
 
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { forgetClass } from '../lib/myClass'
 
 const AuthContext = createContext(null)
 
@@ -87,6 +88,7 @@ export function AuthProvider({ children }) {
   async function logout() {
     const { error } = await supabase.auth.signOut()
     if (error) throw error
+    forgetClass()
   }
 
   return (

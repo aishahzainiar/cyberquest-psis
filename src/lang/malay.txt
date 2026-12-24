@@ -2566,3 +2566,7 @@ The date and time of every attempt. You can try as many times as you like. => Ta
 Loading your activity... => Memuatkan aktiviti anda...
 No activity yet. Open a chapter, a lab or a game to start! => Belum ada aktiviti. Buka satu bab, makmal atau permainan untuk mula!
 Show More => Tunjuk Lagi
+Loading your class... => Memuatkan kelas anda...
+Change Class => Tukar Kelas
+Which class is this for? => Ini untuk kelas mana?
+You are in more than one class. Your results, dates and times are saved in the class that you choose. => Anda berada dalam lebih daripada satu kelas. Keputusan, tarikh dan masa anda disimpan dalam kelas yang anda pilih.
