@@ -2434,3 +2434,11 @@ You are not in this class. => Anda tidak berada dalam kelas ini.
 This class is not open now. => Kelas ini tidak dibuka sekarang.
 Your class is not open. Go to My Dashboard and open your class first. => Kelas anda tidak dibuka. Pergi ke Papan Pemuka Saya dan buka kelas anda dahulu.
 You already have the {#} XP of this step. => Anda sudah mendapat {} XP bagi langkah ini.
+
+# Practice of every class
+Quiz Games progress => Kemajuan Permainan Kuiz
+Questions of the Quiz Games that each student has answered right. => Soalan Permainan Kuiz yang dijawab betul oleh setiap pelajar.
+Easy (of {#}) => Mudah (daripada {})
+Intermediate (of {#}) => Sederhana (daripada {})
+Hard (of {#}) => Sukar (daripada {})
+Run the new supabase/class_sessions.sql in Supabase first. => Jalankan supabase/class_sessions.sql yang baharu di Supabase dahulu.

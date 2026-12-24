@@ -4,27 +4,33 @@ import { supabase } from './lib/supabase'
 import { bestByTopic, percentOf } from './lib/quizAttempts'
 import { ALL_GAMES } from './games'
 import { chapterOf } from './syllabus'
+import { MODES } from './simTools'
 import './App.css'
 import './ManageClasses.css'
 import './Student.css'
 
-// The best stars of every student, for each game. A game that is not in the database
+// The database has no practice for each class yet.
+const RUN_AGAIN = 'Run the new supabase/class_sessions.sql in Supabase first.'
+const workKey = (row) => `${row.class_id} ${row.student_id}`
+
+// The best stars of every student in every class, for each game. A game that is not in the database
 // yet has no scores, and the rest of the dashboard still works.
 async function fetchGameScores() {
   const results = await Promise.all(ALL_GAMES.map((game) => (game.id === 'summit'
-    ? supabase.from('summit_scores').select('student_id, best_stars')
-    : supabase.from('cyber_game_scores').select('student_id, best_stars').eq('game_id', game.id))))
+    ? supabase.from('summit_scores').select('class_id, student_id, best_stars')
+    : supabase.from('cyber_game_scores').select('class_id, student_id, best_stars').eq('game_id', game.id))))
+  if (results.some(({ error }) => error?.code === '42703')) return null
   return Object.fromEntries(results.map(({ data }, i) => [
-    ALL_GAMES[i].id, new Map((data ?? []).map((row) => [row.student_id, row.best_stars])),
+    ALL_GAMES[i].id, new Map((data ?? []).map((row) => [workKey(row), row.best_stars])),
   ]))
 }
 
-// Which students completed each lab. Read lab by lab, because one answer holds 1000 rows at most.
+// Which students completed each lab, in which class. Read lab by lab, because one answer holds 1000 rows at most.
 async function fetchLabs() {
   const { data } = await supabase.from('cyber_labs').select('id, lab_number, topic_number, title').order('lab_number')
   return Promise.all((data ?? []).map(async (lab) => {
-    const { data: rows } = await supabase.from('cyber_lab_completions').select('student_id').eq('lab_id', lab.id)
-    return { ...lab, completed: new Set((rows ?? []).map((row) => row.student_id)) }
+    const { data: rows } = await supabase.from('cyber_lab_completions').select('class_id, student_id').eq('lab_id', lab.id)
+    return { ...lab, completed: new Set((rows ?? []).map(workKey)) }
   }))
 }
 
@@ -62,7 +68,10 @@ async function fetchDashboard(lecturerId) {
             .filter(Boolean)
             .sort((a, b) => a.badge_order - b.badge_order)
             .map((badge) => badge.badge_name),
-          games: Object.fromEntries(ALL_GAMES.map((game) => [game.id, games[game.id]?.get(student.id)])),
+          key: workKey({ class_id: item.id, student_id: student.id }),
+          games: Object.fromEntries(ALL_GAMES.map((game) => [
+            game.id, games?.[game.id]?.get(workKey({ class_id: item.id, student_id: student.id })),
+          ])),
           best: bestByTopic(student.quiz_attempts.filter((row) => row.class_id === item.id)),
           notes: student.learning_progress.filter((row) => row.notes_completed && row.class_id === item.id).map((row) => row.topic_id),
           missions: student.learning_progress.filter((row) => row.mission_completed && row.class_id === item.id).map((row) => row.topic_id),
@@ -70,7 +79,7 @@ async function fetchDashboard(lecturerId) {
         .sort((a, b) => a.full_name.localeCompare(b.full_name)),
     }))
     .sort((a, b) => a.name.localeCompare(b.name))
-  return { classes, topics: topics.data, labs }
+  return { classes, topics: topics.data, labs, runAgain: !games }
 }
 
 // kind is 'notes' or 'missions'.
@@ -256,7 +265,7 @@ function LabProgress({ students, labs }) {
   const chapters = [...new Set(labs.map((lab) => lab.topic_number))].sort((a, b) => a - b)
   const inChapter = (number) => labs.filter((lab) => lab.topic_number === number)
   const shown = chapter ? inChapter(chapter) : labs
-  const countDone = (student, list) => list.filter((lab) => lab.completed.has(student.id)).length
+  const countDone = (student, list) => list.filter((lab) => lab.completed.has(student.key)).length
 
   return (
     <>
@@ -281,11 +290,70 @@ function LabProgress({ students, labs }) {
                 {chapter
                   ? shown.map(({ id, completed }) => (
                     <td key={id}>
-                      <span role="img" aria-label={completed.has(student.id) ? 'Completed' : 'Not completed'}>{completed.has(student.id) ? '✅' : '–'}</span>
+                      <span role="img" aria-label={completed.has(student.key) ? 'Completed' : 'Not completed'}>{completed.has(student.key) ? '✅' : '–'}</span>
                     </td>
                   ))
                   : chapters.map((number) => <td key={number}>{countDone(student, inChapter(number))} of {inChapter(number).length}</td>)}
                 <td>{countDone(student, shown)} of {shown.length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
+
+// All chapters: how many questions of the Quiz Games are solved. One chapter: for each level.
+function QuizGames({ students, classId }) {
+  const [chapter, setChapter] = useState(0)
+  const [result, setResult] = useState(null)
+
+  useEffect(() => {
+    let mounted = true
+    supabase.rpc('class_practice', { p_class: classId }).then((answer) => { if (mounted) setResult(answer) })
+    return () => { mounted = false }
+  }, [classId])
+
+  if (!result) return <p>Loading the quiz games...</p>
+  if (result.error) {
+    return <div className="class-message error" role="alert">{result.error.code === 'PGRST202' ? RUN_AGAIN : result.error.message}</div>
+  }
+  const { levels, solved } = result.data
+  if (levels.length === 0) return <p>Quiz Games are coming soon.</p>
+
+  const chapters = [...new Set(levels.map((row) => row.topic))]
+  const columns = chapter
+    ? MODES.filter((mode) => levels.some((row) => row.topic === chapter && row.level === mode.id))
+      .map((mode) => ({ id: mode.id, name: `${mode.icon} ${mode.name}`, topic: chapter, level: mode.id }))
+    : chapters.map((number) => ({ id: number, name: `Chapter ${number}`, topic: number }))
+  const inColumn = (row, column) => row.topic === column.topic && (!column.level || row.level === column.level)
+  const totalOf = (column) => levels.filter((row) => inColumn(row, column)).reduce((sum, row) => sum + row.total, 0)
+  const solvedBy = (student, column) => solved
+    .filter((row) => row.student === student.id && inColumn(row, column)).reduce((sum, row) => sum + row.count, 0)
+  const sumOf = (count) => columns.reduce((sum, column) => sum + count(column), 0)
+
+  return (
+    <>
+      <p>Questions of the Quiz Games that each student has answered right.</p>
+      <ChapterButtons chapters={chapters} chapter={chapter} onChange={setChapter} />
+      <div className="class-table-wrap">
+        <table className="class-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Student ID</th>
+              {columns.map((column) => <th key={column.id}>{`${column.name} (of ${totalOf(column)})`}</th>)}
+              <th>{`Total (of ${sumOf(totalOf)})`}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {students.map((student) => (
+              <tr key={student.id}>
+                <td><strong>{student.full_name}</strong></td>
+                <td>{student.user_id_number || '–'}</td>
+                {columns.map((column) => <td key={column.id}>{solvedBy(student, column) || '–'}</td>)}
+                <td><strong>{sumOf((column) => solvedBy(student, column))}</strong></td>
               </tr>
             ))}
           </tbody>
@@ -342,6 +410,7 @@ export default function LecturerDashboard() {
               <option value="notes">Notes progress</option>
               <option value="missions">Case study progress</option>
               <option value="quiz">Best quiz scores</option>
+              <option value="practice">Quiz Games progress</option>
               <option value="labs">Lab progress</option>
               <option value="game">Game scores</option>
               <option value="xp">XP and badges</option>
@@ -351,6 +420,10 @@ export default function LecturerDashboard() {
             <p className="class-empty">No students are enrolled in this class yet.</p>
           ) : view === 'quiz' ? (
             <QuizScores students={current.students} topics={data.topics} />
+          ) : view === 'practice' ? (
+            <QuizGames key={current.id} classId={current.id} students={current.students} />
+          ) : ['game', 'labs'].includes(view) && data.runAgain ? (
+            <div className="class-message error" role="alert">{RUN_AGAIN}</div>
           ) : view === 'game' ? (
             <GameScores students={current.students} />
           ) : view === 'labs' ? (
