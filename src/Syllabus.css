@@ -14,7 +14,6 @@
 .chapter-group > h2 { margin: 0 0 16px; font-family: var(--display); font-size: 1.25rem; line-height: 1.4; }
 .chapter-group > h2 small { display: block; color: var(--accent-text); font-family: var(--body, inherit); font-size: 0.8125rem; font-weight: 900; letter-spacing: 1.5px; }
 .chapter-group.centered > h2 { text-align: center; }
-.chapter-steps { max-width: 51.25rem; }
 .chapter-steps .primary-btn { display: inline-block; }
 
 .activity-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }

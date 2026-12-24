@@ -16,13 +16,13 @@
 .report-section h3 { margin: 6px 0 0; font-size: 1.0625rem; }
 .report-section > p { margin: 0; }
 
-.report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 0; }
+.report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr)); gap: 14px; margin: 0; }
 .report-stats > div { padding: 16px 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
 .report-stats dt { color: var(--muted); font-size: 0.8125rem; font-weight: 800; }
 .report-stats dd { margin: 6px 0 0; font-size: 1.75rem; font-weight: 800; }
 .report-stats small { color: var(--muted); }
 
-.report-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+.report-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20.625rem), 1fr)); gap: 16px; }
 .report-chart { min-width: 0; margin: 0; padding: 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
 .report-chart figcaption { margin-bottom: 16px; font-weight: 800; }
 .report-bars { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }

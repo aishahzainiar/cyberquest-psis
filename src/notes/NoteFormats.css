@@ -156,7 +156,7 @@
 .nf-dex-stage span { position: absolute; inset: 0 0 auto; height: 5px; background: var(--glow); box-shadow: 0 0 18px 5px var(--glow); opacity: 0; animation: nf-line 1s linear; }
 @keyframes nf-scan { from { filter: brightness(0); } 60% { filter: brightness(0); } }
 @keyframes nf-line { from { opacity: 1; top: 0; } to { opacity: 1; top: 100%; } }
-.nf-dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 9px; align-content: start; }
+.nf-dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 9px; align-content: start; }
 .nf-dex-grid button { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 104px; padding: 9px 5px; border: 3px solid transparent; border-radius: 15px; background: #1b0f2e; }
 .nf-dex-grid img { width: 50px; height: 50px; filter: brightness(0) invert(.36); transition: filter .5s; }
 .nf-dex-grid .found img { filter: none; }
@@ -166,7 +166,7 @@
 @container (max-width: 640px) { .nf-dex { grid-template-columns: minmax(0, 1fr); } .nf-dex-screen { min-height: 330px; } }
 
 /* Mystery boxes */
-.nf-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+.nf-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.375rem), 1fr)); gap: 16px; }
 .nf-boxes > * { min-height: 236px; border-radius: 20px; }
 .nf-boxes > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px; border: 2px dashed var(--border); background: var(--surface-2); }
 .nf-boxes > button strong { font-family: var(--display); font-weight: 400; overflow-wrap: anywhere; }

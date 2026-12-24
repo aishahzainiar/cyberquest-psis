@@ -33,7 +33,7 @@
 .train b { display: block; margin-bottom: 5px; color: var(--gold); }
 .train.leaving li > button { border-color: var(--glow); background: #0f5f4a; }
 .train.leaving .engine img { animation: person-hop .5s ease-in-out infinite; }
-.wagon-yard { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.wagon-yard { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 10px; }
 .wagon-yard button { padding: 14px; border: 2px solid var(--border); border-radius: 14px; background: var(--surface); font-size: 1rem; font-weight: 800; }
 .wagon-yard button:hover:enabled { border-color: #ffb86b; }
 

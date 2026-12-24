@@ -38,7 +38,7 @@ span.arena-tag { pointer-events: none; }
 .arena-now { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 2; margin: 0 auto; max-width: 600px; padding: 11px 16px; border: 2px solid var(--gold); border-radius: 16px; background: #0c0920f0; font-weight: 800; line-height: 1.45; text-align: center; pointer-events: none; }
 .arena-now b { margin-right: 6px; color: var(--gold); }
 
-.arena-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.arena-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.125rem, 1fr)); gap: 10px; margin-top: 12px; }
 .arena-choices button { min-height: 54px; padding: 9px 12px; border: 2px solid var(--tone); border-radius: 16px; background: color-mix(in srgb, var(--tone) 24%, #0c0920); color: white; font: inherit; font-weight: 900; line-height: 1.3; }
 .arena-choices button[aria-pressed='true'] { box-shadow: 0 0 0 3px #ffffffc0; }
 .arena-choices button:disabled { opacity: .55; cursor: default; }
@@ -57,7 +57,7 @@ span.arena-tag { pointer-events: none; }
 .arena-place h3 { margin: 0 0 5px; font-size: 1.0625rem; }
 .arena-place p { margin: 0; line-height: 1.5; }
 .arena-place p + p { margin-top: 5px; color: var(--green-text); }
-.arena-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.arena-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.375rem, 1fr)); gap: 10px; }
 .arena-cards button { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 11px 9px; border: 2px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.9375rem; font-weight: 800; line-height: 1.3; }
 .arena-cards img { width: 44px; height: 44px; }
 .arena-cards small { padding: 2px 8px; border-radius: 9px; background: var(--green-soft); color: var(--green-text); font-size: 0.75rem; }

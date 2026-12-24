@@ -41,9 +41,9 @@
 }
 
 /* Every text size is in rem, so this one size sets them all. It grows with the
-   window: 16px up to a small laptop, 18px on a full HD screen, 21px at most. */
+   window: 16px up to a small laptop, 18px on a full HD screen, 26px at most (a browser zoomed out to 50%). */
 html {
-  font-size: clamp(100%, 70% + .375vw, 131%);
+  font-size: clamp(100%, 70% + .375vw, 160%);
   width: 100%;
   min-width: 320px;
   scroll-behavior: smooth;

@@ -52,7 +52,7 @@
 .practice-steps b { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: #0c0920; }
 .practice-text { margin: 0; padding: 18px; border-radius: 16px; background: var(--surface); font-size: 1.125rem; font-weight: 700; line-height: 3.2; }
 .practice-text .practice-slot { margin: 0 6px; line-height: 1.35; }
-.practice-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.practice-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr)); gap: 12px; }
 .practice-boxes section { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 8px; border: 2px dashed var(--border); border-radius: 16px; background: var(--surface); }
 .practice-boxes section > button:first-child { padding: 9px; border: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); font-weight: 900; }
 

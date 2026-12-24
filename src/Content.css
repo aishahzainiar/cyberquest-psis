@@ -2,7 +2,7 @@
 .content-total strong { color: var(--glow); }
 .content-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .content-heading .class-btn, .content-buttons .class-btn { text-decoration: none; }
-.content-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 14px 0 34px; }
+.content-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.625rem, 1fr)); gap: 12px; margin: 14px 0 34px; }
 .content-card { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); text-decoration: none; }
 .content-card:hover { border-color: var(--accent-text); }
 .content-card.done { border-color: var(--green-text); }
@@ -42,7 +42,7 @@
 .content-form input:not([type=checkbox], [type=radio]), .content-form textarea, .content-form select { margin-bottom: 0; font: inherit; font-weight: 500; }
 .content-form textarea { line-height: 1.6; resize: vertical; }
 .content-form .class-message { margin-top: 14px; }
-.value-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 14px; }
+.value-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr)); gap: 0 14px; }
 .value-help { margin: 0 0 14px; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
 .value-list { min-width: 0; margin: 0 0 16px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; }
 .value-list legend { padding: 0 6px; font-size: 0.875rem; font-weight: 800; }
@@ -72,7 +72,7 @@
 .picture-picker { margin-bottom: 14px; }
 .picture-picker > button { display: inline-flex; align-items: center; gap: 9px; }
 .picture-picker > button img { width: 28px; height: 28px; }
-.picture-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px; max-height: 230px; margin-top: 8px; padding: 8px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.picture-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.875rem, 1fr)); gap: 4px; max-height: 230px; margin-top: 8px; padding: 8px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
 .picture-list button { padding: 5px; border: 0; border-radius: 9px; background: none; cursor: pointer; }
 .picture-list button:hover { background: var(--accent-soft); }
 .picture-list img { width: 34px; height: 34px; }
