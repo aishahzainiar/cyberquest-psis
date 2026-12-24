@@ -5,7 +5,7 @@
 
 # Menu and general
 My Dashboard => Papan Pemuka Saya
-Main Page => Halaman Utama
+Home => Laman Utama
 Learning Hub => Hab Pembelajaran
 Learning Path => Laluan Pembelajaran
 Case Study => Kajian Kes
@@ -2952,7 +2952,7 @@ The Pre-Test and the Post-Test use the same questions. Do not change them after 
 # BYTE, the helper in the corner
 What is CYBERQUEST? => Apa itu CYBERQUEST?
 CYBERQUEST is a website to learn cybersecurity like a hero. It has five chapters with notes, case studies and quizzes, and 3D simulations, labs and games to practise. => CYBERQUEST ialah laman web untuk belajar keselamatan siber seperti seorang wira. Ada lima bab dengan nota, kajian kes dan kuiz, serta simulasi 3D, makmal dan permainan untuk berlatih.
-Open the Main Page => Buka Halaman Utama
+Open Home => Buka Laman Utama
 Where do I start? => Di mana saya perlu mula?
 Open the Learning Path => Buka Laluan Pembelajaran
 Why is a step locked? => Kenapa satu langkah terkunci?
@@ -3189,3 +3189,69 @@ Antivirus. Scan files and USB drives before you open them. => Antivirus. Imbas f
 He steals ideas and personal data, and laughs at the rules. => Dia mencuri idea dan data peribadi, dan mentertawakan peraturan.
 Rules? What rules? => Peraturan? Peraturan apa?
 Cyber laws and trained people. Report every crime that you see. => Undang-undang siber dan orang yang terlatih. Laporkan setiap jenayah yang anda lihat.
+
+# The Hero Shop
+Hero Shop => Kedai Hero
+Hero Shop → => Kedai Hero →
+Hats => Topi
+Capes => Jubah
+Frames => Bingkai
+Pets => Haiwan
+Cyber Cap => Topi Siber
+Hero Bow => Reben Hero
+Genius Hat => Topi Genius
+Hacker Headset => Fon Kepala Penggodam
+Guard Helmet => Helmet Pengawal
+White Hat => Topi Putih
+Champion Crown => Mahkota Juara
+Hero Cape => Jubah Hero
+Night Cape => Jubah Malam
+Matrix Cape => Jubah Matriks
+Boss Slayer Cape => Jubah Penewas Boss
+Galaxy Cape => Jubah Galaksi
+Royal Cape => Jubah Diraja
+Neon Ring => Cincin Neon
+Ice Ring => Cincin Ais
+Fire Ring => Cincin Api
+Rainbow Ring => Cincin Pelangi
+Legend Ring => Cincin Legenda
+Pixel Chick => Anak Ayam Piksel
+Hacker Cat => Kucing Penggodam
+Friendly Ghost => Hantu Mesra
+Mini Robot => Robot Mini
+Code Unicorn => Unikorn Kod
+Firewall Dragon => Naga Firewall
+Buy {} for {#} coins? => Beli {} dengan {} syiling?
+{} is yours! Looking good, Cyber Hero! => {} milik anda! Bergaya sungguh, Wira Siber!
+Students buy these things with coins. You can wear everything for free. => Pelajar membeli barang ini dengan syiling. Anda boleh memakai semuanya secara percuma.
+Every XP is also one coin. Your XP and badges stay when you buy something! => Setiap XP juga bernilai satu syiling. XP dan lencana anda kekal walaupun anda membeli!
+Opening the shop... => Membuka kedai...
+coins => syiling
++{#} coins => +{} syiling
+Tap something to try it on. => Tekan satu barang untuk mencubanya.
+Defeat a => Tewaskan
+to unlock it. => untuk membukanya.
+You need {#} more coins. => Anda perlu {} syiling lagi.
+Buy => Beli
+Wear => Pakai
+Take off => Tanggalkan
+Your hero has a new look! => Hero anda ada gaya baharu!
+Taken off. => Sudah ditanggalkan.
+Kinds of items => Jenis barang
+Wearing => Sedang dipakai
+Free for staff => Percuma untuk staf
+Yours => Milik anda
+How to earn coins => Cara mendapat syiling
+1 XP = 1 coin, for everything that you learn and play. => 1 XP = 1 syiling, untuk semua yang anda belajar dan main.
+A defeated => Setiap
+gives 50 coins. => yang tewas memberi 50 syiling.
+Buying does not change your XP, badges or place on the leaderboard. => Membeli tidak mengubah XP, lencana atau tempat anda di papan kedudukan.
+Only students buy items. => Hanya pelajar membeli barang.
+You already have this item. => Anda sudah ada barang ini.
+Buy this item first. => Beli barang ini dahulu.
+Defeat a Class Boss first to unlock this item. => Tewaskan Boss Kelas dahulu untuk membuka barang ini.
+You do not have enough coins yet. => Syiling anda belum cukup.
+What is the Hero Shop? => Apa itu Kedai Hero?
+Buy hats, capes, frames and pets for your hero. Every XP is also one coin, and buying never takes your XP away. => Beli topi, jubah, bingkai dan haiwan untuk hero anda. Setiap XP juga bernilai satu syiling, dan membeli tidak mengurangkan XP anda.
+Open the Hero Shop => Buka Kedai Hero
+Hero Zone => Zon Hero

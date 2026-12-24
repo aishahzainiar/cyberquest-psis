@@ -81,7 +81,7 @@ function Room({ roomId }) {
           <img className="room-picture" src={pictureUrl(theme.picture)} alt="" />
           <h1>{theme.title}</h1>
           <p>{theme.about}</p>
-          <div className="room-me"><Avatar picture={me.avatar} color={me.avatar_color} size={56} /><strong>You are in, {playerName(me.name)}!</strong></div>
+          <div className="room-me"><Avatar picture={me.avatar} color={me.avatar_color} outfit={me.outfit} size={56} /><strong>You are in, {playerName(me.name)}!</strong></div>
           <p>Wait for your lecturer to start. {state.player_count} student{state.player_count === 1 ? '' : 's'} joined.</p>
         </section>
       )}
@@ -89,7 +89,7 @@ function Room({ roomId }) {
       {playing && (
         <>
           <div className="room-score">
-            <Avatar picture={me.avatar} color={me.avatar_color} size={40} />
+            <Avatar picture={me.avatar} color={me.avatar_color} outfit={me.outfit} size={40} />
             <strong>{state.score} {theme.unit}</strong>
             <span>Rank {me.rank} of {state.player_count}</span>
             {state.homework && <span>✅ {state.solved} of {state.question_count} solved</span>}

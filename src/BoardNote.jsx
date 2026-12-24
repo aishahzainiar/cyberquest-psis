@@ -13,7 +13,7 @@ export default function BoardNote({ note, manage, onLike, onEdit, onDelete }) {
       {note.link && <a href={note.link} target="_blank" rel="noopener noreferrer nofollow" translate="no">🔗 {note.link.replace(/^https?:\/\/(www\.)?/i, '')}</a>}
       <div className="note-foot">
         <span className="note-author">
-          {!hidden && <Avatar picture={note.avatar} color={note.avatar_color} size={26} />}
+          {!hidden && <Avatar picture={note.avatar} color={note.avatar_color} outfit={note.outfit} size={26} />}
           {hidden ? <small>{note.mine ? 'You' : 'Secret Hero'}</small>
             : note.full_name ? <small translate="no">{note.by_staff ? '👩‍🏫 ' : ''}{note.full_name}</small>
               : <small>{playerName(note.username)}</small>}

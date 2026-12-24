@@ -47,7 +47,7 @@ export function RoomTracks({ players, theme }) {
           <span className="track-rank">{player.rank}</span>
           <div className="track">
             <i style={{ width: `${(player.score / best) * 100}%` }}></i>
-            <Avatar picture={player.avatar} color={player.avatar_color} size={34} />
+            <Avatar picture={player.avatar} color={player.avatar_color} outfit={player.outfit} size={34} />
             <strong>{playerName(player.name)}{player.is_me && <em>You</em>}</strong>
           </div>
           <b>{player.score} <small>{theme.unit}</small></b>
@@ -65,7 +65,7 @@ export function RoomPodium({ players, theme }) {
       <ol className="board-podium">
         {players.slice(0, 3).map((player, i) => (
           <li key={player.id ?? i} className={`place-${i + 1} ${player.is_me ? 'me' : ''}`}>
-            <Avatar picture={player.avatar} color={player.avatar_color} size={i === 0 ? 96 : 76} />
+            <Avatar picture={player.avatar} color={player.avatar_color} outfit={player.outfit} size={i === 0 ? 96 : 76} />
             <strong>{playerName(player.name)}{player.is_me && <em>You</em>}</strong>
             <div className="podium-step">
               <span role="img" aria-label={`Rank ${player.rank}`}>{MEDALS[player.rank]}</span>

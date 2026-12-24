@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from './context/AuthContext'
 import { bossOf } from './bosses'
 import { fetchBoss, healthLeft } from './lib/boss'
 import { fetchRewards, REWARDS_CHANGED } from './lib/rewards'
@@ -11,6 +12,7 @@ const JUST_NOW = 120000 // an older reward is shown without a sound
 
 // Shows the XP earned for one event, and any badge that XP unlocked.
 export default function RewardNotice({ studentId, eventKey }) {
+  const { profile } = useAuth()
   const [rewards, setRewards] = useState(null)
   const [isNew, setIsNew] = useState(false)
   const [boss, setBoss] = useState(null) // the Class Boss that this XP has just hit
@@ -45,6 +47,7 @@ export default function RewardNotice({ studentId, eventKey }) {
           <Link to="/student/boss">Class Boss →</Link>
         </strong>
       )}
+      {isNew && profile?.outfit && <strong>🪙 +{event.xp_earned} coins <Link to="/student/shop">Hero Shop →</Link></strong>}
       <Link to="/student/achievements">View my badges →</Link>
     </p>
   )

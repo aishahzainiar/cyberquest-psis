@@ -94,7 +94,7 @@ function Fight({ boss, isStudent }) {
           <p>{boss.heroes.length} of {boss.students} students have hit the boss this week.</p>
           <ul className="boss-heroes">
             {heroes.map((hero, i) => (
-              <li key={i} className={hero.is_me ? 'me' : ''}><Avatar picture={hero.avatar} color={hero.avatar_color} size={52} /><HeroName hero={hero} /></li>
+              <li key={i} className={hero.is_me ? 'me' : ''}><Avatar picture={hero.avatar} color={hero.avatar_color} outfit={hero.outfit} size={52} /><HeroName hero={hero} /></li>
             ))}
             {boss.heroes.length > MOST_HEROES && <li className="boss-more">+{boss.heroes.length - MOST_HEROES}</li>}
           </ul>
@@ -106,7 +106,7 @@ function Fight({ boss, isStudent }) {
           <ul className="boss-hits">
             {boss.hits.map((hit, i) => (
               <li key={i}>
-                <Avatar picture={hit.avatar} color={hit.avatar_color} size={36} />
+                <Avatar picture={hit.avatar} color={hit.avatar_color} outfit={hit.outfit} size={36} />
                 <span><HeroName hero={hit} /><small>{SOURCES[hit.source] ?? SOURCES.bonus} · {dueText(hit.at)}</small></span>
                 <strong>−{hit.damage}</strong>
               </li>

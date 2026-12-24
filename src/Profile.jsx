@@ -80,7 +80,7 @@ function ProfileForm() {
   return (
     <form className="class-form profile-form" onSubmit={handleSave}>
       <div className="profile-preview">
-        <Avatar picture={picture} color={color} size={96} />
+        <Avatar picture={picture} color={color} size={96} outfit={profile.outfit} />
         <div>
           <h2>{username.trim() || profile.full_name}</h2>
           <p>{profile.full_name}{profile.user_id_number && ` · ${profile.user_id_number}`}</p>

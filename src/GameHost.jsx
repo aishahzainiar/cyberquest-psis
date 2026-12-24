@@ -64,7 +64,7 @@ function Host({ roomId }) {
             <ul className="room-players">
               {players.map((player) => (
                 <li key={player.id}>
-                  <Avatar picture={player.avatar} color={player.avatar_color} size={38} />
+                  <Avatar picture={player.avatar} color={player.avatar_color} outfit={player.outfit} size={38} />
                   <strong>{playerName(player.name)}</strong>
                   <button type="button" disabled={busy} aria-label={`Remove ${playerName(player.name)}`} title="Remove" onClick={() => run('remove', { p_player: player.id })}>✕</button>
                 </li>

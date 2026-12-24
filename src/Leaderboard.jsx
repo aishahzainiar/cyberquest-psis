@@ -110,7 +110,7 @@ export default function Leaderboard() {
           <ol className="board-podium">
             {ranked.slice(0, 3).map((row, index) => (
               <li key={index} className={`place-${index + 1} ${row.is_me ? 'me' : ''}`}>
-                <Avatar picture={row.avatar} color={row.avatar_color} size={index === 0 ? 96 : 76} />
+                <Avatar picture={row.avatar} color={row.avatar_color} outfit={row.outfit} size={index === 0 ? 96 : 76} />
                 <StudentName row={row} />
                 <div className="podium-step">
                   <span role="img" aria-label={`Rank ${row.rank}`}>{MEDALS[row.rank]}</span>
@@ -126,7 +126,7 @@ export default function Leaderboard() {
               {ranked.slice(3).map((row, index) => (
                 <li key={index} className={row.is_me ? 'me' : ''}>
                   <span className="board-rank" aria-label={`Rank ${row.rank}`}>{row.rank}</span>
-                  <Avatar picture={row.avatar} color={row.avatar_color} />
+                  <Avatar picture={row.avatar} color={row.avatar_color} outfit={row.outfit} />
                   <StudentName row={row} />
                   <small>{badgeText(row.badges)}</small>
                   <b>{row.xp} XP</b>

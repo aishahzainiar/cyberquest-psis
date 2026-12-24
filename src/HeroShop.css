@@ -1,0 +1,46 @@
+.shop { display: grid; grid-template-columns: minmax(250px, 20rem) minmax(0, 1fr); align-items: start; gap: 24px; }
+.coin { width: 1.35em; height: 1.35em; vertical-align: -0.3em; }
+.shop-stage { position: sticky; top: 24px; display: grid; justify-items: center; gap: 14px; padding: 20px; border: 2px solid var(--accent); border-radius: 26px; background: radial-gradient(circle at 50% 42%, #7c3aed8c, transparent 58%), linear-gradient(#21103f, #100a26); text-align: center; }
+.shop-coins { justify-self: end; margin: 0; padding: 6px 15px; border-radius: 20px; background: var(--gold-soft); color: var(--gold-text); font-weight: 800; }
+.shop-coins strong { margin-left: 6px; font-family: var(--display); font-weight: 400; font-size: 1.375rem; }
+.shop-hero { padding: 62px 44px 34px; }
+/* The shop has this room for every item, so nothing moves when the hero tries one on. */
+.shop .hero-look { margin: 0 !important; }
+.shop-choice { display: grid; justify-items: center; gap: 10px; width: 100%; min-width: 0; }
+.shop-choice h2, .shop-choice p { max-width: 100%; margin: 0; overflow-wrap: anywhere; }
+.shop-choice h2 { font-family: var(--display); font-weight: 400; font-size: 1.375rem; }
+.shop-price { color: var(--gold-text); font-weight: 900; }
+.shop-choice .shop-price { margin-left: 12px; }
+.shop-price .coin { margin-right: 4px; }
+.shop-need { color: var(--red-text); font-weight: 800; }
+.shop-need a, .shop-earn a { color: var(--green-text); font-weight: 800; }
+.shop-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+
+.shop-slots { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
+.shop-slots [aria-pressed=true] { border-color: var(--accent-text); background: var(--accent); color: white; }
+.shop-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 14px; margin: 0 0 22px; padding: 0; list-style: none; }
+.shop-items button { display: grid; justify-items: center; align-content: start; gap: 6px; width: 100%; height: 100%; padding: 14px 8px; border: 2px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: transform .15s, border-color .15s; }
+.shop-items button:hover { border-color: var(--accent-text); transform: translateY(-3px); }
+.shop-items button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.shop-items button[aria-pressed=true] { border-color: var(--gold); background: var(--surface-2); box-shadow: 0 0 20px #ffd16633; }
+.shop-items .owned { border-color: #45e6a870; }
+.shop-items strong { text-align: center; }
+.shop-try { padding: 32px 22px 18px; }
+.shop-items small { color: var(--muted); font-size: 0.875rem; font-weight: 800; }
+.shop-items small.shop-price { color: var(--gold-text); }
+.shop-items small.on { color: var(--green-text); }
+.shop-earn { padding: 18px 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.shop-earn h2 { margin: 0 0 8px; font-size: 1.125rem; }
+.shop-earn ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+
+/* The hero stays in view above the shelves. */
+@media (max-width: 860px) {
+  .shop { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .shop-stage { top: 78px; z-index: 5; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 10px 14px; border-radius: 20px; background: linear-gradient(100deg, #3a1d75, #150d30); text-align: left; }
+  .shop-hero { grid-row: 1 / 3; padding: 34px 20px 16px 22px; zoom: .55; }
+  .shop-coins { padding: 3px 12px; }
+  .shop-choice { justify-items: start; gap: 6px; }
+  .shop-choice h2 { display: none; }
+  .shop-buttons { justify-content: flex-start; }
+  .shop-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

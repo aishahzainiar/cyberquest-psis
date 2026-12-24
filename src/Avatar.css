@@ -1,0 +1,21 @@
+/* The things from the Hero Shop around a round picture. All sizes are parts of the picture. */
+.hero-look { position: relative; display: inline-grid; flex-shrink: 0; isolation: isolate; }
+.hero-look > :is(.hero-hat, .hero-pet, .hero-cape, .hero-frame) { position: absolute; pointer-events: none; }
+.hero-look > .avatar { position: relative; }
+.hero-look > .hero-hat { left: 50%; max-width: none; height: auto; transform: translateX(-50%); filter: drop-shadow(0 2px 2px #0008); }
+.hero-look > .hero-pet { right: -16%; bottom: -10%; width: 46%; height: auto; filter: drop-shadow(0 2px 3px #000a); }
+
+.hero-cape { z-index: -2; inset: 14% -26% -20%; background: linear-gradient(#ff4d6d, #a3123a); clip-path: polygon(28% 0, 72% 0, 84% 30%, 100% 90%, 84% 84%, 68% 96%, 50% 87%, 32% 96%, 16% 84%, 0 90%, 16% 30%); }
+.cape-night { background: linear-gradient(#5b7cff, #1b1f73); }
+.cape-matrix { background: repeating-linear-gradient(90deg, #0a3d25 0 7%, #35f08d 7% 9%), #0a3d25; }
+.cape-slayer { background: repeating-linear-gradient(-60deg, #30081f 0 12%, #ff3d6e 12% 17%); }
+.cape-galaxy { background: radial-gradient(circle at 20% 70%, #fff 0 2%, transparent 3%), radial-gradient(circle at 82% 60%, #fff 0 2%, transparent 3%), radial-gradient(circle at 70% 88%, #ffd166 0 2%, transparent 3%), linear-gradient(120deg, #1b1258, #8a2be2 50%, #ff5fc4); }
+.cape-royal { background: linear-gradient(90deg, #ffd166 0 10%, transparent 10% 90%, #ffd166 90%), linear-gradient(#a24bff, #4a1290); }
+
+.hero-frame { z-index: -1; inset: -8%; border-radius: 50%; background: #45e6a8; box-shadow: 0 0 10px #45e6a8a6; }
+.frame-ice { background: conic-gradient(#e8fbff, #41c7ff, #e8fbff, #2b7bff, #e8fbff); box-shadow: 0 0 12px #41c7ffb3; }
+.frame-fire { background: conic-gradient(#ffd166, #ff3d00, #ffb300, #ff3d00, #ffd166, #ff3d00, #ffd166); box-shadow: 0 0 14px #ff5a1fcc; animation: frame-turn 5s linear infinite; }
+.frame-rainbow { background: conic-gradient(#ff4d6d, #ffd166, #45e6a8, #41c7ff, #a24bff, #ff4d6d); box-shadow: 0 0 14px #a24bffa6; animation: frame-turn 6s linear infinite; }
+.frame-legend { inset: -11%; background: repeating-conic-gradient(#fff3c4 0 4%, #ffb300 4% 9%, #a86400 9% 12.5%); box-shadow: 0 0 20px #ffd166d9; animation: frame-turn 14s linear infinite; }
+@keyframes frame-turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .hero-frame { animation: none; } }

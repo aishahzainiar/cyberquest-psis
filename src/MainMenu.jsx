@@ -98,6 +98,10 @@ export default function MainMenu() {
   const home = `/${mine?.role ?? 'student'}`
   const manage = MANAGE[mine?.role] ?? []
   const groups = [
+    ['Hero Zone', [
+      ['/student/shop', '🛒 Hero Shop'],
+      ['/student/boss', '⚔️ Class Boss'],
+    ]],
     ['Practice', [
       ['/student/scenes', '🎬 3D Simulations'],
       ['/student/quiz-games', '🧩 Quiz Games'],
@@ -105,7 +109,6 @@ export default function MainMenu() {
       [`${home}/simulators`, '🖥️ Tool Simulator'],
       ['/student/games', '🎮 Cyber Games'],
       ['/student/join', '🎯 Join Class Game'],
-      ['/student/boss', '⚔️ Class Boss'],
       // Staff have the boards in their own part of the menu.
       ...(manage.length > 0 ? [] : [['/student/boards', '📌 Class Boards']]),
     ]],
@@ -142,7 +145,7 @@ export default function MainMenu() {
       {mine && (
         <>
           <NavLink className="profile-link" to={`${home}/profile`}>
-            <Avatar picture={mine.avatar} color={mine.avatar_color} />
+            <Avatar picture={mine.avatar} color={mine.avatar_color} outfit={mine.outfit} />
             <div>
               <strong>{mine.username || mine.full_name}</strong>
               <small>Edit Profile</small>
@@ -153,8 +156,8 @@ export default function MainMenu() {
       )}
 
       <p className="sidebar-label">START</p>
-      <MenuLink to={home} end>🏠 My Dashboard</MenuLink>
-      <MenuLink to="/" end>🌐 Main Page</MenuLink>
+      <MenuLink to="/" end>🏠 Home</MenuLink>
+      <MenuLink to={home} end>📋 My Dashboard</MenuLink>
       <LearningHub />
 
       {groups.map(([name, links]) => (
