@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
+import { useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { labError } from './lib/labErrors'
-import ChapterGroups from './ChapterGroups'
-import { subtopicOf } from './syllabus'
-import { pictureUrl } from './noteArt'
+import ChapterDoors, { ChapterTile } from './ChapterDoors'
 import './App.css'
 import './Student.css'
 import './Labs.css'
@@ -26,6 +24,13 @@ async function fetchLabs(studentId) {
       solved: answers.data.filter((row) => row.lab_id === lab.id).length,
     })),
   }
+}
+
+const isDone = (lab) => lab.total > 0 && lab.solved === lab.total
+
+function progress(labs) {
+  const done = labs.filter(isDone).length
+  return { text: `${done} of ${labs.length} labs done`, part: done / labs.length }
 }
 
 export default function LabHub() {
@@ -55,34 +60,18 @@ export default function LabHub() {
       {data?.labs?.length === 0 && <p>Labs are coming soon.</p>}
 
       {data?.labs && (
-        <ChapterGroups items={data.labs} className="lab-grid">
+        <ChapterDoors place="labs" items={data.labs} status={progress}>
           {(lab) => {
-            const done = lab.total > 0 && lab.solved === lab.total
+            const done = isDone(lab)
             return (
-              <article className="topic-card" key={lab.id}>
-                <div className={`topic-art ${lab.color}`}>
-                  <span className="topic-number">{lab.subtopic}</span>
-                  <img className="topic-hero" src={pictureUrl(lab.picture)} alt="" />
-                </div>
-                <div className="topic-info">
-                  <h3>{lab.title}</h3>
-                  <p className="lab-tagline">{lab.tagline}</p>
-                  <ul className="lab-facts">
-                    <li>{lab.level}</li>
-                    <li>About {lab.minutes} min</li>
-                    <li>{subtopicOf(lab.subtopic).name}</li>
-                    <li>{lab.xp_reward} XP</li>
-                  </ul>
-                  <div className="progress-row"><span>Tasks</span><strong>{lab.solved} of {lab.total}</strong></div>
-                  <div className="progress-track"><span style={{ width: `${lab.total ? (lab.solved / lab.total) * 100 : 0}%` }}></span></div>
-                  <Link className={`topic-btn ${done ? 'done' : ''}`} to={`/student/labs/${lab.id}`}>
-                    {done ? '✓ Open Again' : lab.solved > 0 ? 'Continue Lab →' : 'Start Lab →'}
-                  </Link>
-                </div>
-              </article>
+              <ChapterTile
+                key={lab.id} {...lab} to={`/student/labs/${lab.id}`} done={done} part={lab.total ? lab.solved / lab.total : 0}
+                facts={[lab.level, `${lab.minutes} min`, `${lab.xp_reward} XP`]}
+                action={done ? '✓ Open Again' : lab.solved > 0 ? 'Continue Lab →' : 'Start Lab →'}
+              />
             )
           }}
-        </ChapterGroups>
+        </ChapterDoors>
       )}
     </>
   )

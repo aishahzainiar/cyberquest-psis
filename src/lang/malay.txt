@@ -1856,7 +1856,6 @@ Press ▶ or tap a model to begin. => Tekan ▶ atau tekan satu model untuk mula
 Could not load the simulation. You can go on with the notes. => Simulasi tidak dapat dimuatkan. Anda boleh teruskan nota.
 How to stay safe => Cara kekal selamat
 {#} simulations => {} simulasi
-See the simulations of all chapters => Lihat simulasi semua bab
 
 # Inbox
 Inbox => Peti Masuk
@@ -2694,3 +2693,5 @@ You opened everything. Well done! => Anda sudah buka semuanya. Syabas!
 Good! {#} of {#} opened. => Bagus! {} daripada {} dibuka.
 Yes! That is right! => Ya! Betul!
 Not that one. Try again, I believe in you! => Bukan yang itu. Cuba lagi, saya yakin dengan anda!
+Tap a chapter to open it => Tekan satu bab untuk membukanya
+{#} of {#} labs done => {} daripada {} makmal siap

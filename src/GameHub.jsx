@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
-import { pictureUrl } from './noteArt'
+import { useOutletContext } from 'react-router-dom'
 import { fetchBestStars } from './lib/gameScores'
-import ChapterGroups from './ChapterGroups'
+import ChapterDoors, { ChapterTile } from './ChapterDoors'
 import { ALL_GAMES } from './games'
 import './App.css'
 import './Student.css'
@@ -18,6 +17,12 @@ export default function GameHub() {
     return () => { mounted = false }
   }, [profile.id])
 
+  function progress(games) {
+    const won = games.reduce((sum, { id }) => sum + (best[id] ?? 0), 0)
+    const all = games.reduce((sum, { levels }) => sum + levels * 3, 0)
+    return { text: `⭐ ${won} of ${all} stars`, part: won / all }
+  }
+
   return (
     <>
       <header className="admin-header">
@@ -28,23 +33,16 @@ export default function GameHub() {
         </div>
       </header>
 
-      <ChapterGroups items={ALL_GAMES}>
+      <ChapterDoors place="games" items={ALL_GAMES} status={progress}>
         {(game) => (
-          <article className="topic-card" key={game.id}>
-            <div className={`topic-art ${game.color}`}>
-              <span className="topic-number">{game.subtopic}</span>
-              {game.is3d && <span className="game-3d">{['comet', 'justice', 'tricks', 'radar'].includes(game.id) ? '3D + AR' : '3D'}</span>}
-              <img className="topic-hero" src={pictureUrl(game.picture)} alt="" />
-            </div>
-            <div className="topic-info">
-              <h3>{game.title}</h3>
-              <p className="game-tagline">{game.tagline}</p>
-              <p className="game-best">{best[game.id] ? `🏆 Best ${best[game.id]} of ${game.levels * 3} stars` : `⭐ Win up to ${game.levels * 3} stars`}</p>
-              <Link className="topic-btn" to={`/student/games/${game.path}`}>{best[game.id] ? 'Play Again →' : 'Play Now →'}</Link>
-            </div>
-          </article>
+          <ChapterTile
+            key={game.id} {...game} to={`/student/games/${game.path}`}
+            badge={game.is3d ? (['comet', 'justice', 'tricks', 'radar'].includes(game.id) ? '3D + AR' : '3D') : undefined}
+            facts={[best[game.id] ? `🏆 Best ${best[game.id]} of ${game.levels * 3} stars` : `⭐ Win up to ${game.levels * 3} stars`]}
+            action={best[game.id] ? 'Play Again →' : 'Play Now →'}
+          />
         )}
-      </ChapterGroups>
+      </ChapterDoors>
     </>
   )
 }

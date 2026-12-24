@@ -1,0 +1,86 @@
+/* The chapters of the simulations, labs and games: five doors in a row, and a dropdown below them. */
+.doors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.doors .is-purple, .is-purple.door-drop { --tone: #a78bfa; --deep: #4c1d95; }
+.doors .is-pink, .is-pink.door-drop { --tone: #f472b6; --deep: #831843; }
+.doors .is-cyan, .is-cyan.door-drop { --tone: #22d3ee; --deep: #0c4a6e; }
+.doors .is-mint, .is-mint.door-drop { --tone: #34d399; --deep: #065f46; }
+.doors .is-yellow, .is-yellow.door-drop { --tone: #fbbf24; --deep: #78350f; }
+
+.door { grid-row: 1; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border: 2px solid color-mix(in srgb, var(--tone) 38%, transparent); border-radius: 22px; background: radial-gradient(circle at 50% 26%, color-mix(in srgb, var(--tone) 34%, transparent), transparent 62%), linear-gradient(180deg, var(--deep), #120b26 74%); color: white; text-align: center; cursor: pointer; transition: transform .25s, border-color .25s, box-shadow .25s, opacity .25s; animation: door-in .5s calc(var(--at) * 70ms) backwards cubic-bezier(.2, 1.3, .5, 1); }
+.door:hover { transform: translateY(-6px); border-color: var(--tone); box-shadow: 0 14px 34px color-mix(in srgb, var(--tone) 38%, transparent); }
+.door:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.door.is-open { border-color: var(--tone); box-shadow: 0 0 30px color-mix(in srgb, var(--tone) 55%, transparent); }
+.has-open .door:not(.is-open) { opacity: .72; }
+.has-open .door:not(.is-open):is(:hover, :focus-visible) { opacity: 1; }
+@keyframes door-in { from { opacity: 0; transform: translateY(26px) scale(.92); } }
+
+.door-stage { position: relative; display: block; height: 205px; transition: height .3s ease; }
+.has-open .door-stage { height: 84px; }
+.door-stage .hero-3d { position: absolute; inset: 0; }
+.door-ring { position: absolute; left: 50%; top: 54%; width: 150px; aspect-ratio: 1; margin: -75px; border: 2px dashed color-mix(in srgb, var(--tone) 70%, transparent); border-radius: 50%; box-shadow: 0 0 26px color-mix(in srgb, var(--tone) 45%, transparent), inset 0 0 26px color-mix(in srgb, var(--tone) 35%, transparent); animation: door-spin 18s linear infinite; }
+.has-open .door-ring { width: 76px; margin: -38px; }
+.door.is-open .door-ring { border-style: solid; border-color: var(--tone) transparent; animation-duration: 3s; }
+@keyframes door-spin { to { transform: rotate(1turn); } }
+
+.door-words { position: relative; display: flex; flex: 1; flex-direction: column; gap: 5px; padding: 10px 10px 30px; background: linear-gradient(180deg, transparent, #120b26 16px); }
+.door-words small { color: var(--tone); font-size: 0.75rem; font-weight: 900; letter-spacing: 1.5px; }
+.door-words strong { font-family: var(--display); font-size: 0.9375rem; font-weight: 400; line-height: 1.35; overflow-wrap: break-word; }
+.door-status { margin-top: auto; padding-top: 3px; color: #cfc8e8; font-size: 0.8125rem; font-weight: 800; }
+.door-bar { display: block; height: 5px; overflow: hidden; border-radius: 5px; background: #ffffff24; }
+.door-bar i { display: block; height: 100%; border-radius: inherit; background: var(--tone); }
+.door-arrow { position: absolute; left: 0; right: 0; bottom: 3px; color: var(--tone); font-size: 1.25rem; line-height: 1.2; transition: transform .3s; }
+.door:hover .door-arrow { transform: translateY(2px); }
+.door.is-open .door-arrow { transform: rotate(180deg); }
+
+/* An open door makes room for its dropdown. */
+@media (min-width: 1051px) {
+  .doors.has-open { gap: 12px; margin-top: 12px; }
+  .has-open .door-words { gap: 2px; padding: 4px 8px 20px; }
+  .has-open .door-words strong { font-size: 0.8125rem; line-height: 1.25; }
+  .has-open .door-status { font-size: 0.75rem; }
+  .has-open .door-arrow { bottom: 0; font-size: 1rem; }
+}
+
+/* The dropdown, with a beam from the open door. */
+.door-drop { grid-row: 2; grid-column: 1 / -1; position: relative; min-width: 0; padding: 12px; border: 2px solid var(--tone); border-radius: 22px; background: radial-gradient(circle at calc((var(--at) + .5) * 20%) 0, color-mix(in srgb, var(--tone) 26%, transparent), transparent 46%), #150d2cf2; box-shadow: 0 0 34px color-mix(in srgb, var(--tone) 30%, transparent); transform-origin: calc((var(--at) + .5) * 20%) 0; animation: door-drop .38s cubic-bezier(.2, 1.15, .4, 1); }
+.door-drop::before { content: ''; position: absolute; left: calc((var(--at) + .5) * 20%); top: -13px; width: 30px; height: 12px; margin-left: -15px; background: var(--tone); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+@keyframes door-drop { from { opacity: 0; transform: translateY(-22px) scale(.96, .6); } }
+.door-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 9px; }
+
+.door-tile { position: relative; display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 11px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent); border-radius: 16px; background: linear-gradient(110deg, color-mix(in srgb, var(--deep) 62%, transparent), #1d1438 62%); color: var(--text); text-align: left; transition: transform .18s, border-color .18s, box-shadow .18s; animation: tile-in .4s .12s backwards; }
+.door-tile:hover, .door-tile:focus-visible { transform: translateY(-3px); border-color: var(--tone); box-shadow: 0 8px 22px color-mix(in srgb, var(--tone) 32%, transparent); }
+.door-tile:focus-visible { outline: 2px solid var(--gold); }
+@keyframes tile-in { from { opacity: 0; transform: translateY(14px); } }
+.door-picture { display: grid; justify-items: center; gap: 2px; }
+.door-picture img { width: 50px; height: 50px; object-fit: contain; filter: drop-shadow(0 5px 6px #00000070); transition: transform .25s; }
+.door-tile:hover .door-picture img { transform: scale(1.18) rotate(-7deg); }
+.door-picture small { color: var(--tone); font-size: 0.75rem; font-weight: 900; }
+.door-about { display: grid; gap: 3px; min-width: 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.35; overflow-wrap: anywhere; }
+.door-about strong { color: white; font-size: 0.9688rem; line-height: 1.25; }
+.door-about em { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: var(--tone); color: #120b26; font-size: 0.6875rem; font-style: normal; font-weight: 900; vertical-align: 2px; white-space: nowrap; }
+.door-facts { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--tone); font-size: 0.75rem; }
+.door-go { position: absolute; left: 44px; top: calc(50% + 2px); display: grid; place-items: center; width: 24px; height: 24px; box-shadow: 0 0 0 3px #1d1438; border-radius: 50%; background: var(--tone); color: #120b26; font-size: 0.625rem; font-weight: 900; }
+.door-tile.is-done .door-go { background: var(--green-soft); color: var(--green-text); }
+.door-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.doors-hint { grid-column: 1 / -1; margin: 6px 0 0; color: var(--muted); text-align: center; font-weight: 800; }
+
+/* On smaller screens the doors are below each other, and every dropdown is below its own door. */
+@media (max-width: 1050px) {
+  .doors { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .door, .door-drop { grid-row: auto; }
+  .door { flex-direction: row; align-items: stretch; text-align: left; }
+  .door:hover { transform: none; }
+  .door-stage, .has-open .door-stage { flex: 0 0 104px; height: auto; min-height: 92px; }
+  .door-ring, .has-open .door-ring { width: 82px; margin: -41px; }
+  .door-words { justify-content: center; gap: 3px; padding: 10px 42px 10px 10px; background: none; }
+  .door-status { margin: 0; }
+  .door-arrow { left: auto; right: 14px; top: 50%; bottom: auto; margin-top: -15px; font-size: 1.5rem; }
+  .door-drop { padding: 12px; transform-origin: 50% 0; background: #150d2cf2; }
+  .door-tile { grid-template-columns: 58px minmax(0, 1fr) 34px; padding: 9px 10px; }
+  .door-go { position: static; width: 34px; height: 34px; box-shadow: none; font-size: 0.875rem; }
+  .door-drop::before { left: 52px; top: -13px; height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door, .door-ring, .door-drop, .door-tile { animation: none; }
+  .door, .door-stage, .door-arrow, .door-tile, .door-picture img { transition: none; }
+}
