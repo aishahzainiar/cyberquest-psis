@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { fetchJourney } from './lib/journey'
 import { fetchRewards } from './lib/rewards'
+import TestCard from './TestCard'
 import XpProgress from './XpProgress'
 import TopicArt from './TopicArt'
 import HomeworkList from './HomeworkList'
@@ -97,6 +98,7 @@ export default function LearningPath() {
                 </div>
               </article>
             ))}
+            <TestCard />
           </div>
         </>
       )}

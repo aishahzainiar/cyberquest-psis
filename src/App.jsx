@@ -9,7 +9,7 @@ import Login from './Login'
 import Register from './Register'
 import { Link, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { pictureUrl } from './noteArt'
-import { topicCards } from './topicCards'
+import { testCard, topicCards } from './topicCards'
 import { CHAPTERS } from './syllabus'
 import TopicArt from './TopicArt'
 import HeroTest from './HeroTest'
@@ -57,6 +57,8 @@ import MyActivity from './MyActivity'
 import AdminDashboard from './AdminDashboard'
 import MyClasses from './MyClasses'
 import LearningPath from './LearningPath'
+import TestHub from './TestHub'
+import TestPlay from './TestPlay'
 import ClassRoom from './ClassRoom'
 import MyBoards from './MyBoards'
 import BoardEditor from './BoardEditor'
@@ -150,14 +152,16 @@ function HomePage() {
             </div>
 
             <div className="topic-grid centered">
-              {topicCards.map((topic) => (
+              {[...topicCards, testCard].map((topic) => (
                 <article className="topic-card with-about" key={topic.number}>
                   <TopicArt number={topic.number} />
                   <div className="topic-info">
-                    <span className="topic-label">CHAPTER {topic.number}</span>
+                    <span className="topic-label">{topic === testCard ? 'PRE-TEST TO POST-TEST' : `CHAPTER ${topic.number}`}</span>
                     <h3>{topic.title}</h3>
                     <p>{topic.about}</p>
-                    <Link className="topic-btn" to={`/student/topics/${topic.number}`}>Start Learning →</Link>
+                    {topic === testCard
+                      ? <Link className="topic-btn" to="/student/tests">Open the Test Zone →</Link>
+                      : <Link className="topic-btn" to={`/student/topics/${topic.number}`}>Start Learning →</Link>}
                   </div>
                 </article>
               ))}
@@ -256,6 +260,8 @@ function App() {
           <Route path="survey/:topicNumber/:phase" element={<SurveyPage key={pathname} />} />
           <Route path="missions" element={<Navigate to="/student" replace />} />
           <Route path="missions/:missionId" element={<MissionPlay />} />
+          <Route path="tests" element={<TestHub />} />
+          <Route path="tests/:testId" element={<TestPlay key={pathname} />} />
           <Route path="quiz-games" element={<PracticeHub />} />
           <Route path="quiz-games/:topicNumber/:level" element={<PracticePlay />} />
           <Route path="scenes" element={<SceneHub />} />

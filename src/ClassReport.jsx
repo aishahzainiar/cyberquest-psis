@@ -1,4 +1,6 @@
-import { bandsOf, GENDER, lastOf, logOf, logOfAll, mean, pathOf, percentText, sum, when } from './lib/reports'
+import { bandsOf, GENDER, growthOf, lastOf, logOf, logOfAll, mean, pathOf, percentText, sum, when } from './lib/reports'
+import TestGrowth from './TestGrowth'
+import TestCompare from './TestCompare'
 import { Bars, Columns, Pairs, Section, Stats } from './ReportCharts'
 
 const HELP = 50 // percent
@@ -78,8 +80,9 @@ function ActivityTable({ result }) {
 }
 
 // One activity: the numbers of the class, two graphs, what they say, and every student.
-export function ActivityReport({ result }) {
+export function ActivityReport({ result, classId, onChanged }) {
   const { activity, columns, rows, percent } = result
+  const tests = activity.id === 'tests'
   if (columns.length === 0) {
     return <Section icon={activity.icon} title={activity.title}><p>{activity.id === 'sims' ? 'No simulator lab is open for this class.' : 'There is nothing to report yet.'}</p></Section>
   }
@@ -88,22 +91,23 @@ export function ActivityReport({ result }) {
   return (
     <Section icon={activity.icon} title={activity.title}>
       <Stats items={[
-        [activity.score ? 'Average best score' : 'Class progress', percentText(percent)],
+        [tests ? 'Average test score' : activity.score ? 'Average best score' : 'Class progress', percentText(percent)],
         ['Students who have started', started, `of ${rows.length}`],
-        [activity.score ? 'Took every quiz' : 'Finished everything', finished, `of ${rows.length}`],
+        [tests ? 'Took every test' : activity.score ? 'Took every quiz' : 'Finished everything', finished, `of ${rows.length}`],
       ]} />
       <div className="report-charts">
         <Bars
-          title={activity.score ? 'Average best score of each chapter' : activity.id === 'sims' ? 'Progress for each tool' : 'Progress for each chapter'}
+          title={tests ? 'Average score of each test' : activity.score ? 'Average best score of each chapter' : activity.id === 'sims' ? 'Progress for each tool' : 'Progress for each chapter'}
           rows={columns.map((column) => ({
             name: column.title, value: column.percent,
-            detail: activity.score ? `${column.taken} of ${rows.length} students took this quiz` : activity.done ? `${column.count} of ${rows.length} students` : undefined,
+            detail: tests ? `${column.taken} of ${rows.length} students took this test` : activity.score ? `${column.taken} of ${rows.length} students took this quiz` : activity.done ? `${column.count} of ${rows.length} students` : undefined,
           }))}
         />
         <Columns title={activity.score ? 'Students by average score' : 'Students by progress'} rows={bandsOf(result)} />
       </div>
       <Findings result={result} />
       <ActivityTable result={result} />
+      {tests && <TestCompare students={rows.map((row) => row.student)} classId={classId} onChanged={onChanged} />}
     </Section>
   )
 }
@@ -242,9 +246,10 @@ export function Overview({ data, results }) {
 
 // Everything about one student, next to the class.
 export function StudentReport({ student, data, results }) {
+  const growth = growthOf(student)
   const parts = Object.values(results).filter(({ columns }) => columns.length > 0)
   const mine = (result) => result.rows.find((row) => row.student.id === student.id)
-  const chapters = parts.filter(({ activity }) => activity.id !== 'sims')
+  const chapters = parts.filter(({ activity }) => activity.id !== 'sims' && activity.id !== 'tests')
   const show = ({ activity }, value, most) => (activity.done ? (value ? '✅' : '–') : activity.score ? percentText(value) : `${value} of ${most}`)
   return (
     <>
@@ -275,6 +280,25 @@ export function StudentReport({ student, data, results }) {
           </table>
         </div>
       </Section>
+      {results.tests.columns.length > 0 && (
+        <Section icon="🏆" title="Test results">
+          {growth && <TestGrowth pre={growth.pre} post={growth.post} someone />}
+          <div className="class-table-wrap">
+            <table className="class-table">
+              <thead><tr><th>Test</th><th>Result</th><th>Attempts</th></tr></thead>
+              <tbody>
+                {results.tests.columns.map(({ key, name }, i) => (
+                  <tr key={key}>
+                    <td><strong>{name}</strong></td>
+                    <td>{percentText(mine(results.tests).values[i])}<Times {...mine(results.tests).times[i]} /></td>
+                    <td>{student.tests?.[key]?.attempts ?? '–'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+      )}
       <ActivityLog student={student} />
     </>
   )

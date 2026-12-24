@@ -66,7 +66,7 @@ export default function GameShell({ game, onStart, Level }) {
         </div>
       </header>
 
-      <div className={`game scene-${game.id} ${maximized ? 'maximized' : ''}`}>
+      <div className={`game scene-${game.board ?? game.id} ${maximized ? 'maximized' : ''}`}>
         <div className="game-top">
           <strong>{play && !finished ? `Level ${index + 1} of ${play.levels.length}` : game.title}</strong>
           <span>{play ? `⭐ ${total}` : ''}{best > 0 && ` 🏆 Best ${best} of ${maxStars}`}</span>

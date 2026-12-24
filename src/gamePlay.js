@@ -3,7 +3,7 @@ import {
   ZooBoard, TrainBoard, TempleBoard, CableBoard, OfficeBoard, PatrolBoard, WheelBoard, ChatBoard, GateBoard, ShopBoard,
 } from './ArcadeBoards'
 import {
-  PatchBoard, BaseBoard, CityBoard, CometBoard, DashBoard, HatBoard, KeyBoard, LawBoard, LockdownBoard, RiskBoard, RobotBoard, RocketBoard, TrickBoard,
+  BattleBoard, BridgeBoard, ClawBoard, PatchBoard, BaseBoard, CityBoard, CometBoard, DashBoard, HatBoard, KeyBoard, LawBoard, LockdownBoard, RiskBoard, RobotBoard, RocketBoard, TrickBoard,
 } from './ArenaBoards'
 import { shopCost } from './lib/shopCost'
 
@@ -23,6 +23,9 @@ const protect = (Board, button) => ({ Board, empty: {}, answer: mapAnswer, ready
 const shoot = (Board) => ({ Board, empty: '', answer: choiceAnswer, ready: Boolean, button: () => 'Fire! 🔥', wrong: () => ['The shot bounced off!'], flight: 0.8 })
 const build = (Board, button) => ({ Board, empty: {}, answer: mapAnswer, ready: complete('items'), button: () => button, wrong: rightOf('parts are') })
 const labelled = (value, level) => Object.keys(value).length === level.people.length
+
+// The way to play a game: many games can share a board.
+export const boardOf = (game) => game.board ?? game.id
 
 // How each game plays: its board, an empty answer, when the answer can be sent,
 // the text of the button, and what to say about a wrong answer.
@@ -139,6 +142,9 @@ export const PLAY = {
   lockdown: protect(LockdownBoard, 'Start the Lockdown 🔒'),
   antidote: shoot(PatchBoard),
   keyshot: shoot(KeyBoard),
+  battle: { ...shoot(BattleBoard), button: () => 'Use Your Power! ⚡', wrong: () => ['The boss hit you!'] },
+  bridge: choose(BridgeBoard, 'Cross the Bridge 🏁'),
+  claw: aimAt(ClawBoard, (value) => `Check ${value.length} prize${value.length === 1 ? '' : 's'} 🎁`),
   skybase: build(BaseBoard, 'Test the Building 🏗️'),
   rocket: build(RocketBoard, 'Launch! 🚀'),
 }

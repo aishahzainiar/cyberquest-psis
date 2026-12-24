@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { PLAY } from './gamePlay'
+import { boardOf, PLAY } from './gamePlay'
 import { playSound } from './lib/sound'
 import Stars from './Stars'
 import './Games.css'
@@ -7,7 +7,7 @@ import './Arcade.css'
 
 // One level of a Cyber Game. onSend(answer) returns { data, error } with the marked answer.
 export default function CyberLevel({ game, level, number, isLast, onSend, onDone }) {
-  const play = PLAY[game.id]
+  const play = PLAY[boardOf(game)]
   const [value, setValue] = useState(play.empty)
   const [mistakes, setMistakes] = useState(0)
   const [sending, setSending] = useState(false)
@@ -45,6 +45,7 @@ export default function CyberLevel({ game, level, number, isLast, onSend, onDone
       <play.Board
         level={level}
         number={number}
+        look={game.look}
         value={value}
         onChange={change}
         result={result}

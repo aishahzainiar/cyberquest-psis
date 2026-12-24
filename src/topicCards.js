@@ -28,4 +28,12 @@ export const topicCards = [
   },
 ]
 
-export const topicCard = (number) => topicCards.find((card) => card.number === number)
+// The Test Zone looks like a chapter, but it is not one. BYTE takes care of it.
+export const TEST_ZONE = 0
+export const testCard = {
+  number: TEST_ZONE, title: 'Test Zone', icon: '🏆', color: 'red',
+  about: 'Prove what you know! Take the Pre-Test, a test for every chapter, the test for all chapters and the Post-Test.',
+  hero: { name: 'BYTE', role: 'The Test Master', picture: '🤖', cheer: 'Beep beep! My sensors say: true Cyber Hero!', power: 'Trophy Beam', quest: 'Byte Check', lines: ['Beep! I am BYTE. Ready for a test?', 'Read every question twice!', 'Trophy Beam! Go and win it.'] },
+}
+
+export const topicCard = (number) => [testCard, ...topicCards].find((card) => card.number === number)

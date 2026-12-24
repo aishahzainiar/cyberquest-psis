@@ -4,7 +4,7 @@
 --     The answers of one student stay with the admin, as the students were promised.
 --     So the activity log has no surveys in it.
 --
--- Run class_sessions.sql and user_profile.sql first. Safe to run more than once.
+-- Run class_sessions.sql, user_profile.sql and tests.sql first. Safe to run more than once.
 -- It keeps the time when a student starts something: see student_attempts below.
 begin;
 
@@ -22,6 +22,9 @@ begin
   if not exists (select 1 from pg_catalog.pg_attribute a
     where a.attrelid = 'public.profiles'::regclass and a.attname = 'gender' and not a.attisdropped) then
     raise exception 'Please run the new supabase/user_profile.sql first, then run this file again.';
+  end if;
+  if to_regclass('public.test_results') is null then
+    raise exception 'Please run supabase/tests.sql first, then run this file again.';
   end if;
 end;
 $$;
@@ -57,7 +60,7 @@ revoke all on public.report_quiz from public, anon, authenticated;
 -- ------------------------------------------------------------------ when a student starts something
 
 -- One row for every attempt at notes, a case study, a lab, a game or a level of the Quiz Games, also when it is not finished.
--- Chapter quizzes have their own table with these times: quiz_attempts.
+-- Chapter quizzes and tests have their own tables with these times: quiz_attempts and test_attempts.
 -- item: the subtopic, the id of the case study, lab or game, or the topic and the level. answers and score: only for games.
 do $$
 begin
@@ -254,7 +257,11 @@ as $$
   union all
   select 'quiz', t.topic_number, null, null, a.started_at, a.submitted_at, a.score, a.max_score, false
   from public.quiz_attempts a join public.topics t on t.id = a.topic_id
-  where a.student_id = p_student and a.class_id is not distinct from p_class and coalesce(a.started_at, a.submitted_at) is not null;
+  where a.student_id = p_student and a.class_id is not distinct from p_class and coalesce(a.started_at, a.submitted_at) is not null
+  union all
+  select 'tests', t.topic_number, t.id, t.title, a.started_at, a.submitted_at, a.score, a.max_score, false
+  from public.test_attempts a join public.tests t on t.id = a.test_id
+  where a.student_id = p_student and a.class_id is not distinct from p_class;
 $$;
 
 -- The attempts of the person who asks, for the page My Activity: [{ class, attempts }].
@@ -274,6 +281,7 @@ as $$
     union select a.class_id from public.mission_answers a where a.student_id = auth.uid()
     union select a.class_id from public.cyber_lab_answers a where a.student_id = auth.uid()
     union select a.class_id from public.sim_answers a where a.student_id = auth.uid()
+    union select a.class_id from public.test_attempts a where a.student_id = auth.uid()
   ) mine
   left join public.classes c on c.id = mine.id
   cross join lateral (
@@ -301,6 +309,8 @@ begin
     -- Only the simulator labs that are open for this class count.
     'sims', (select coalesce(jsonb_agg(jsonb_build_object('id', l.id, 'tool', l.tool, 'title', l.title) order by l.lab_number), '[]')
       from public.sim_labs l join public.sim_access a on a.lab_id = l.id and a.class_id = p_class where l.is_active),
+    'tests', (select coalesce(jsonb_agg(jsonb_build_object('id', t.id, 'title', t.title) order by t.position), '[]')
+      from public.tests t where t.is_active and exists (select 1 from public.test_questions q where q.question_set = t.question_set and q.is_active)),
     'levels', (select coalesce(jsonb_agg(x), '[]') from (
       select t.topic_number as topic, q.level, count(*) as total
       from public.practice_questions q join public.topics t on t.id = q.topic_id and t.is_active
@@ -320,6 +330,9 @@ begin
         where l.student_id = p.id and l.class_id = p_class and l.mission_completed),
       'quiz', (select coalesce(jsonb_object_agg(t.topic_number, jsonb_build_object('score', r.score, 'max', r.max_score, 'percent', r.percent, 'attempts', r.attempts)), '{}')
         from public.report_quiz r join public.topics t on t.id = r.topic_id where r.student_id = p.id and r.class_id = p_class),
+      'tests', (select coalesce(jsonb_object_agg(r.test_id, jsonb_build_object('score', r.score, 'max', r.max_score, 'percent', r.percent,
+          'parts', r.parts, 'attempts', r.attempts, 'again', r.reopened)), '{}')
+        from public.test_results r where r.student_id = p.id and r.class_id = p_class),
       'practice', (select coalesce(jsonb_agg(x), '[]') from (
         select t.topic_number as topic, q.level, count(*) as count
         from public.practice_answers a join public.practice_questions q on q.id = a.question_id and q.is_active
@@ -368,7 +381,7 @@ begin
         where l.class_id = c.id and l.notes_completed and l.student_id = any (m.ids)),
       'missions', (select count(*) from public.learning_progress l join public.topics t on t.id = l.topic_id and t.is_active
         where l.class_id = c.id and l.mission_completed and l.student_id = any (m.ids)),
-      'quizzes', q.quizzes, 'quiz_sum', q.quiz_sum,
+      'quizzes', q.quizzes, 'quiz_sum', q.quiz_sum, 'tests', e.tests, 'test_sum', e.test_sum,
       'practice', (select count(*) from public.practice_answers a join public.practice_questions k on k.id = a.question_id and k.is_active
         join public.topics t on t.id = k.topic_id and t.is_active
         where a.class_id = c.id and a.solved_at is not null and a.student_id = any (m.ids)),
@@ -393,6 +406,11 @@ begin
         from public.report_quiz r join public.topics t on t.id = r.topic_id and t.is_active
         where r.class_id = c.id and r.student_id = any (m.ids)
       ) q
+      cross join lateral (
+        select count(*) as tests, coalesce(sum(r.percent), 0) as test_sum
+        from public.test_results r join public.tests t on t.id = r.test_id and t.is_active
+        where r.class_id = c.id and r.student_id = any (m.ids)
+      ) e
       where v_role = 'admin' or exists (select 1 from public.lecturer_classes lc where lc.class_id = c.id and lc.lecturer_id = auth.uid())));
 end;
 $$;

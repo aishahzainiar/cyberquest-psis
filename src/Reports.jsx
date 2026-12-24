@@ -34,13 +34,14 @@ const failed = (error) => <div className="class-message error" role="alert">{err
 // The reports of one class.
 function OneClass({ item, report, studentId, choose }) {
   const [loaded, setLoaded] = useState(null)
+  const [round, setRound] = useState(0) // the report is read again after a change
 
   useEffect(() => {
     let mounted = true
     Promise.all([fetchReport('class_report', { p_class: item.id }), fetchReport('survey_report', { p_class: item.id })])
       .then(([work, surveys]) => { if (mounted) setLoaded({ work, surveys }) })
     return () => { mounted = false }
-  }, [item.id])
+  }, [item.id, round])
 
   const data = loaded?.work.data
   const results = useMemo(() => (data?.students.every(({ attempts }) => attempts) ? measureAll(data) : null), [data])
@@ -52,6 +53,7 @@ function OneClass({ item, report, studentId, choose }) {
   if (data.students.length === 0) return <>{bar}<p className="class-empty">No students are enrolled in this class yet.</p></>
 
   const { surveys } = loaded
+  const reload = () => setRound(round + 1)
   const student = data.students.find(({ id }) => id === studentId) ?? data.students[0]
   const activity = ACTIVITIES.find(({ id }) => id === chosen)
   const [title, rows, body] = {
@@ -59,7 +61,7 @@ function OneClass({ item, report, studentId, choose }) {
       <>
         <Overview data={data} results={results} />
         <StudentList students={data.students} />
-        {ACTIVITIES.map(({ id }) => <ActivityReport key={id} result={results[id]} />)}
+        {ACTIVITIES.map(({ id }) => <ActivityReport key={id} result={results[id]} classId={item.id} onChanged={reload} />)}
         <XpReport students={data.students} />
         <SurveyReport surveys={surveys} />
       </>
@@ -73,7 +75,7 @@ function OneClass({ item, report, studentId, choose }) {
       const row = all[data.students.indexOf(student)]
       return [...head.map((name, i) => [name, row[i]]), [], ...logRows(logOf(student))]
     }, () => <StudentReport student={student} data={data} results={results} />],
-  }[chosen] ?? [activity.title, () => activityRows(results[chosen]), () => <ActivityReport result={results[chosen]} />]
+  }[chosen] ?? [activity.title, () => activityRows(results[chosen]), () => <ActivityReport result={results[chosen]} classId={item.id} onChanged={reload} />]
 
   return (
     <>

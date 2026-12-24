@@ -95,6 +95,7 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .topic-art.cyan { background: var(--cyan-soft); }
 .topic-art.mint { background: var(--green-soft); }
 .topic-art.yellow { background: var(--gold-soft); }
+.topic-art.red { background: linear-gradient(160deg, #6b1330, #2c1030); }
 .topic-number { position: absolute; pointer-events: none; left: 17px; top: 14px; font-size: 0.8125rem; font-weight: 900; color: var(--accent-text); }
 .topic-art { overflow: hidden; }
 .topic-hero { width: 128px; height: 128px; align-self: end; filter: drop-shadow(0 6px 8px #00000066); transition: transform .25s; }
@@ -121,6 +122,7 @@ a.topic-btn { display: block; margin-top: 16px; text-align: center; }
 .topic-art.cyan + .topic-info .topic-btn { background: linear-gradient(120deg, #0369a1, #0e7490); }
 .topic-art.mint + .topic-info .topic-btn { background: linear-gradient(120deg, #047857, #0f766e); }
 .topic-art.yellow + .topic-info .topic-btn { background: linear-gradient(120deg, #b45309, #92400e); }
+.topic-art.red + .topic-info .topic-btn { background: linear-gradient(120deg, #be123c, #9f1239); }
 /* Grey once the student has finished it. */
 .topic-art + .topic-info .topic-btn.done { background: #3b3850; color: #cdc9dc; box-shadow: none; }
 

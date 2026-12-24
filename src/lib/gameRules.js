@@ -2,7 +2,7 @@ import { ANSWERS, CREATURES, PERMISSIONS, ROLES, TEMPLES } from '../gameLabels'
 import { caesar } from './labTools'
 import { shopCost } from './shopCost'
 import { MODEL_NAMES } from '../arena/modelNames'
-import { hasEmptyText } from './content'
+import { gameOf, hasEmptyText } from './content'
 
 const people = (data) => data.people
 const items = (data) => data.items
@@ -19,7 +19,7 @@ const inOrder = { type: 'map', parts: items, labels: (data) => data.items.map((_
 //   type     choice: one part, set: some parts (each with a note), map: a label for each part
 //   parts    what can be chosen        labels  what each part can get, for a map
 //   picks    fixed choices of a field  help    shown above the answer
-export const RULES = {
+const RULES = {
   phish: {
     type: 'set', notes: true, parts: (data) => data.parts, help: 'Tick every red flag. Tick nothing when the message is safe.',
     picks: { kind: ['from', 'subject', 'text', 'link', 'file'], channel: ['Email', 'SMS', 'Chat'] },
@@ -53,13 +53,20 @@ export const RULES = {
   lockdown: protect,
   antidote: oneTarget,
   keyshot: oneTarget,
+  battle: oneTarget,
+  bridge: { type: 'map', parts: items, labels: (data, part) => named(part.options) },
+  claw: aimAt('Tick everything that must come out of the machine.'),
   skybase: inOrder,
   rocket: inOrder,
 }
 
+// The name of the way to play: many games can share one.
+const boardNow = (gameId) => gameOf(gameId)?.board ?? gameId
+export const rulesOf = (gameId) => RULES[boardNow(gameId)]
+
 // Leaves out parts of the answer that are no longer in the level.
 export function tidyAnswer(gameId, data, answer) {
-  const { type, parts } = RULES[gameId]
+  const { type, parts } = rulesOf(gameId)
   const ids = parts(data).map((part) => part.id)
   if (type === 'choice') return { choice: answer.choice }
   return { [type]: Object.fromEntries(Object.entries(answer[type] ?? {}).filter(([id]) => ids.includes(id))) }
@@ -67,17 +74,19 @@ export function tidyAnswer(gameId, data, answer) {
 
 // Throws a message when students could not play or finish the level.
 export function checkLevelForm(gameId, data, answer) {
-  const { type, parts, labels, notes, unique } = RULES[gameId]
+  const { type, parts, labels, notes, unique } = rulesOf(gameId)
+  const board = boardNow(gameId)
   if (hasEmptyText(data)) throw new Error('Some fields of the level are still empty.')
   const all = parts(data)
   if (all.length < 2) throw new Error('The level needs at least 2 choices.')
   if (new Set(all.map((part) => part.id)).size < all.length) throw new Error('Two choices are the same.')
-  if (gameId === 'cable' && (data.left.length > 4 || data.left.length !== data.right.length)) throw new Error('Use the same number of items on both sides, 4 at most.')
-  if (gameId === 'chat' && data.rounds.some((round) => round.options.length < 2)) throw new Error('Every message needs at least 2 replies.')
-  if (['hats', 'dash', 'robot', 'vault'].includes(gameId)) {
+  if (board === 'cable' && (data.left.length > 4 || data.left.length !== data.right.length)) throw new Error('Use the same number of items on both sides, 4 at most.')
+  if (board === 'chat' && data.rounds.some((round) => round.options.length < 2)) throw new Error('Every message needs at least 2 replies.')
+  if (['hats', 'dash', 'robot', 'vault'].includes(board)) {
     const { length } = data.lanes ?? data.bins
     if (length < 2 || length > 4) throw new Error('Use 2 to 4 lanes or boxes.')
   }
+  if (board === 'bridge' && data.items.some((item) => item.options.length !== 2)) throw new Error('Every question needs 2 answers.')
   if (data.places && data.cards.length < data.places.length) throw new Error('Every place needs its own protection.')
   if (type === 'choice' && !all.some((part) => part.id === answer.choice)) throw new Error('Please choose the right answer.')
   if (type === 'map') {
@@ -87,9 +96,9 @@ export function checkLevelForm(gameId, data, answer) {
   }
   if (type === 'set') {
     const chosen = Object.keys(answer.set)
-    if (gameId === 'tower' && chosen.length !== 4) throw new Error('Tick exactly 4 strong blocks.')
-    if (['office', 'shop', 'comet', 'justice', 'tricks', 'radar'].includes(gameId) && !chosen.length) throw new Error('Tick at least one right answer.')
-    if (gameId === 'shop' && shopCost(chosen, data) > data.budget) throw new Error('The right items cost more than the budget.')
+    if (board === 'tower' && chosen.length !== 4) throw new Error('Tick exactly 4 strong blocks.')
+    if (['office', 'shop', 'comet', 'justice', 'tricks', 'radar', 'claw'].includes(board) && !chosen.length) throw new Error('Tick at least one right answer.')
+    if (board === 'shop' && shopCost(chosen, data) > data.budget) throw new Error('The right items cost more than the budget.')
     if (notes && Object.values(answer.set).some((note) => !note.trim())) throw new Error('Write a short note for every item that you ticked.')
   }
 }

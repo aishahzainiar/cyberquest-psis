@@ -1,10 +1,11 @@
 import * as T from 'three'
 import { ball, box, mat, part, tube } from '../scenes/models'
 
-// The five heroes in 3D, made from simple shapes. act(time, mood, age) moves one of them:
+// The heroes in 3D, made from simple shapes. act(time, mood, age) moves one of them:
 // mood is idle, wave, happy, no, think, talk or power, and age is the seconds since it started.
 const SKIN = 0xffc53d
 const LOOKS = {
+  0: { suit: 0xe11d48, limb: 0x8f97c4, glow: 0xffd166, belt: 0xffd166, skin: 0xd7dbf5, mouth: 0x45e6a8 }, // BYTE, of the Test Zone
   1: { suit: 0x2f7df6, limb: 0x2f7df6, glow: 0xffd166, cape: 0xd61f4d, mask: 0xff3b6b, belt: 0xffd166 },
   2: { suit: 0x3a3650, limb: 0x2c2940, glow: 0xc084fc, belt: 0x8b5cf6 },
   3: { suit: 0x0e74c9, limb: 0x0e74c9, glow: 0x45d9ff, cape: 0xd61f4d, mask: 0xff3b6b, belt: 0x45e6a8 },
@@ -35,6 +36,35 @@ function hair(head, long) {
 
 // What only this hero has. Answers what a power does: (time, strength from 0 to 1).
 const KITS = {
+  0({ head, body, magic, look }) {
+    // a robot: a dark screen as a face, ears with lights and an antenna
+    part(head, new T.SphereGeometry(0.615, 32, 18, Math.PI * 0.14, Math.PI * 0.72, 1.02, 0.95), mat(0x1b1330, 0.05, { roughness: 0.2 }))
+    for (const side of [-1, 1]) {
+      part(head, tube(0.2, 0.2, 0.16), mat(look.suit), side * 0.62, 0, 0, 0, 0, Math.PI / 2)
+      part(head, ball(0.1), mat(look.glow, 0.9), side * 0.72)
+    }
+    part(head, tube(0.035, 0.035, 0.34), mat(0x8f97c4), 0, 0.72)
+    const light = part(head, ball(0.12), mat(0xff3b6b, 1), 0, 0.94)
+    part(body, tube(0.17, 0.17, 0.06), mat(look.glow, 0.8), 0, 1.05, 0.42, Math.PI / 2)
+    const gold = mat(look.glow, 0.7)
+    const cup = new T.Group()
+    cup.position.y = 3.05
+    magic.add(cup)
+    part(cup, tube(0.34, 0.16, 0.46), gold, 0, 0.22)
+    part(cup, tube(0.05, 0.05, 0.22), gold, 0, -0.1)
+    part(cup, tube(0.22, 0.26, 0.1), gold, 0, -0.24)
+    for (const side of [-1, 1]) part(cup, new T.TorusGeometry(0.15, 0.04, 8, 20), gold, side * 0.36, 0.24)
+    const stars = Array.from({ length: 6 }, (_, i) => part(magic, starShape(5, 0.17, 0.07), mat(i % 2 ? look.mouth : look.glow, 1.2)))
+    return (time) => {
+      cup.rotation.y = time * 2
+      light.scale.setScalar(1 + Math.sin(time * 8) * 0.2)
+      stars.forEach((star, i) => {
+        const turn = time * 2.4 + (i / 6) * Math.PI * 2
+        star.position.set(Math.cos(turn) * 1.4, 1.6 + Math.sin(turn * 2) * 0.35, Math.sin(turn) * 1.1)
+        star.rotation.y = time * 4
+      })
+    }
+  },
   1({ head, magic, look }) {
     hair(head, true)
     const star = part(magic, starShape(5, 0.42, 0.19), mat(look.glow, 1.3), 0, 3.25)
@@ -126,7 +156,7 @@ export function buildHero(number) {
   group.add(body, magic)
   const suit = mat(look.suit)
   const limb = mat(look.limb)
-  const skin = mat(SKIN, 0.2)
+  const skin = mat(look.skin ?? SKIN, 0.2)
   const glove = number === 1 || number === 3 ? mat(look.cape) : number === 4 ? skin : mat(look.belt)
 
   for (const side of [-1, 1]) {
@@ -171,7 +201,7 @@ export function buildHero(number) {
     const dot = part(eye, ball(0.062), mat(0x1b1330), 0, 0, 0.05)
     return { eye, dot }
   })
-  const mouth = number === 2 ? null : part(head, new T.TorusGeometry(0.13, 0.032, 8, 20, Math.PI), mat(0x7a2b12), 0, -0.16, 0.555, -0.25, 0, Math.PI)
+  const mouth = number === 2 ? null : part(head, new T.TorusGeometry(0.13, 0.032, 8, 20, Math.PI), mat(look.mouth ?? 0x7a2b12, look.mouth ? 1 : undefined), 0, -0.16, 0.555, -0.25, 0, Math.PI)
   const power = KITS[number]({ head, body, hand: arms[1].hand, magic, look })
 
   const bits = Array.from({ length: 12 }, (_, i) => part(group, starShape(5, 0.12, 0.05), mat([look.glow, 0xff8fc7, 0x45e6a8][i % 3], 1)))

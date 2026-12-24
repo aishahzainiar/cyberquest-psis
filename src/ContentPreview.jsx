@@ -62,6 +62,11 @@ function QuestionPreview({ row }) {
   )
 }
 
+// A question of a test, in the shape of a quiz question.
+const TestPreview = ({ row }) => (
+  <QuestionPreview row={{ ...row, question_type: 'mcq', question_data: { options: row.options }, _answer: { option: row.correct_option }, _explanation: row.why }} />
+)
+
 function PracticePreview({ row }) {
   const [round, setRound] = useState(0)
   const [question, setQuestion] = useState(() => hideAnswer(row))
@@ -91,7 +96,7 @@ function LevelPreview({ row }) {
     return { data: { ...result, feedback: result.is_correct ? row.why : row.careful, notes: row.answer.set ?? {} } }
   }
   return (
-    <div className={`game scene-${game.id}`}>
+    <div className={`game scene-${game.board ?? game.id}`}>
       <CyberLevel key={round} game={game} level={row.level_data} number={0} isLast onSend={send} onDone={() => setRound(round + 1)} />
     </div>
   )
@@ -225,7 +230,7 @@ function ClassGamePreview({ row }) {
 }
 
 const PREVIEWS = {
-  topic: TopicPreview, note: NotePreview, pop: PopPreview, mission: MissionPreview, step: StepPreview, question: QuestionPreview,
+  topic: TopicPreview, note: NotePreview, pop: PopPreview, mission: MissionPreview, step: StepPreview, question: QuestionPreview, test_question: TestPreview,
   practice: PracticePreview, level: LevelPreview, summit: SummitPreview, lab: LabPreview, sim: LabPreview, lab_task: TaskPreview, sim_task: TaskPreview, class_game: ClassGamePreview,
 }
 

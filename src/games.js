@@ -1,3 +1,4 @@
+import { MORE_GAMES } from './moreGames'
 import { bySubtopic } from './syllabus'
 
 // The Cyber Games on the hub page, with the subtopic of the syllabus that they practise. Levels and answers are in the database.
@@ -395,6 +396,8 @@ export const GAMES = [
     lesson: 'Being able to do something online does not mean that you are allowed to do it.',
     next: 'Next Case →',
   },
+
+  ...MORE_GAMES,
 ]
 
 // In the order of the syllabus.

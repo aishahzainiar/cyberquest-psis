@@ -3,8 +3,8 @@ import { supabase } from './lib/supabase'
 import { contentError, fetchItems, KINDS, MODES, TYPE_NAMES } from './lib/content'
 import { addTo, FORMS } from './lib/contentForms'
 import { STYLES } from './lib/practice'
-import { RULES, tidyAnswer } from './lib/gameRules'
-import { ALL_SUBTOPICS, chapterOf } from './syllabus'
+import { rulesOf, tidyAnswer } from './lib/gameRules'
+import { ALL_SUBTOPICS, chapterOf, CHAPTERS } from './syllabus'
 import { PEOPLE } from './summitPeople'
 import ValueEditor, { PicturePicker, TextField } from './ValueEditor'
 import { ask } from './lang'
@@ -160,7 +160,7 @@ function QuestionFields({ form, set }) {
 }
 
 function LevelAnswer({ gameId, form, set }) {
-  const { type, parts, labels, notes, help } = RULES[gameId]
+  const { type, parts, labels, notes, help } = rulesOf(gameId)
   const answer = tidyAnswer(gameId, form.level_data, form.answer)
   const all = parts(form.level_data)
   const write = (values) => set({ answer: { [type]: values } })
@@ -326,12 +326,21 @@ function Fields({ kind, form, set, parent }) {
         </>
       )
     case 'question': return <QuestionFields form={form} set={set} />
+    case 'test_question':
+      return (
+        <>
+          <TextField label="Question" long value={form.question_text} onChange={(question_text) => set({ question_text })} />
+          <Options form={form} set={set} />
+          <TextField label="Explanation after the test" long value={form.why} onChange={(why) => set({ why })} />
+          <Choose label="Chapter" value={String(form.topic_number)} onChange={(topic_number) => set({ topic_number })} options={CHAPTERS.map(({ number, title }) => [String(number), `Chapter ${number} · ${title}`])} />
+        </>
+      )
     case 'practice': return <PracticeFields form={form} set={set} />
     case 'level':
       return (
         <>
           <Choose label="Difficulty" value={String(form.difficulty)} onChange={(difficulty) => set({ difficulty })} options={[['1', 'Easy'], ['2', 'Medium'], ['3', 'Hard']]} />
-          <ValueEditor name="level" value={form.level_data} onChange={(level_data) => set({ level_data })} hideIds picks={RULES[parent].picks} />
+          <ValueEditor name="level" value={form.level_data} onChange={(level_data) => set({ level_data })} hideIds picks={rulesOf(parent).picks} />
           <LevelAnswer gameId={parent} form={form} set={set} />
           <Explain form={form} set={set} />
         </>

@@ -6,6 +6,9 @@ const FILES = {
   guard: () => import('./guard'),
   cannon: () => import('./cannon'),
   stack: () => import('./stack'),
+  battle: () => import('./battle'),
+  bridge: () => import('./bridge'),
+  claw: () => import('./claw'),
 }
 
 export async function startEngine(name, host, level, { options, onEvent, onTap, place }) {

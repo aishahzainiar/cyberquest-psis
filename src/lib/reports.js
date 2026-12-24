@@ -32,6 +32,7 @@ export const ACTIVITIES = [
   { id: 'notes', icon: '📖', name: 'Notes', title: 'Notes progress', unit: 'chapters', done: true },
   { id: 'missions', icon: '📂', name: 'Case studies', title: 'Case study progress', unit: 'chapters', done: true },
   { id: 'quiz', icon: '🧠', name: 'Chapter quizzes', title: 'Best quiz scores', unit: '%', score: true },
+  { id: 'tests', icon: '🏆', name: 'Tests', title: 'Test results', unit: '%', score: true },
   { id: 'practice', icon: '🧩', name: 'Quiz Games', title: 'Quiz Games progress', unit: 'questions' },
   { id: 'labs', icon: '🧪', name: 'Cyber Labs', title: 'Lab progress', unit: 'labs' },
   { id: 'sims', icon: '🖥️', name: 'Tool Simulator', title: 'Tool Simulator progress', unit: 'labs' },
@@ -58,14 +59,20 @@ const SOURCES = {
 
 const gameOf = (id) => ALL_GAMES.find((game) => game.id === id)
 
+const ONCE = ['pre', 'post']
+
 // When the student started and finished the part of one column: { start, end }.
 // The first start and the last end; for a quiz the attempt with the best score, or the one that is still open.
 function timeOf(activity, student, key) {
   const own = student.attempts.filter((entry) => entry.kind === activity.id && (
-    activity.id === 'sims' ? entry.item : activity.id === 'games' ? chapterOf(gameOf(entry.item)?.subtopic ?? '') : entry.topic) === key)
+    activity.id === 'sims' || activity.id === 'tests' ? entry.item : activity.id === 'games' ? chapterOf(gameOf(entry.item)?.subtopic ?? '') : entry.topic) === key)
   if (own.length === 0) return {}
   if (activity.score) {
-    // The newest comes first.
+    // The newest comes first. It is the one that counts for a pre-test and a post-test.
+    if (ONCE.includes(key)) {
+      const { started, finished } = own.find((entry) => entry.finished) ?? own[0]
+      return { start: started, end: finished }
+    }
     const { started, finished } = own.reduce((best, entry) => ((entry.score ?? -1) >= (best.score ?? -1) ? entry : best))
     return { start: started, end: finished }
   }
@@ -78,8 +85,9 @@ export const lastOf = (student) => latest(student.attempts.flatMap(({ started, f
 // One activity of a class: { columns: [{ name, title, most, percent }], rows: [{ student, values, times, total, percent }], most, percent }
 export function measure(activity, data) {
   const { students } = data
-  const columns = activity.id === 'sims'
-    ? TOOLS.map((tool) => {
+  const columns = activity.id === 'tests'
+    ? (data.tests ?? []).map(({ id, title }) => ({ key: id, name: title, title, most: 100, of: (student) => student.tests?.[id]?.percent ?? null }))
+    : activity.id === 'sims' ? TOOLS.map((tool) => {
       const labs = data.sims.filter((lab) => lab.tool === tool.id)
       return { key: tool.id, name: tool.name, title: tool.name, most: labs.length, of: (student) => labs.filter((lab) => student.sims.includes(lab.id)).length }
     })
@@ -109,6 +117,12 @@ export function measure(activity, data) {
   }
 }
 
+// The pre-test and the post-test of a student: { pre, post, change }, or null when one is missing.
+export function growthOf({ tests }) {
+  if (!tests?.pre || !tests.post) return null
+  return { pre: tests.pre, post: tests.post, change: tests.post.percent - tests.pre.percent }
+}
+
 // Every attempt of a student, newest first: { start, end, activity, chapter, name, number, result }
 export function logOf(student) {
   const counts = {}
@@ -123,7 +137,7 @@ export function logOf(student) {
       chapter: topic ?? (game ? chapterOf(game.subtopic) : null),
       name: { notes: `Subtopic ${item}`, practice: LEVELS[item] ?? item, sims: title, games: game?.title ?? item }[kind] ?? title ?? 'Chapter Quiz',
       result: again ? 'Opened again' : !finished ? 'Not finished yet'
-        : { quiz: `Score ${score} of ${max}`, practice: `${score} new questions solved with ${max ?? score} answers`, games: `${score} stars` }[kind] ?? 'Completed',
+        : { quiz: `Score ${score} of ${max}`, tests: `Score ${score} of ${max}`, practice: `${score} new questions solved with ${max ?? score} answers`, games: `${score} stars` }[kind] ?? 'Completed',
     }
   }).reverse()
 }
@@ -176,9 +190,10 @@ export const logRows = (list) => [
 
 export function activityRows(result) {
   const { activity, columns, rows, most } = result
+  const tests = activity.id === 'tests' // these also show the change from the pre-test to the post-test
   return [
-    head([...WHO, ...columns.flatMap((column) => [activity.done || activity.score ? column.name : `${column.name} (of ${column.most})`, ...timeHeads(column.name)]), ...(activity.score ? [] : [`Total (of ${most})`]), activity.score ? 'Average (%)' : 'Completed (%)']),
-    ...rows.map(({ student, values, times, total, percent }) => [...who(student), ...pairs(values, times), ...(activity.score ? [] : [total]), percent]),
+    head([...WHO, ...columns.flatMap((column) => [activity.done || activity.score ? column.name : `${column.name} (of ${column.most})`, ...timeHeads(column.name)]), ...(activity.score ? [] : [`Total (of ${most})`]), activity.score ? 'Average (%)' : 'Completed (%)', ...(tests ? ['Change from Pre-Test to Post-Test'] : [])]),
+    ...rows.map(({ student, values, times, total, percent }) => [...who(student), ...pairs(values, times), ...(activity.score ? [] : [total]), percent, ...(tests ? [growthOf(student)?.change] : [])]),
   ]
 }
 
@@ -223,19 +238,20 @@ export const countOf = (question, phase, answer) => question.counts.find((row) =
 // ------------------------------------------------------------------ classes and lecturers
 
 export const GROUP_COLUMNS = [
-  ['notes', 'Notes'], ['missions', 'Case studies'], ['quiz', 'Chapter quizzes'], ['practice', 'Quiz Games'], ['labs', 'Cyber Labs'],
+  ['notes', 'Notes'], ['missions', 'Case studies'], ['quiz', 'Chapter quizzes'], ['tests', 'Tests'], ['practice', 'Quiz Games'], ['labs', 'Cyber Labs'],
   ['sims', 'Tool Simulator'], ['games', 'Cyber Games'],
 ]
 
 // The percentages of a group of classes: one class, or all classes of a lecturer.
 export function groupOf(classes, totals) {
-  const add = (key) => sum(classes.map((item) => item[key]))
+  const add = (key) => sum(classes.map((item) => item[key] ?? 0))
   const students = add('students')
   return {
     students,
     notes: share(add('notes'), students * totals.topics),
     missions: share(add('missions'), students * totals.topics),
     quiz: add('quizzes') ? Math.round(add('quiz_sum') / add('quizzes')) : null,
+    tests: add('tests') ? Math.round(add('test_sum') / add('tests')) : null,
     practice: share(add('practice'), students * totals.questions),
     labs: share(add('labs'), students * totals.labs),
     sims: share(add('sims'), sum(classes.map((item) => item.students * item.sims_open))),

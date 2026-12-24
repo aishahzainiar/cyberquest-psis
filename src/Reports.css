@@ -1,5 +1,5 @@
 /* Two colours that stay different for colour-blind readers, checked on the card and on white paper. */
-.reports { --series-1: #9d7bf5; --series-2: #d08a1c; }
+.admin-main, .reports { --series-1: #9d7bf5; --series-2: #d08a1c; }
 .report-choices { flex-wrap: wrap; margin-bottom: 16px; }
 .report-choices [aria-pressed=true] { border-color: var(--glow); background: var(--green-soft); color: var(--green-text); }
 .report-files { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; }
@@ -60,6 +60,10 @@
 @media screen { .attempt-time { min-width: 8.5rem; } }
 
 /* On paper and in a PDF: only the report, dark on white. */
+.test-compare { display: grid; gap: 16px; margin-top: 30px; }
+.test-compare > * { min-width: 0; margin: 0; }
+.report-again { display: block; margin-top: 7px; padding: 5px 10px; font-size: 0.8125rem; }
+
 @media print {
   @page { size: A4; margin: 13mm 12mm; }
   :root:has(.report-page) {
@@ -70,7 +74,7 @@
     color-scheme: light;
   }
   :root:has(.report-page) .reports { --series-1: #7c3aed; --series-2: #d97706; }
-  :root:has(.report-page) :is(.sky, .badge-rail, #side-menu, .side-topbar, .side-shade, .admin-header, .class-toolbar, .report-choices, .report-files) { display: none !important; }
+  :root:has(.report-page) :is(.sky, .badge-rail, #side-menu, .side-topbar, .side-shade, .admin-header, .class-toolbar, .report-choices, .report-files, .report-again) { display: none !important; }
   :root:has(.report-page) :is(body, #root, .admin-layout, .page-area, .admin-main) { display: block; width: auto; max-width: none; min-width: 0; min-height: 0; margin: 0; padding: 0; background: none; }
   .report-page { display: block; }
   .report-section { display: block; margin-top: 20px; }

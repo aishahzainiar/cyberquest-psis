@@ -46,12 +46,15 @@ export const TrickBoard = (props) => <AimBoard {...props} options={HUNT} name="P
 export const RiskBoard = (props) => <AimBoard {...props} options={HUNT} name="Mission" act="Mark 🚩" />
 
 // One item after another gets one of the choices. value: { item: choice }
-function ChooseBoard({ level, choices, engine, options, value, onChange, solved, disabled, question }) {
+function ChooseBoard({ level, choices: shared, engine, options, value, onChange, result, solved, disabled, question }) {
   const next = (answers) => level.items.find((item) => !answers[item.id])?.id ?? null
   const [now, setNow] = useState(() => next(value))
   const [choice, setChoice] = useState(null) // chosen, and the picture is still moving
   const index = level.items.findIndex((item) => item.id === now)
-  const nameOf = (id) => choices.find((item) => item.id === id).name
+  // The lanes or boxes of the level, or the answers of this item only.
+  const choicesOf = (item) => shared ?? item.options
+  const choices = choicesOf(level.items[Math.max(0, index)])
+  const chosen = (item) => choicesOf(item).findIndex((one) => one.id === value[item.id])
 
   function save(id) {
     if (now === null || !id) return
@@ -67,7 +70,7 @@ function ChooseBoard({ level, choices, engine, options, value, onChange, solved,
       <Clue name="Mission">{level.title}</Clue>
       <ArenaStage
         engine={engine} options={options} level={level} disabled={disabled} onTap={choose}
-        state={{ index: Math.max(0, index), choice, finished: now === null, solved }}
+        state={{ index: Math.max(0, index), choice, finished: now === null, solved, picks: value, wrong: Boolean(result && !solved) }}
         onEvent={(name) => { if (name === 'pass') save(choice) }}
         labels={choices.map(({ id, name }, i) => ({ id, text: name, className: `color-${i} ${choice === id ? 'is-on' : ''}` }))}
       >
@@ -92,7 +95,7 @@ function ChooseBoard({ level, choices, engine, options, value, onChange, solved,
           <li key={item.id}>
             <button type="button" disabled={disabled} aria-label={`Change: ${item.text}`} className={now === item.id ? 'is-now' : ''} onClick={() => { setChoice(null); setNow(item.id) }}>
               <span>{item.text}</span>
-              <em className={`color-${choices.findIndex((one) => one.id === value[item.id])}`}>{nameOf(value[item.id])}</em>
+              <em className={`color-${chosen(item)}`}>{choicesOf(item)[chosen(item)].name}</em>
             </button>
           </li>
         ))}
@@ -103,9 +106,10 @@ function ChooseBoard({ level, choices, engine, options, value, onChange, solved,
 const AINA = { hero: 'aina', city: 0x3b2a78 }
 const PACKET = { hero: 'analyst', city: 0x0f5a6e }
 const PLAIN = {}
-export const HatBoard = (props) => <ChooseBoard {...props} choices={props.level.lanes} engine="run" options={AINA} question="Choose a lane" />
+export const HatBoard = (props) => <ChooseBoard {...props} choices={props.level.lanes} engine="run" options={props.look ?? AINA} question="Choose a lane" />
 export const DashBoard = (props) => <ChooseBoard {...props} choices={props.level.lanes} engine="run" options={PACKET} question="Choose a lane" />
 export const RobotBoard = (props) => <ChooseBoard {...props} choices={props.level.bins} engine="sort" options={PLAIN} question="Choose a box" />
+export const BridgeBoard = (props) => <ChooseBoard {...props} engine="bridge" options={props.look} question="Choose a glass plate" />
 
 // Every place gets its own protection. value: { place: card }
 const CITY = { night: 0x1d1545 }
@@ -151,7 +155,7 @@ function GuardBoard({ level, value, onChange, result, solved, disabled, options 
     </>
   )
 }
-export const CityBoard = (props) => <GuardBoard {...props} options={CITY} />
+export const CityBoard = (props) => <GuardBoard {...props} options={props.look ?? CITY} />
 export const LockdownBoard = (props) => <GuardBoard {...props} options={BUILDING} />
 
 // Aim at one island, then fire. value: id
@@ -207,3 +211,47 @@ function StackBoard({ level, value, onChange, result, solved, disabled, options 
 }
 export const RocketBoard = (props) => <StackBoard {...props} options={ROCKET} />
 export const BaseBoard = (props) => <StackBoard {...props} options={BASE} />
+
+// A boss, and the answers are the powers of the hero. value: id
+export function BattleBoard({ level, value, onChange, result, solved, disabled, look }) {
+  const [shots, setShots] = useState({ result: null, count: 0 })
+  if (result && result !== shots.result) setShots({ result, count: shots.count + 1 })
+  return (
+    <>
+      <ArenaStage engine="battle" options={look} level={level} disabled={disabled} state={{ choice: value, shot: shots.count, hit: solved }} labels={NO_LABELS}>
+        {() => <p className="arena-now"><b>⚔️</b> {level.question}</p>}
+      </ArenaStage>
+      <div className="arena-choices is-powers" role="group" aria-label="Choose your power">
+        {level.options.map(({ id, text }, i) => (
+          <button type="button" key={id} className={`color-${i}`} aria-pressed={value === id} disabled={disabled} onClick={() => onChange(id)}>{text}</button>
+        ))}
+      </div>
+    </>
+  )
+}
+const NO_LABELS = []
+
+// A claw machine: the right things have to come out. value: [ids]
+export function ClawBoard({ level, value, onChange, result, solved, disabled, look }) {
+  const toggle = (id) => onChange(value.includes(id) ? value.filter((item) => item !== id) : [...value, id])
+  return (
+    <>
+      <Clue name="Mission">{level.mission}</Clue>
+      <div className="arena-claw">
+        <ArenaStage
+          engine="claw" options={look} level={level} state={{ done: value, solved }} disabled={disabled} onTap={toggle}
+          labels={level.items.map(({ id, text }) => ({ id, text, pressed: value.includes(id), className: value.includes(id) ? 'is-safe' : '', onClick: () => toggle(id) }))}
+        />
+      </div>
+      <div className="arena-list" aria-live="polite">
+        <strong>Your prizes: {value.length}</strong>
+        {value.map((id) => (
+          <button type="button" key={id} disabled={disabled} title="Put back" onClick={() => toggle(id)}>
+            <span>{level.items.find((item) => item.id === id).text}</span>
+            {solved && result.notes?.[id] ? <em>{result.notes[id]}</em> : <b aria-hidden="true">✕</b>}
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}

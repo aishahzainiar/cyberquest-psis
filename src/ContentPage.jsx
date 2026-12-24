@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { contentError, fetchItems, gameOf, KINDS } from './lib/content'
+import { contentError, fetchItems, gameOf, KINDS, testSetOf } from './lib/content'
 import ContentItem from './ContentItem'
 import ContentList from './ContentList'
 import './ManageClasses.css'
@@ -50,11 +50,13 @@ export default function ContentPage() {
   const [params] = useSearchParams()
   const info = KINDS[kind]
   const game = kind === 'level' ? gameOf(id) : null
+  const place = game ?? (kind === 'test_question' ? testSetOf(id) : null) // what the list belongs to
+  const listed = kind === 'level' || kind === 'test_question'
 
-  if (!info || (kind === 'level' && !game) || (id && !game && !info.children) || (!id && PARENTS[kind])) {
+  if (!info || (listed && !place) || (id && !place && !info.children) || (!id && PARENTS[kind])) {
     return <p className="class-empty">This page was not found. <Link className="student-back" to="/admin/content">Back to the Content Manager</Link></p>
   }
-  if (id && !game) return <Parent key={`${kind}-${id}`} kind={kind} id={id} />
+  if (id && !place) return <Parent key={`${kind}-${id}`} kind={kind} id={id} />
 
   return (
     <>
@@ -62,8 +64,9 @@ export default function ContentPage() {
       <header className="admin-header">
         <div>
           <span className="admin-eyebrow">{info.plural.toUpperCase()}</span>
-          <h1>{game ? game.title : info.plural} {info.icon}</h1>
+          <h1>{place ? place.title : info.plural} {info.icon}</h1>
           {game && <p>Every play uses {game.levels} random levels, from easy to hard. More levels make every play different.</p>}
+          {id === 'prepost' && <p>The Pre-Test and the Post-Test use the same questions. Do not change them after a class has started, or the two results cannot be compared.</p>}
           {kind === 'summit' && <p>Every play uses 8 random messages. More messages make every play different.</p>}
           {kind === 'sim' && <p>Hidden labs cannot be opened by lecturers. Lecturers open the visible ones for their classes.</p>}
           {kind === 'class_game' && <p>Quizzes that lecturers made in My Quizzes. Copy one to use it in your own My Quizzes.</p>}

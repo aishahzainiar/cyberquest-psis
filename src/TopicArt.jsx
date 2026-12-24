@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Hero3D from './Hero3D'
 import { playSound } from './lib/sound'
-import { topicCard } from './topicCards'
+import { TEST_ZONE, topicCard } from './topicCards'
 
 const MOODS = ['wave', 'talk', 'power']
 
@@ -29,7 +29,7 @@ export default function TopicArt({ number }) {
           <Hero3D number={number} mood={taps.mood} view="bust" className={taps.say ? 'is-aside' : ''} />
         </button>
       )}
-      <span className="topic-number">CHAPTER {number}</span>
+      <span className="topic-number">{number === TEST_ZONE ? 'TESTS' : `CHAPTER ${number}`}</span>
       {!taps.say && <span className="topic-icon">{card?.icon ?? '📘'}</span>}
       {taps.say && <span className="topic-say" role="status">{taps.say}</span>}
       {card && <span className="topic-hero-name">with {card.hero.name}</span>}

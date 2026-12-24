@@ -10,7 +10,7 @@ function Compare({ icon, title, note, first, rows }) {
       {shown.length > 0 && (
         <div className="report-charts">
           {GROUP_COLUMNS.filter(([key]) => shown.some((row) => row.group[key] !== null)).map(([key, name]) => (
-            <Bars key={key} title={key === 'quiz' ? 'Average best quiz score' : `${name}: completed`} rows={shown.map((row) => ({ name: row.name, own: true, value: row.group[key] }))} />
+            <Bars key={key} title={key === 'quiz' ? 'Average best quiz score' : key === 'tests' ? 'Average test score' : `${name}: completed`} rows={shown.map((row) => ({ name: row.name, own: true, value: row.group[key] }))} />
           ))}
         </div>
       )}

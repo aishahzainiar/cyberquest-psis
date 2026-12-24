@@ -41,16 +41,18 @@ function MenuLink({ to, end, children }) {
 // The chapter of the page that is open now, or null.
 const chapterAt = (pathname) => Number(pathname.match(/^\/student\/(?:topics|quiz|survey)\/(\d+)/)?.[1]) || null
 
-// The syllabus. Learning Hub drops down the chapters, and a chapter drops down its subtopics,
+const inHub = (pathname) => chapterAt(pathname) !== null || pathname.startsWith('/student/tests')
+
+// The syllabus and the tests. Learning Hub drops down the chapters, and a chapter drops down its subtopics,
 // case study, quiz and research surveys. They are closed until somebody opens them or goes to a lesson.
 function LearningHub() {
   const { pathname } = useLocation()
   const [shownAt, setShownAt] = useState(pathname)
-  const [open, setOpen] = useState(() => chapterAt(pathname) !== null)
+  const [open, setOpen] = useState(() => inHub(pathname))
   const [chapter, setChapter] = useState(() => chapterAt(pathname))
   if (shownAt !== pathname) {
     setShownAt(pathname)
-    setOpen(chapterAt(pathname) !== null)
+    setOpen(inHub(pathname))
     setChapter(chapterAt(pathname))
   }
 
@@ -80,6 +82,7 @@ function LearningHub() {
           )}
         </div>
       ))}
+      {open && <div className="menu-chapter"><MenuLink to="/student/tests">🏆 Test Zone</MenuLink></div>}
     </>
   )
 }

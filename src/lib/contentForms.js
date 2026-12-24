@@ -1,5 +1,5 @@
-import { checkLevelForm, RULES, tidyAnswer } from './gameRules'
-import { blankLike, newId } from './content'
+import { checkLevelForm, rulesOf, tidyAnswer } from './gameRules'
+import { blankLike, newId, testSetOf } from './content'
 import { chapterOf } from '../syllabus'
 import { practiceData, practiceForm } from './practiceForm'
 
@@ -167,6 +167,22 @@ export const FORMS = {
     },
   }),
 
+  test_question: {
+    toForm: (row, { parent }) => ({
+      question_text: row?.question_text ?? '', topic_number: row?.topic_number ?? testSetOf(parent)?.chapter ?? 1,
+      options: row?.options.map((item) => option(item.id, item.text)) ?? [...twoOptions(), option('C'), option('D')], correct: row?.correct_option ?? 'A', why: row?.why ?? '',
+    }),
+    toSave(form) {
+      checkOptions(form)
+      const letters = form.options.map((_, i) => 'ABCDEFGH'[i])
+      return {
+        question_text: need(form.question_text, 'Please write the question.'), topic_number: Number(form.topic_number),
+        options: form.options.map((item, i) => ({ id: letters[i], text: item.text.trim() })),
+        correct_option: letters[form.options.findIndex((item) => item.id === form.correct)], why: need(form.why, 'Please write the explanation.'),
+      }
+    },
+  },
+
   practice: withSubtopic({
     toForm: (row) => ({
       level: row?.level ?? 'easy', style: row?.style ?? 'choice', question: row?.question ?? '', why: row?.why ?? '',
@@ -183,7 +199,7 @@ export const FORMS = {
     toForm: (row, { rows, parent }) => ({
       difficulty: row?.difficulty ?? 1,
       level_data: row?.level_data ?? blankLike(rows[0]?.level_data ?? {}),
-      answer: row?.answer ?? (RULES[parent].type === 'choice' ? { choice: '' } : { [RULES[parent].type]: {} }),
+      answer: row?.answer ?? (rulesOf(parent).type === 'choice' ? { choice: '' } : { [rulesOf(parent).type]: {} }),
       why: row?.why ?? '', careful: row?.careful ?? '',
     }),
     toSave(form, { parent }) {

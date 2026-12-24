@@ -75,11 +75,23 @@ export const KINDS = {
     name: 'Activity', plural: 'Activities', icon: '✅', order: true, add: true,
     title: (row) => row.title, detail: (row) => `Activity ${row.task_number}`,
   },
+  test_question: {
+    name: 'Test Question', plural: 'Test Questions', icon: '🏆', verify: true, hide: true, order: true, add: true,
+    title: (row) => row.question_text, detail: (row, index) => `Chapter ${row.topic_number} · Question ${index + 1}`,
+  },
   class_game: {
     name: 'Class Game', plural: 'Class Games by Lecturers', icon: '👩‍🏫', verify: true, copy: true,
     title: (row) => row.title, detail: (row) => `By ${row._owner} · ${row._children} questions`,
   },
 }
+
+// The questions of the Test Zone, in the order of the tests. The pre-test and the post-test share theirs.
+export const TEST_SETS = [
+  { id: 'prepost', title: 'Pre-Test and Post-Test', picture: '🎯' },
+  ...[1, 2, 3, 4, 5].map((number) => ({ id: `ch${number}`, title: `Test Chapter ${number}`, picture: '📝', chapter: number })),
+  { id: 'all', title: 'Test for All Chapters', picture: '🌍' },
+]
+export const testSetOf = (id) => TEST_SETS.find((set) => set.id === id)
 
 export const gameOf = (id) => ALL_GAMES.find((game) => game.id === id)
 export { ALL_GAMES, MODES, TOOLS }

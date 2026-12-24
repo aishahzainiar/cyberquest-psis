@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from './lib/supabase'
-import { ALL_GAMES, contentError, fetchItems, TOOLS } from './lib/content'
+import { ALL_GAMES, contentError, fetchItems, TEST_SETS, TOOLS } from './lib/content'
 import { pictureUrl } from './noteArt'
 import './ManageClasses.css'
 import './Content.css'
@@ -63,6 +63,13 @@ export default function ContentHub() {
                 key={topic._id} to={`/admin/content/topic/${topic._id}`} picture="📘" title={`${topic.topic_number}. ${topic.title}`}
                 parts={['topic', 'note', 'pop', 'mission', 'question', 'practice'].flatMap((kind) => partsOf(kind, topic._id))}
               />
+            ))}
+          </div>
+
+          <h2 className="admin-section-title">🏆 Test Zone</h2>
+          <div className="content-cards">
+            {TEST_SETS.map((set) => (
+              <Card key={set.id} to={`/admin/content/test_question/${set.id}`} picture={set.picture} title={set.title} parts={partsOf('test_question', set.id)} />
             ))}
           </div>
 
