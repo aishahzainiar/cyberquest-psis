@@ -5,7 +5,8 @@ import { createStage } from './scenes/stage'
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // The 3D world with its names and speech bubbles. onSettled(step) is called when everything has arrived.
-export default function SceneView({ scene, step, onSettled }) {
+// film and frozen: for a video that plays by itself and can pause.
+export default function SceneView({ scene, step, onSettled, film = false, frozen = false }) {
   const host = useRef(null)
   const stage = useRef(null)
   const tags = useRef({})
@@ -15,6 +16,7 @@ export default function SceneView({ scene, step, onSettled }) {
   const [failed, setFailed] = useState(false)
 
   useEffect(() => { report.current = onSettled }, [onSettled])
+  useEffect(() => { if (failed) report.current(step) }, [failed, step]) // without 3D the words go on
 
   useEffect(() => {
     const box = host.current
@@ -44,6 +46,7 @@ export default function SceneView({ scene, step, onSettled }) {
     try {
       stage.current = createStage(box, scene, {
         calm: calm(),
+        film,
         place,
         onSettled(index) {
           setSettled(index)
@@ -52,10 +55,12 @@ export default function SceneView({ scene, step, onSettled }) {
       })
     } catch (error) {
       console.error('3D is not available:', error.message)
-      queueMicrotask(() => { setFailed(true); report.current(0) })
+      queueMicrotask(() => setFailed(true))
     }
     return () => { stage.current?.dispose(); stage.current = null }
-  }, [scene])
+  }, [scene, film])
+
+  useEffect(() => { stage.current?.freeze(frozen) }, [frozen, scene])
 
   const shownStep = useRef(0)
   useEffect(() => {

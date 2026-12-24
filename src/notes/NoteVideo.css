@@ -1,0 +1,52 @@
+/* The 3D film inside a note. */
+.note-video { margin: 18px 0 24px; overflow: hidden; border: 1px solid var(--border); border-radius: 20px; background: #070511; }
+.nv-screen { position: relative; }
+.nv-screen .sim3d-view { height: auto; aspect-ratio: 16 / 8.4; min-height: 290px; max-height: 500px; width: 100%; }
+.nv-label { position: absolute; top: 13px; left: 13px; z-index: 4; padding: 5px 12px; border-radius: 20px; background: linear-gradient(100deg, #7c3aed, #c2255c); color: white; font-size: 0.75rem; font-weight: 900; letter-spacing: 1px; }
+.nv-level { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.nv-level.is-bad { box-shadow: inset 0 0 70px #ff3b5c80; }
+.nv-level.is-warn { box-shadow: inset 0 0 60px #ffd1664d; }
+.nv-level.is-ok { box-shadow: inset 0 0 60px #45e6a84d; }
+.nv-start, .nv-end { position: absolute; inset: 0; z-index: 3; display: grid; align-content: center; justify-items: center; gap: 9px; width: 100%; padding: 34px 20px 16px; border: 0; background: #0c092099; color: white; text-align: center; }
+.nv-start span, .nv-resume { display: grid; place-items: center; width: 82px; height: 82px; padding: 0 0 0 7px; border: 0; border-radius: 50%; background: linear-gradient(120deg, #7c3aed, #d6249f); color: white; font-size: 2.125rem; box-shadow: 0 0 0 10px #ffffff24; transition: transform .2s; }
+.nv-start:hover:enabled span, .nv-resume:hover { transform: scale(1.08); }
+.nv-start:disabled { cursor: progress; }
+.nv-start strong { margin-top: 12px; font-family: var(--display); font-size: 1.5rem; font-weight: 400; }
+.nv-start small { max-width: 34rem; font-size: 0.9375rem; line-height: 1.5; }
+.nv-resume { position: absolute; inset: 0; z-index: 3; margin: auto; }
+.nv-end { background: #0c0920e6; animation: nv-in .4s ease-out; }
+.nv-end h3 { margin: 0; font-family: var(--display); font-size: 1.375rem; font-weight: 400; }
+.nv-end ul { display: grid; gap: 7px; max-width: 38rem; margin: 0 0 8px; padding: 0; list-style: none; text-align: left; font-size: 0.9375rem; line-height: 1.45; }
+.nv-end li { padding-left: 28px; position: relative; }
+.nv-end li::before { content: '✅'; position: absolute; left: 0; }
+@keyframes nv-in { from { opacity: 0; } }
+
+.nv-words { display: grid; align-content: center; min-height: 6.5rem; padding: 12px 22px; text-align: center; }
+.nv-words strong { color: var(--gold); font-size: 0.9375rem; }
+.nv-words p { margin: 3px auto 0; max-width: 46rem; font-size: 1.0312rem; font-weight: 700; line-height: 1.5; }
+.nv-bar { display: flex; align-items: center; gap: 10px; padding: 8px 14px 12px; }
+.nv-bar > button { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 1.0625rem; }
+.nv-bar > button:hover:enabled { border-color: var(--glow); }
+.nv-bar > span { flex-shrink: 0; color: var(--muted); font-size: 0.8125rem; font-weight: 800; }
+.nv-line { display: flex; flex: 1; gap: 5px; }
+.nv-line button { flex: 1; padding: 13px 0; border: 0; background: none; }
+.nv-line i { display: block; height: 7px; border-radius: 7px; background: var(--border); }
+.nv-line button:hover i { background: var(--accent-text); }
+.nv-line .is-seen { background: var(--glow); }
+.nv-line .is-now { background: linear-gradient(90deg, var(--glow), var(--gold)); box-shadow: 0 0 9px var(--glow); }
+
+.note-video:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+.note-video:fullscreen .nv-screen { flex: 1; min-height: 0; }
+.note-video:fullscreen .sim3d-view { height: 100%; max-height: none; min-height: 0; aspect-ratio: auto; }
+.note-video:fullscreen .nv-words p { font-size: 1.375rem; max-width: 64rem; }
+.note-video:fullscreen .nv-words strong { font-size: 1.125rem; }
+
+@media (max-width: 600px) {
+  .nv-screen .sim3d-view { aspect-ratio: 1 / 1; }
+  .nv-words { min-height: 10.5rem; padding: 12px 14px; }
+  .nv-words p { font-size: 0.9688rem; }
+  .nv-end { gap: 6px; padding: 14px; }
+  .nv-end ul { font-size: 0.8125rem; }
+  .nv-label { font-size: 0.6875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nv-end { animation: none; } }

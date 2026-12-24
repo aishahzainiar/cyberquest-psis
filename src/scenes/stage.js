@@ -10,9 +10,9 @@ function forget(object) {
   object.traverse((child) => { child.geometry?.dispose(); child.material?.dispose() })
 }
 
-// The 3D world of one simulation. place(spots) gets the positions of all the labels in pixels:
+// The 3D world of one simulation. film: the camera moves a little, and freeze() stops everything. place(spots) gets the positions of all the labels in pixels:
 // { id, x, y, top }, where y is below the model and top is above it.
-export function createStage(host, scene, { calm, place, onSettled }) {
+export function createStage(host, scene, { calm, film, place, onSettled }) {
   const renderer = new T.WebGLRenderer({ antialias: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
@@ -205,9 +205,12 @@ export function createStage(host, scene, { calm, place, onSettled }) {
   }
 
   let last = 0
+  let time = 0
+  let frozen = false
   function frame(ms) {
-    const gap = Math.min(0.2, (ms - last) / 1000 || 0)
+    const gap = frozen ? 0 : Math.min(0.2, (ms - last) / 1000 || 0)
     last = ms
+    time += gap
     simplify(gap)
     clock += gap
     if (!settled && clock >= settleTime(scene.steps[step])) settle()
@@ -217,11 +220,15 @@ export function createStage(host, scene, { calm, place, onSettled }) {
       controls.target.lerp(target, ease * 0.7)
       if (camera.position.distanceTo(eye) < 0.02) flying = false
     }
+    if (film && !calm && !flying && !frozen) {
+      const turn = Math.cos(time * 0.35) * gap * 0.06
+      camera.position.sub(controls.target).applyAxisAngle(camera.up, turn).add(controls.target)
+    }
     controls.update()
-    if (!calm) stars.rotation.y = ms / 90000
-    moveNodes(ms / 1000, ease)
+    if (!calm) stars.rotation.y = time / 90
+    moveNodes(time, ease)
     moveFlights()
-    for (const tunnel of tunnels) tunnel.material.opacity = calm ? 0.2 : 0.17 + Math.sin(ms / 300) * 0.06
+    for (const tunnel of tunnels) tunnel.material.opacity = calm ? 0.2 : 0.17 + Math.sin(time * 3.3) * 0.06
     renderer.render(world, camera)
   }
 
@@ -240,6 +247,7 @@ export function createStage(host, scene, { calm, place, onSettled }) {
 
   return {
     go,
+    freeze(on) { frozen = on },
     dispose() {
       renderer.setAnimationLoop(null)
       watcher.disconnect()

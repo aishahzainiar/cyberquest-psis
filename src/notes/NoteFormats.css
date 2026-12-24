@@ -272,11 +272,6 @@
 @container (max-width: 700px) { .nf-split { grid-template-columns: minmax(0, 1fr); } .nf-museum-view { height: 320px; } }
 
 /* Simulation between the notes */
-.nf-sim h2 { margin: 14px 0 16px; }
-.nf-sim .sim3d-caption { min-height: 130px; }
-.nf-sim-count { font-weight: 900; }
-.nf-sim .sim3d-main > footer { padding-bottom: 16px; }
-.nf-sim-link { color: var(--green-text); font-size: 0.9375rem; font-weight: 800; }
 
 @media (prefers-reduced-motion: reduce) {
   .nf *, .nf *::before, .nf *::after { animation: none !important; transition: none !important; }

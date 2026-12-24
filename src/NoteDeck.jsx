@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { splitNote } from './lib/noteBlocks'
 import { loadPlace, savePlace } from './lib/slides'
 import { useMaximize } from './lib/useMaximize'
 import { playSound } from './lib/sound'
 import { topicCard } from './topicCards'
+import HeroBuddy from './HeroBuddy'
 import NoteIntro from './NoteIntro'
-import NoteSim from './notes/NoteSim'
 import NoteSlide from './NoteSlide'
 import PopQuiz from './PopQuiz'
 import './App.css'
@@ -17,6 +17,7 @@ export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter',
   const [opened, setOpened] = useState({})   // slide id -> cards opened at least once
   const [picked, setPicked] = useState({})   // quiz id -> options tried
   const [maximized, setMaximized] = useMaximize()
+  const [news, setNews] = useState(null)     // what the hero reacts to
   const slideRef = useRef(null)
   const moved = useRef(false)
 
@@ -30,21 +31,34 @@ export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter',
     slideRef.current.scrollIntoView({ block: 'start' })
   }, [place.index])
 
+  const tell = useCallback((say, mood) => setNews({ say, mood: { name: mood } }), [])
+  const onVideo = useCallback((event) => {
+    if (event === 'end') tell('Now you know how it happens! Open everything below to learn more.', 'happy')
+    else tell('Watch closely...', 'think')
+  }, [tell])
+
   function go(index) {
     const next = { index, furthest: Math.max(index, place.furthest) }
     moved.current = true
     playSound('page')
+    setNews(null)
     setPlace(next)
     savePlace(placeKey, next)
   }
 
   function see(card) {
-    if (!opened[slide.id]?.[card]) playSound('open')
+    if (!opened[slide.id]?.[card]) {
+      playSound('open')
+      if (openCount + 1 >= cardCount) tell('You opened everything. Well done!', 'happy')
+      else tell(`Good! ${openCount + 1} of ${cardCount} opened.`, 'wave')
+    }
     setOpened((old) => ({ ...old, [slide.id]: { ...old[slide.id], [card]: true } }))
   }
 
   function pick(option) {
     playSound(option === slide.quiz.correct_option ? 'right' : 'wrong')
+    if (option === slide.quiz.correct_option) tell('Yes! That is right!', 'happy')
+    else tell('Not that one. Try again, I believe in you!', 'no')
     setPicked({ ...picked, [slide.id]: [...tried, option] })
   }
 
@@ -77,9 +91,10 @@ export default function NoteDeck({ slides, parts, topicNumber, name = 'Chapter',
         <div className="progress-track"><span style={{ width: `${((place.index + 1) / slides.length) * 100}%` }}></span></div>
       </section>
 
-      {slide.intro && <NoteIntro key={slide.id} note={slide.intro} part={slide.part} parts={parts} color={topicCard(topicNumber)?.color ?? 'purple'} topicNumber={topicNumber} />}
-      {slide.note && <NoteSlide key={slide.id} note={slide.note} topicNumber={topicNumber} seen={opened[slide.id] ?? {}} onSee={see} />}
-      {slide.sim && <NoteSim key={slide.id} sceneId={slide.sim} />}
+      <HeroBuddy topicNumber={topicNumber} slide={slide} opened={opened[slide.id] ?? {}} tried={tried} news={news} />
+
+      {slide.intro && <NoteIntro key={slide.id} note={slide.intro} part={slide.part} parts={parts} color={topicCard(topicNumber)?.color ?? 'purple'} />}
+      {slide.note && <NoteSlide key={slide.id} note={slide.note} topicNumber={topicNumber} seen={opened[slide.id] ?? {}} onSee={see} onVideo={onVideo} />}
       {slide.quiz && (
         <PopQuiz key={slide.id} quiz={slide.quiz} picked={tried} onPick={pick} />
       )}

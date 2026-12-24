@@ -1,6 +1,8 @@
-import { pictureUrl } from './noteArt'
+import Hero3D from './Hero3D'
 import { topicCard } from './topicCards'
 import './HeroSays.css'
+
+const WAVE = { name: 'wave' }
 
 // A message from the hero of a topic. Shows the hero's own cheer by default.
 export default function HeroSays({ topicNumber, children }) {
@@ -9,7 +11,7 @@ export default function HeroSays({ topicNumber, children }) {
 
   return (
     <div className="hero-says">
-      <img src={pictureUrl(hero.picture)} alt="" />
+      <Hero3D number={topicNumber} mood={WAVE} />
       <div>
         <strong>{hero.name}, {hero.role}</strong>
         <p>{children ?? hero.cheer}</p>

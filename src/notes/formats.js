@@ -17,54 +17,54 @@ export const FORMATS = {
   journey: ['🗺️', 'Quest Map', 'Move to the next stop'],
 }
 
-// Title of a note, without its number: [format, 3D simulation that follows the note].
+// Title of a note, without its number: [format, 3D video in the note (see src/scenes)].
 const NOTES = {
   'key terms: risk, threat, vulnerability and attack': ['comic', 'open-window'],
-  'types of cybersecurity studies': ['book'],
-  'goals of information security': ['museum'],
-  'attackers and hackers': ['board'],
-  'types of security threats and hazards': ['wheel'],
+  'types of cybersecurity studies': ['book', 'four-jobs'],
+  'goals of information security': ['museum', 'cia-triad'],
+  'attackers and hackers': ['board', 'three-hats'],
+  'types of security threats and hazards': ['wheel', 'many-dangers'],
   'sources of security threats': ['chat', 'inside-outside'],
 
-  'security attacks and attack vectors': ['story'],
-  'classification of security attacks': ['book'],
+  'security attacks and attack vectors': ['story', 'way-in'],
+  'classification of security attacks': ['book', 'four-attacks'],
   'types of security attacks': ['comic', 'ddos-flood'],
-  'types of malicious code': ['dex'],
-  'impersonation-based social engineering': ['story'],
+  'types of malicious code': ['dex', 'malware-family'],
+  'impersonation-based social engineering': ['story', 'tailgating'],
   'computer-based social engineering: phishing': ['board', 'phishing'],
-  'mobile-based social engineering': ['chat'],
+  'mobile-based social engineering': ['chat', 'smishing'],
   'cyber kill methodology flow': ['journey', 'kill-chain'],
 
   'levels of it infrastructure': ['tower', 'four-levels'],
-  'classification of infrastructure security': ['boxes'],
+  'classification of infrastructure security': ['boxes', 'many-layers'],
   'common security infrastructure': ['museum', 'firewall-dmz'],
-  'common malware': ['dex'],
+  'common malware': ['dex', 'wannacry'],
   'malicious software protection programs': ['boxes', 'antivirus'],
   'protection of physical equipment': ['comic', 'server-room'],
   'application security hardening': ['journey', 'patch-race'],
   'cybersecurity and infosec tools': ['terminal', 'tool-team'],
 
-  'security policy governance and management': ['book'],
-  'information classification': ['tower'],
-  'security policy document': ['chat'],
-  'username and password management': ['terminal'],
-  'file and folder permissions': ['boxes'],
+  'security policy governance and management': ['book', 'rule-makers'],
+  'information classification': ['tower', 'right-label'],
+  'security policy document': ['chat', 'written-rules'],
+  'username and password management': ['terminal', 'brute-force'],
+  'file and folder permissions': ['boxes', 'two-doors'],
   'protecting data': ['museum', 'two-locks'],
   'security procedures and policies': ['story', 'found-usb'],
   'privilege management': ['tower', 'small-keys'],
-  'single sign-on (sso)': ['chat'],
-  'auditing': ['board'],
+  'single sign-on (sso)': ['chat', 'one-login'],
+  'auditing': ['board', 'log-detective'],
 
-  'information assurance and information security': ['book'],
+  'information assurance and information security': ['book', 'bigger-picture'],
   'risk identification': ['journey', 'risk-steps'],
-  'the 5 pillars of information assurance': ['museum'],
+  'the 5 pillars of information assurance': ['museum', 'signed-message'],
   'plan-do-check-act (pdca) model': ['wheel', 'pdca-wheel'],
   'laws and regulations': ['comic', 'data-breach'],
-  'security awareness and training': ['story'],
+  'security awareness and training': ['story', 'drill-day'],
 }
 const settingsOf = ({ title }) => NOTES[title.replace(/^[\d.]+\s+/, '').trim().toLowerCase()]
 
-export const simulationAfter = (note) => settingsOf(note)?.[1]
+export const videoOf = (note) => settingsOf(note)?.[1]
 
 // A note that a teacher added gets a format from its title, so it always looks the same.
 export function formatOf(note) {

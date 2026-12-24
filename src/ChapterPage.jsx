@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { fetchJourney } from './lib/journey'
 import Activities from './Activities'
+import HeroGuide from './HeroGuide'
 import HomeLink from './HomeLink'
 import NoClass from './NoClass'
 import MissionPlay from './MissionPlay'
@@ -45,6 +46,7 @@ export default function ChapterPage() {
             </div>
           </header>
           {chapter.steps.length === 0 && <p>Notes for this chapter are coming soon.</p>}
+          <HeroGuide chapter={chapter} />
           <div className="chapter-steps">
             <TopicSteps topic={chapter} />
             {chapter.next && <Link className="primary-btn" to={chapter.next.path}>{chapter.next.icon} {chapter.next.action}</Link>}

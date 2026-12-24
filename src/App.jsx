@@ -144,8 +144,8 @@ function HomePage() {
             <div className="section-heading">
               <div>
                 <span className="eyebrow">📚 LEARNING HUB</span>
-                <h2>Choose your <span>learning path.</span></h2>
-                <p>Five chapters, step by step. One Cyber Hero journey.</p>
+                <h2>Start your <span>learning path.</span></h2>
+                <p>Complete all five chapters, step by step. Tap a hero to say hi!</p>
               </div>
             </div>
 

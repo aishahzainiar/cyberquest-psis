@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import NoteFormat from './notes/NoteFormat'
-import { FORMATS, formatOf, partsOf } from './notes/formats'
+import NoteVideo from './notes/NoteVideo'
+import { FORMATS, formatOf, partsOf, videoOf } from './notes/formats'
 import { lessonFor, pictureUrl } from './noteArt'
 
 const KEY = 'cyberquest-flip-cards'
@@ -40,10 +41,11 @@ function FlipCards({ cards, seen, onSee }) {
 const Texts = ({ texts }) => texts.map(({ text }) => <p className="flip-text" key={text}>{text}</p>)
 
 // One note. Every note has its own format, and a reader who likes simple cards can choose them instead.
-export default function NoteSlide({ note, topicNumber, seen, onSee }) {
+export default function NoteSlide({ note, topicNumber, seen, onSee, onVideo }) {
   const [simple, setSimple] = useState(saved)
   const format = formatOf(note)
   const { cards, before, after } = partsOf(note)
+  const video = videoOf(note)
   const picture = lessonFor(note.title).main
 
   function change() {
@@ -53,6 +55,9 @@ export default function NoteSlide({ note, topicNumber, seen, onSee }) {
 
   return (
     <section className="note-slide">
+      <h2 tabIndex={-1}><img src={pictureUrl(picture)} alt="" />{note.title}</h2>
+      <Texts texts={before} />
+      {video && <NoteVideo sceneId={video} onEvent={onVideo} />}
       {format && (
         <div className="nf-top">
           {!simple && <span className="nf-badge">{FORMATS[format][0]} {FORMATS[format][1]}</span>}
@@ -60,8 +65,6 @@ export default function NoteSlide({ note, topicNumber, seen, onSee }) {
           <button type="button" className="nf-switch" onClick={change}>{simple ? '✨ Show the fun version' : '🃏 Simple cards'}</button>
         </div>
       )}
-      <h2 tabIndex={-1}><img src={pictureUrl(picture)} alt="" />{note.title}</h2>
-      <Texts texts={before} />
       {format && (simple
         ? <FlipCards cards={cards} seen={seen} onSee={onSee} />
         : <NoteFormat format={format} cards={cards} seen={seen} onSee={onSee} topicNumber={topicNumber} title={note.title} picture={picture} />)}

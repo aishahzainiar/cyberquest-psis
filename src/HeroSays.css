@@ -1,5 +1,5 @@
 .hero-says { display: flex; align-items: flex-end; gap: 18px; max-width: 51.25rem; margin: 0 0 22px; }
-.hero-says > img { width: 88px; height: 88px; flex-shrink: 0; filter: drop-shadow(0 8px 8px #00000066); }
+.hero-says > .hero-3d { width: 104px; height: 116px; flex-shrink: 0; }
 .hero-says > div { position: relative; flex: 1; padding: 14px 18px; border: 2px solid var(--glow); border-radius: 18px; background: var(--surface); }
 /* The tail of the speech bubble. */
 .hero-says > div::before {
@@ -19,7 +19,7 @@
 
 @media (max-width: 560px) {
   .hero-says { gap: 14px; }
-  .hero-says > img { width: 62px; height: 62px; }
+  .hero-says > .hero-3d { width: 76px; height: 92px; }
 }
 
 .quiz-score + .hero-says { margin-top: 22px; }

@@ -2,9 +2,9 @@ import * as T from 'three'
 
 // The 3D models of the simulations, made from simple shapes. The front of a model looks at +z.
 // userData.height is where a speech bubble goes. userData.tick(time, state) moves the parts.
-const mat = (color, glow = 0, more = {}) => new T.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.1, emissive: color, emissiveIntensity: glow, ...more })
+export const mat = (color, glow = 0, more = {}) => new T.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.1, emissive: color, emissiveIntensity: glow, ...more })
 
-function part(group, geometry, material, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
+export function part(group, geometry, material, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
   const mesh = new T.Mesh(geometry, material)
   mesh.position.set(x, y, z)
   mesh.rotation.set(rx, ry, rz)
@@ -13,9 +13,9 @@ function part(group, geometry, material, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz
   group.add(mesh)
   return mesh
 }
-const box = (w, h, d) => new T.BoxGeometry(w, h, d)
-const ball = (r) => new T.SphereGeometry(r, 24, 16)
-const tube = (top, bottom, h, sides = 24) => new T.CylinderGeometry(top, bottom, h, sides)
+export const box = (w, h, d) => new T.BoxGeometry(w, h, d)
+export const ball = (r) => new T.SphereGeometry(r, 24, 16)
+export const tube = (top, bottom, h, sides = 24) => new T.CylinderGeometry(top, bottom, h, sides)
 
 function make(height, build) {
   const group = new T.Group()
