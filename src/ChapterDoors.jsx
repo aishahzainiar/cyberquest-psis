@@ -16,7 +16,7 @@ function remember(place, number) {
   try { sessionStorage.setItem(`cyberquest-door-${place}`, number) } catch { /* the doors are closed next time */ }
 }
 
-// The five chapters as doors, each with its hero. A click opens one, and its items drop down.
+// The five chapters as doors, each with its hero (simulations, quiz games, labs and games). A click opens one, and its items drop down.
 // The open door is remembered, so a student comes back to the same chapter. ?chapter=2 opens one too.
 //   place      a name for this page
 //   items      each with a subtopic
@@ -82,7 +82,7 @@ export default function ChapterDoors({ place, items, status, children }) {
           </button>,
           here && (
             <section key={`drop-${number}`} id={`door-${place}-${number}`} className={`door-drop is-${card.color}`} style={{ '--at': i }} aria-label={title}>
-              <div className="door-tiles">{chapter.items.map(children)}</div>
+              <div className={`door-tiles ${chapter.items.length < 4 ? 'is-few' : ''}`}>{chapter.items.map(children)}</div>
             </section>
           ),
         ]
@@ -96,7 +96,7 @@ export default function ChapterDoors({ place, items, status, children }) {
 export function ChapterTile({ to, color, picture, subtopic, title, tagline, facts = [], badge, part, done, action }) {
   return (
     <Link className={`door-tile is-${color} ${done ? 'is-done' : ''}`} to={to}>
-      <span className="door-picture"><img src={pictureUrl(picture)} alt="" /><small>{subtopic}</small></span>
+      <span className="door-picture"><img src={pictureUrl(picture)} alt="" />{subtopic && <small>{subtopic}</small>}</span>
       <span className="door-about">
         <strong>{title}{badge && <em>{badge}</em>}</strong>
         <span>{tagline}</span>

@@ -1,15 +1,6 @@
 /* Quiz Games: choosing a chapter and a level */
 .practice-styles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
 .practice-styles li { padding: 6px 12px; border-radius: 20px; background: var(--accent-soft); color: var(--accent-text); font-size: 0.8125rem; font-weight: 800; }
-.practice-topics .topic-info h3 { min-height: 2.6em; }
-.practice-levels { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.practice-levels a { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 11px 14px; border: 2px solid var(--accent); border-radius: 13px; background: var(--surface-2); color: var(--text); font-weight: 800; text-decoration: none; }
-.practice-levels a:hover { border-color: var(--glow); }
-.practice-levels a.done { border-color: var(--border); }
-.practice-levels small { white-space: nowrap; color: var(--muted); font-size: 0.8125rem; }
-.practice-levels .done small { color: var(--green-text); }
-.practice-levels i { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--bg); overflow: hidden; }
-.practice-levels b { display: block; height: 100%; background: var(--glow); }
 
 /* One question */
 .practice .note-maximize { margin-left: auto; }

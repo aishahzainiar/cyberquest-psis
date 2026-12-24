@@ -2695,3 +2695,7 @@ Yes! That is right! => Ya! Betul!
 Not that one. Try again, I believe in you! => Bukan yang itu. Cuba lagi, saya yakin dengan anda!
 Tap a chapter to open it => Tekan satu bab untuk membukanya
 {#} of {#} labs done => {} daripada {} makmal siap
+Warm up with the basics. => Panaskan badan dengan perkara asas.
+Ready for more? Speed up! => Sedia untuk lagi? Pecut!
+Only for real Cyber Heroes! => Hanya untuk Wira Siber sejati!
+{#} of {#} questions => {} daripada {} soalan

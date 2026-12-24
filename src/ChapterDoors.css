@@ -47,6 +47,14 @@
 @keyframes door-drop { from { opacity: 0; transform: translateY(-22px) scale(.96, .6); } }
 .door-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 9px; }
 
+/* Room for bigger tiles, such as the three levels of the quiz games. */
+.door-tiles.is-few { gap: 12px; }
+.is-few .door-tile { grid-template-columns: 78px minmax(0, 1fr); min-height: 128px; padding: 12px 14px; }
+.is-few .door-picture img { width: 74px; height: 74px; }
+.is-few .door-about { gap: 6px; font-size: 0.875rem; }
+.is-few .door-about strong { font-family: var(--display); font-size: 1.1875rem; font-weight: 400; }
+.is-few .door-go { left: 68px; top: calc(50% + 14px); width: 30px; height: 30px; font-size: 0.75rem; }
+
 .door-tile { position: relative; display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 11px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent); border-radius: 16px; background: linear-gradient(110deg, color-mix(in srgb, var(--deep) 62%, transparent), #1d1438 62%); color: var(--text); text-align: left; transition: transform .18s, border-color .18s, box-shadow .18s; animation: tile-in .4s .12s backwards; }
 .door-tile:hover, .door-tile:focus-visible { transform: translateY(-3px); border-color: var(--tone); box-shadow: 0 8px 22px color-mix(in srgb, var(--tone) 32%, transparent); }
 .door-tile:focus-visible { outline: 2px solid var(--gold); }
@@ -78,6 +86,8 @@
   .door-drop { padding: 12px; transform-origin: 50% 0; background: #150d2cf2; }
   .door-tile { grid-template-columns: 58px minmax(0, 1fr) 34px; padding: 9px 10px; }
   .door-go { position: static; width: 34px; height: 34px; box-shadow: none; font-size: 0.875rem; }
+  .is-few .door-tile { grid-template-columns: 78px minmax(0, 1fr) 40px; min-height: 0; }
+  .is-few .door-go { width: 40px; height: 40px; }
   .door-drop::before { left: 52px; top: -13px; height: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {

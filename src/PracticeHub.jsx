@@ -1,13 +1,24 @@
 import { useEffect, useState } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
+import { useOutletContext } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import ChapterDoors, { ChapterTile } from './ChapterDoors'
 import { practiceError, STYLES } from './lib/practice'
 import { MODES } from './simTools'
-import { topicCard } from './topicCards'
-import { pictureUrl } from './noteArt'
 import './App.css'
 import './Student.css'
 import './Practice.css'
+
+const LOOKS = {
+  easy: { picture: '🌟', color: 'mint', tagline: 'Warm up with the basics.' },
+  intermediate: { picture: '⚡', color: 'yellow', tagline: 'Ready for more? Speed up!' },
+  hard: { picture: '🔥', color: 'pink', tagline: 'Only for real Cyber Heroes!' },
+}
+const isDone = (level) => level.total > 0 && level.solved === level.total
+
+function progress(levels) {
+  const sum = (name) => levels.reduce((all, level) => all + level[name], 0)
+  return { text: `${sum('solved')} of ${sum('total')} questions`, part: sum('solved') / sum('total') }
+}
 
 export default function PracticeHub() {
   const { profile } = useOutletContext()
@@ -20,7 +31,9 @@ export default function PracticeHub() {
   }, [])
 
   const rows = data?.data ?? []
-  const topics = [...new Set(rows.map((row) => row.topic_number))]
+  const levels = MODES.flatMap((mode) => rows.filter((row) => row.level === mode.id).map((row) => (
+    { ...row, ...LOOKS[mode.id], id: `${row.topic_number}-${mode.id}`, title: mode.name, subtopic: `${row.topic_number}.0` }
+  )))
 
   return (
     <>
@@ -38,42 +51,21 @@ export default function PracticeHub() {
 
       {!data && <p>Loading the quiz games...</p>}
       {data?.error && <div className="student-error" role="alert">{practiceError(data.error)}</div>}
-      {data?.data && topics.length === 0 && <p>Quiz Games are coming soon.</p>}
+      {data?.data && levels.length === 0 && <p>Quiz Games are coming soon.</p>}
 
-      {topics.length > 0 && (
-        <div className="topic-grid centered practice-topics">
-          {topics.map((number) => {
-            const levels = rows.filter((row) => row.topic_number === number)
-            const { color, hero } = topicCard(number) ?? { color: 'purple', hero: { picture: '🤖' } }
+      {levels.length > 0 && (
+        <ChapterDoors place="quiz-games" items={levels} status={progress}>
+          {(level) => {
+            const done = isDone(level)
             return (
-              <article className="topic-card" key={number}>
-                <div className={`topic-art ${color}`}>
-                  <span className="topic-number">CHAPTER {number}</span>
-                  <img className="topic-hero" src={pictureUrl(hero.picture)} alt="" />
-                </div>
-                <div className="topic-info">
-                  <h3>{levels[0].title}</h3>
-                  <ul className="practice-levels">
-                    {MODES.map((mode) => {
-                      const level = levels.find((row) => row.level === mode.id)
-                      if (!level) return null
-                      const done = level.solved === level.total
-                      return (
-                        <li key={mode.id}>
-                          <Link className={done ? 'done' : ''} to={`/student/quiz-games/${number}/${mode.id}`}>
-                            <span>{mode.icon} {mode.name}</span>
-                            <small>{done ? '✓ Done' : `${level.solved} of ${level.total}`}</small>
-                            <i><b style={{ width: `${(level.solved / level.total) * 100}%` }}></b></i>
-                          </Link>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              </article>
+              <ChapterTile
+                key={level.id} {...level} to={`/student/quiz-games/${level.topic_number}/${level.level}`} subtopic={null}
+                done={done} part={level.solved / level.total} facts={[`${level.solved} of ${level.total} questions`]}
+                action={done ? 'Play Again →' : level.solved > 0 ? 'Continue →' : 'Play Now →'}
+              />
             )
-          })}
-        </div>
+          }}
+        </ChapterDoors>
       )}
     </>
   )
