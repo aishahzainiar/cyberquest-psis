@@ -2,19 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { lecturerSpace } from './lib/rpc'
+import { describeSignUpError } from './lib/signUp'
 import LanguageSwitch from './LanguageSwitch'
 import './Login.css'
 import './MyClasses.css'
 
 const EMPTY_FORM = { role: 'student', code: '', fullName: '', idNumber: '', email: '', password: '', confirm: '' }
-
-function describeError(error) {
-  // Supabase hides the cause when the profile trigger fails; a repeated ID is the usual one.
-  if (/database error/i.test(error.message)) {
-    return 'Could not create your account. Your student or staff ID may already be registered.'
-  }
-  return error.message
-}
 
 export default function Register() {
   const [form, setForm] = useState(EMPTY_FORM)
@@ -54,7 +47,7 @@ export default function Register() {
         password: form.password,
         options: { data: { full_name: fullName, user_id_number: idNumber, ...(lecturer && { role: 'lecturer', lecturer_code: form.code }) } },
       })
-      if (signUpError) throw new Error(describeError(signUpError))
+      if (signUpError) throw new Error(describeSignUpError(signUpError))
       setResult(data.session ? 'ready' : 'confirm')
     } catch (err) {
       setError(err.message || 'Registration failed. Please try again.')

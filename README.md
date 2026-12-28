@@ -66,7 +66,7 @@ Untuk berhenti, tekan **Ctrl + C** dalam PowerShell.
 | --- | --- | --- |
 | **Student** (pelajar) | Daftar sendiri di **Join Now** | Belajar, bermain dan melihat kemajuan sendiri |
 | **Lecturer** (pensyarah) | Daftar di **Join Now**, pilih *Lecturer* dan masukkan **Lecturer Code** daripada pentadbir | Urus kelas, kuiz, papan dan laporan kelas sendiri, serta cuba semua bahan pelajar |
-| **Admin** (pentadbir) | Admin sedia ada membuka **Manage Admins**. Admin yang pertama: pemilik projek menukar `role` kepada `admin` dalam jadual `profiles` di Supabase | Urus semua pengguna, kelas dan kandungan |
+| **Admin** (pentadbir) | Admin sedia ada menambahnya di **Manage Admins**. Admin yang pertama: pemilik projek menukar `role` kepada `admin` dalam jadual `profiles` di Supabase | Urus semua pengguna, kelas dan kandungan |
 
 Tiada sesiapa boleh mendaftar sendiri sebagai pentadbir.
 
@@ -108,9 +108,10 @@ Untuk pelajar yang mengulang, buat **kelas baharu** bagi sesi baharu. Mereka ber
 
 | Menu | Kegunaan |
 | --- | --- |
-| **Manage Lecturers** | Ambil atau tukar **Lecturer Code**, dan urus pensyarah |
+| **Manage Lecturers** | Tambah, edit dan padam pensyarah, tetapkan semula kata laluan, dan ambil atau tukar **Lecturer Code** |
 | **Manage Classes** | Urus semua kelas |
-| **Manage Students** | Betulkan nama dan nombor pelajar, dan tetapkan kelas |
+| **Manage Admins** | Tambah, edit dan padam admin, dan tetapkan semula kata laluan |
+| **Manage Students** | Tambah, edit dan padam pelajar, tetapkan semula kata laluan, dan masukkan ke dalam kelas |
 | **Content Manager** | Tambah, ubah, sembunyi atau padam nota, soalan, kajian kes, makmal dan permainan |
 | **Analytics, Reports** | Keputusan semua kelas |
 | **Research Surveys** | Tulis dan buka soalan pre-survey dan post-survey setiap chapter |
@@ -132,7 +133,7 @@ Turutan fail:
 4. `cyber_labs.sql`, `simulators.sql`, `sim_catalogue.sql`, `summit_game.sql`, `cyber_games.sql`, `arena_games.sql`, `quiz_games.sql`, `class_games.sql`
 5. `content_admin.sql`, `translations.sql`, `notifications.sql`, `surveys.sql`
 6. `self_registration.sql`, `lecturer_space.sql`, `staff_learning.sql`, `class_sessions.sql`
-7. `tests.sql`, `reports.sql`, `class_boss.sql`, `hero_shop.sql`, `hero_rewards.sql`
+7. `tests.sql`, `reports.sql`, `class_boss.sql`, `hero_shop.sql`, `hero_rewards.sql`, `manage_users.sql`
 <!-- /sql-order -->
 
 **Selepas menjalankan semula fail lama** (kumpulan 1 hingga 5), jalankan semula kumpulan 6 dan 7 mengikut turutan. Fail lama membawa balik peraturan yang asal, dan fail dalam kumpulan itu mengemas kininya semula.

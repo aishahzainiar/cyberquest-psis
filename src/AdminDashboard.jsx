@@ -29,14 +29,14 @@ export default function AdminDashboard() {
         <Link className="admin-card pink" to="/admin/admins">
           <div className="admin-card-icon">🛡️</div>
           <h3>Manage Admins</h3>
-          <p>Give admin access to people that you trust.</p>
+          <p>Add, edit and delete admins, and reset their passwords.</p>
           <span>Open →</span>
         </Link>
 
         <Link className="admin-card lavender" to="/admin/lecturers">
           <div className="admin-card-icon">👩‍🏫</div>
           <h3>Manage Lecturers</h3>
-          <p>Give lecturer access and assign classes.</p>
+          <p>Add, edit and delete lecturers, and reset their passwords.</p>
           <span>Open →</span>
         </Link>
 
@@ -50,7 +50,7 @@ export default function AdminDashboard() {
         <Link className="admin-card mint" to="/admin/students">
           <div className="admin-card-icon">🎓</div>
           <h3>Manage Students</h3>
-          <p>Enrol registered students in classes.</p>
+          <p>Add, edit and delete students, and reset their passwords.</p>
           <span>Open →</span>
         </Link>
 

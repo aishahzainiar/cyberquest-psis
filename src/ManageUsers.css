@@ -1,0 +1,13 @@
+.user-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.user-tabs .class-btn { text-decoration: none; }
+.user-tabs .class-btn.active { background: var(--accent-soft); border-color: var(--accent-text); color: var(--accent-text); }
+
+.user-password { display: flex; gap: 8px; margin-bottom: 18px; }
+.class-form .user-password input { flex: 1; min-width: 0; margin-bottom: 0; font-family: ui-monospace, monospace; }
+.user-password .class-btn { flex: none; }
+
+.user-login p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.user-login strong { font-family: ui-monospace, monospace; font-size: 1.0625rem; user-select: all; }
+
+.user-table .class-btn { white-space: nowrap; padding: 8px 12px; }
+.user-self { align-self: center; color: var(--muted); font-size: 0.875rem; }
