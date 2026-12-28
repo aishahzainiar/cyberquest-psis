@@ -26,6 +26,13 @@ export default function AdminDashboard() {
       <h2 className="admin-section-title">Platform Management</h2>
 
       <section className="admin-grid">
+        <Link className="admin-card pink" to="/admin/admins">
+          <div className="admin-card-icon">🛡️</div>
+          <h3>Manage Admins</h3>
+          <p>Give admin access to people that you trust.</p>
+          <span>Open →</span>
+        </Link>
+
         <Link className="admin-card lavender" to="/admin/lecturers">
           <div className="admin-card-icon">👩‍🏫</div>
           <h3>Manage Lecturers</h3>
