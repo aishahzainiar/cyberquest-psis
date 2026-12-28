@@ -24,7 +24,7 @@ const MANAGE = {
     ['/student', '📚 Learning Path'],
     ['/admin/students', '🎓 Manage Students'],
     ['/admin/lecturers', '👩‍🏫 Manage Lecturers'],
-    ['/admin/admins', '🛡️ Manage Admins'],
+    ['/admin/users', '👥 Manage Users'],
     ['/admin/classes', '🏫 Manage Classes'],
     ['/admin/content', '🗂️ Content Manager'],
     ['/admin/analytics', '📊 Analytics'],

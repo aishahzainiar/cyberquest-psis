@@ -66,7 +66,7 @@ Untuk berhenti, tekan **Ctrl + C** dalam PowerShell.
 | --- | --- | --- |
 | **Student** (pelajar) | Daftar sendiri di **Join Now** | Belajar, bermain dan melihat kemajuan sendiri |
 | **Lecturer** (pensyarah) | Daftar di **Join Now**, pilih *Lecturer* dan masukkan **Lecturer Code** daripada pentadbir | Urus kelas, kuiz, papan dan laporan kelas sendiri, serta cuba semua bahan pelajar |
-| **Admin** (pentadbir) | Admin sedia ada menambahnya di **Manage Admins**. Admin yang pertama: pemilik projek menukar `role` kepada `admin` dalam jadual `profiles` di Supabase | Urus semua pengguna, kelas dan kandungan |
+| **Admin** (pentadbir) | Admin sedia ada menambahnya di **Manage Users**. Admin yang pertama: pemilik projek menukar `role` kepada `admin` dalam jadual `profiles` di Supabase | Urus semua pengguna, kelas dan kandungan |
 
 Tiada sesiapa boleh mendaftar sendiri sebagai pentadbir.
 
@@ -110,7 +110,7 @@ Untuk pelajar yang mengulang, buat **kelas baharu** bagi sesi baharu. Mereka ber
 | --- | --- |
 | **Manage Lecturers** | Tambah, edit dan padam pensyarah, tetapkan semula kata laluan, dan ambil atau tukar **Lecturer Code** |
 | **Manage Classes** | Urus semua kelas |
-| **Manage Admins** | Tambah, edit dan padam admin, dan tetapkan semula kata laluan |
+| **Manage Users** | Lihat semua pengguna; tambah, edit dan padam pelajar, pensyarah dan admin, dan tetapkan semula kata laluan |
 | **Manage Students** | Tambah, edit dan padam pelajar, tetapkan semula kata laluan, dan masukkan ke dalam kelas |
 | **Content Manager** | Tambah, ubah, sembunyi atau padam nota, soalan, kajian kes, makmal dan permainan |
 | **Analytics, Reports** | Keputusan semua kelas |

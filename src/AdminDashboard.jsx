@@ -26,10 +26,10 @@ export default function AdminDashboard() {
       <h2 className="admin-section-title">Platform Management</h2>
 
       <section className="admin-grid">
-        <Link className="admin-card pink" to="/admin/admins">
-          <div className="admin-card-icon">🛡️</div>
-          <h3>Manage Admins</h3>
-          <p>Add, edit and delete admins, and reset their passwords.</p>
+        <Link className="admin-card pink" to="/admin/users">
+          <div className="admin-card-icon">👥</div>
+          <h3>Manage Users</h3>
+          <p>See all users, and add or change students, lecturers and admins.</p>
           <span>Open →</span>
         </Link>
 

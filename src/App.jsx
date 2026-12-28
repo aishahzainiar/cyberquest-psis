@@ -217,7 +217,8 @@ function App() {
           <Route path="boards/new" element={<BoardEditor />} />
           <Route path="boards/:boardId/edit" element={<BoardEditor />} />
           <Route path="boards/:boardId" element={<BoardPage key={pathname} />} />
-          <Route path="admins" element={<ManageUsers role="admin" />} />
+          <Route path="users" element={<ManageUsers role="all" />} />
+          <Route path="users/admins" element={<ManageUsers role="admin" />} />
           <Route path="lecturers" element={<ManageUsers role="lecturer" />} />
           <Route path="classes" element={<ManageClasses />} />
           <Route path="students" element={<ManageUsers role="student" />} />

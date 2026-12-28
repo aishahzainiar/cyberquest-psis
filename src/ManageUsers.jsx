@@ -29,11 +29,18 @@ const ROLES = {
     links: ['lecturer_classes', 'lecturer_classes', 'lecturer_id'],
   },
   admin: {
-    path: '/admin/admins', one: 'Admin', many: 'Admins', number: 'Staff ID',
+    path: '/admin/users/admins', one: 'Admin', many: 'Admins', number: 'Staff ID',
     about: 'Add admins and change their details. An admin can see and change the data of all users.',
     lost: 'All quizzes, boards and messages of this admin are deleted too.',
   },
 }
+
+// The page Manage Users, with everybody in one list.
+const ALL = {
+  path: '/admin/users', one: 'User', many: 'Users', number: 'ID',
+  about: 'Add students, lecturers and admins, and change their details.',
+}
+const TABS = { all: ALL, ...ROLES }
 
 const classIds = (person, role) => (ROLES[role].links ? person[ROLES[role].links[0]] ?? [] : [])
 
@@ -56,7 +63,8 @@ export default function ManageUsers({ role }) {
 }
 
 function Users({ role }) {
-  const page = ROLES[role]
+  const page = TABS[role]
+  const all = role === 'all'
   const { user, refreshProfile } = useAuth()
   const [users, setUsers] = useState(null)
   const [classes, setClasses] = useState([])
@@ -177,10 +185,10 @@ function Users({ role }) {
     })
   }
 
-  const people = users?.filter((item) => item.role === role) ?? []
+  const people = users?.filter((item) => all || item.role === role) ?? []
   const term = search.trim().toLowerCase()
   const visible = people.filter((item) => {
-    const ids = classIds(item, role)
+    const ids = classIds(item, item.role)
     const inClass = classFilter === 'all' || (classFilter === 'none' ? ids.length === 0 : ids.includes(classFilter))
     return inClass && `${item.full_name} ${item.user_id_number ?? ''} ${item.email ?? ''}`.toLowerCase().includes(term)
   })
@@ -188,7 +196,7 @@ function Users({ role }) {
   const chosen = visible.filter((item) => ticked.includes(item.id)).map((item) => item.id)
   const allChosen = visible.length > 0 && chosen.length === visible.length
   const student = role === 'student'
-  const classNames = (item) => classes.filter(({ id }) => classIds(item, role).includes(id)).map(({ class_name }) => class_name).join(', ')
+  const classNames = (item) => classes.filter(({ id }) => classIds(item, item.role).includes(id)).map(({ class_name }) => class_name).join(', ')
 
   return (
     <>
@@ -204,9 +212,9 @@ function Users({ role }) {
       </header>
 
       <nav className="user-tabs" aria-label="Users">
-        {Object.entries(ROLES).map(([id, item]) => (
-          <NavLink key={id} className="class-btn" to={item.path}>
-            <span>{item.many}</span>{users && ` (${users.filter((person) => person.role === id).length})`}
+        {Object.entries(TABS).map(([id, item]) => (
+          <NavLink key={id} className="class-btn" to={item.path} end>
+            <span>{id === 'all' ? 'All' : item.many}</span>{users && ` (${users.filter((person) => id === 'all' || person.role === id).length})`}
           </NavLink>
         ))}
       </nav>
@@ -223,13 +231,13 @@ function Users({ role }) {
       )}
 
       {panel?.kind === 'details' && (
-        <DetailsForm person={panel.person} role={role} self={panel.person?.id === user.id} classes={classes} busy={busy} onSave={save} onCancel={() => open(null)} />
+        <DetailsForm person={panel.person} page={role} self={panel.person?.id === user.id} classes={classes} busy={busy} onSave={save} onCancel={() => open(null)} />
       )}
       {panel?.kind === 'password' && (
         <PasswordForm person={panel.person} busy={busy} onSave={resetPassword} onCancel={() => open(null)} />
       )}
       {panel?.kind === 'delete' && (
-        <DeleteForm person={panel.person} lost={page.lost} busy={busy} onDelete={remove} onCancel={() => open(null)} />
+        <DeleteForm person={panel.person} lost={ROLES[panel.person.role].lost} busy={busy} onDelete={remove} onCancel={() => open(null)} />
       )}
 
       {role === 'lecturer' && !panel && <LecturerCode />}
@@ -273,7 +281,7 @@ function Users({ role }) {
                           onChange={() => setTicked(allChosen ? [] : visible.map((item) => item.id))} />
                       </th>
                     )}
-                    <th>Name</th><th>{page.number}</th><th>Gender</th><th>Age</th>{page.links && <th>Classes</th>}<th>Actions</th>
+                    <th>Name</th>{all && <th>Role</th>}<th>{page.number}</th><th>Gender</th><th>Age</th>{(all || page.links) && <th>Classes</th>}<th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -286,10 +294,11 @@ function Users({ role }) {
                         </td>
                       )}
                       <td translate="no"><strong>{item.full_name}</strong><small>{item.email}</small></td>
+                      {all && <td>{ROLES[item.role].one}</td>}
                       <td translate="no">{item.user_id_number || '–'}</td>
                       <td>{GENDER[item.gender] ?? '–'}</td>
                       <td>{item.age ?? '–'}</td>
-                      {page.links && <td>{classNames(item) || (student ? 'Not enrolled' : 'Not assigned')}</td>}
+                      {(all || page.links) && <td>{classNames(item) || { student: 'Not enrolled', lecturer: 'Not assigned', admin: '–' }[item.role]}</td>}
                       <td>
                         <div className="class-actions">
                           <button className="class-btn" disabled={busy} aria-label={`Edit ${item.full_name}`} onClick={() => open({ kind: 'details', person: item })}>Edit</button>
@@ -323,7 +332,8 @@ function Buttons({ busy, label, danger, onCancel }) {
 }
 
 // The details of the Join Now page, with gender, age, role and classes.
-function DetailsForm({ person, role, self, classes, busy, onSave, onCancel }) {
+function DetailsForm({ person, page, self, classes, busy, onSave, onCancel }) {
+  const role = person?.role ?? (page === 'all' ? 'student' : page)
   const [form, setForm] = useState({
     full_name: person?.full_name ?? '', user_id_number: person?.user_id_number ?? '', email: person?.email ?? '',
     password: '', gender: person?.gender ?? '', age: person?.age ?? '', role, class_ids: person ? classIds(person, role) : [],
@@ -332,7 +342,7 @@ function DetailsForm({ person, role, self, classes, busy, onSave, onCancel }) {
 
   return (
     <form className="class-form" onSubmit={(e) => { e.preventDefault(); onSave(form) }}>
-      <h2>{`${person ? 'Edit' : 'Add'} ${ROLES[role].one}`}</h2>
+      <h2>{`${person ? 'Edit' : 'Add'} ${TABS[page].one}`}</h2>
 
       <label htmlFor="user-name">Full Name</label>
       <input id="user-name" name="full_name" value={form.full_name} onChange={setField} autoComplete="off" autoFocus required />
